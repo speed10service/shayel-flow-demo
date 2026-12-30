@@ -2,10 +2,10 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-kt8Q9DCL1vCZ6ok+JI51JJRHFdEQsg26cbkGoNCl2MA='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-Z0VADLsm/x6HaU5Ijxd4fQNT1FKvgtLqHLJ01jDo6xI='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>שייאל מוטורס | מהמלאי למכירה</title>
-<style>body{margin:0;padding:clamp(4px,1.4vw,20px);background:#edf1f7}#motor-route{box-shadow:0 12px 45px #31476610}@media(prefers-color-scheme:dark){body{background:#101726}}</style>
 </head><body><style>
+body{margin:0;padding:clamp(4px,1.4vw,20px);background:#edf1f7}#motor-route{box-shadow:0 12px 45px #31476610}@media(prefers-color-scheme:dark){body{background:#101726}}
 #motor-route{--ink:#162338;--sub:#53627a;--rule:#d9e0e9;--soft:#f2f5f9;--paper:#fff;--canvas:#f6f8fb;--path:#c4d1df;--pulse:#245bda;--active:#245bda;--activeBg:#e9f0ff;--ok:#08765f;--okBg:#dff6ed;--warn:#98420a;--warnBg:#fff0dc;--idle:#56667a;--idleBg:#edf1f6;--focus:#5c86ed;--gold:#ffd057;--navy:#132137;--head:#f0f4fa;--dim:#becce2;--shadow:0 3px 7px #1b355309,0 12px 32px #172c4b09;--space:clamp(12px,2.3vw,32px);box-sizing:border-box;container:route / inline-size;position:relative;max-width:1270px;margin:0 auto;color:var(--ink);font:16px/1.45 Arial,sans-serif;text-align:right;direction:rtl;isolation:isolate;background:var(--paper);border-radius:18px;overflow-wrap:anywhere;color-scheme:light}
 #motor-route *{box-sizing:border-box;min-width:0}
 #motor-route [hidden]{display:none!important}
@@ -1435,6 +1435,59 @@ body:has(#mv-cover[open]){overflow:hidden}
  #motor-route .stage .scene .targets .channel .labels strong{font-size:15px}
  #motor-route .stage .scene .gate .board-body{padding-inline:7px}
 }
+
+#motor-route .mast{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"brand alert jump title";gap:20px}
+#motor-route .identity{grid-area:brand}
+#motor-route .mast h1{grid-area:title}
+#motor-route .sandbox{grid-area:alert}
+#motor-route .map-link{
+  grid-area:jump;display:flex;align-items:center;justify-content:center;direction:rtl;
+  gap:7px;min-height:44px;padding:7px 14px;border:1px solid var(--active);
+  color:var(--active);text-decoration:none;border-radius:8px;font-size:15px;font-weight:700
+}
+#motor-route .map-link:hover,#motor-route .map-link:focus-visible{background:var(--activeBg)}
+@container route (max-width:910px){
+ #motor-route .mast{grid-template-columns:auto auto;grid-template-areas:"brand title" "alert jump";gap:6px 12px}
+ #motor-route .mast h1{justify-self:end}
+ #motor-route .mast .sandbox{justify-self:start;padding:0;border:none}
+ #motor-route .mast .map-link{justify-self:end;padding:5px 8px;font-size:14px}
+}
+@container route (max-width:410px){
+ #motor-route .mast .sandbox{font-size:14px;text-align:left}
+ #motor-route .mast .sandbox i{display:none}
+ #motor-route .mast .map-link i{display:none}
+ #motor-route .mast h1{font-size:19px}
+ #motor-route .mast .identity{gap:4px}
+ #motor-route .mast .identity strong{font-size:14px;letter-spacing:0}
+ #motor-route .mast .identity img{width:30px;height:32px}
+}
+
+#motor-route .scenarios button span{text-wrap:balance}
+@container route (max-width:720px){
+ #motor-route .stage .scene .stock[data-entry=intake] .photo{max-height:clamp(100px,31cqi,168px)}
+ #motor-route .stage .scene .stock[data-entry=intake] .stockfacts{flex:1;align-items:center}
+ #motor-route .stage .scene .stock[data-entry=intake] .stockfacts strong{text-align:center}
+ #motor-route .stage .scene .stock[data-entry=intake] .photo:after{font-size:14px;max-width:calc(100% - 12px);right:6px;line-height:1.2}
+}
+
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .mast{
+ grid-template-areas:"brand title" "alert jump";
+ grid-template-columns:minmax(0,1fr) auto;
+ gap:5px 10px;padding:6px 14px
+}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .mast h1{font-size:22px;justify-self:end}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .identity strong{font-size:14px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .identity img{width:38px;height:38px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .mast .map-link{justify-self:end;padding:5px 9px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .mast .sandbox{justify-self:start;border:0;padding:0}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stage .scene .unit .stockcap small{display:none}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stage .scene{--space-between:34px;--inset:8px;--row-head:48px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stage .scene .targets button.unit.channel{grid-template-columns:30px minmax(0,1fr);gap:7px;padding:9px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stage .scene .targets button.unit.channel .preview{display:none}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stage .scene .targets button.unit.channel .logo{width:30px;height:30px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stage .scene .gate .gate-info{font-size:18px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stage .scene .stockcap,
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stage .scene .target-title{font-size:15px}
 </style>
 <div id="motor-route" dir="rtl" lang="he">
   <header class="mast">
@@ -1443,6 +1496,7 @@ body:has(#mv-cover[open]){overflow:hidden}
       <strong dir="ltr">SHAYEL MOTORS</strong>
     </div>
     <h1>מהמלאי למכירה</h1>
+    <a class="map-link" href="./map.html"><i data-icon="map"></i>מפת התרחישים</a>
     <div class="sandbox"><i data-icon="shield"></i>הדמיה בלבד · אין פרסום אמיתי</div>
   </header>
   <main>
@@ -1451,7 +1505,7 @@ body:has(#mv-cover[open]){overflow:hidden}
       <button type="button" data-case="new"><i data-icon="plus"></i>רכב חדש</button>
       <button type="button" data-case="sold"><i data-icon="key"></i>הרכב נמכר</button>
       <button type="button" data-case="price"><i data-icon="price"></i>שינוי מחיר</button>
-      <button type="button" data-case="timeout"><i data-icon="clock"></i>המודעה עלתה ביד 2?</button>
+      <button type="button" data-case="timeout"><i data-icon="clock"></i><span>המודעה עלתה ביד&nbsp;2?</span></button>
       <button type="button" data-case="manual"><i data-icon="hand"></i>הסרה ידנית</button>
       <button type="button" data-case="return"><i data-icon="undo"></i>ביטול מכירה</button>
     </nav>
@@ -1893,6 +1947,94 @@ const VehicleFlow = (() => {
   }
   return {defaults,plan,guided,validate,keys,names,money,boardValue};
 })();
+
+'use strict';
+
+const MapEntry = (() => {
+  const routes = new Map();
+  const only = (...channels) => ({
+    site: channels.includes('site'),
+    yad2: channels.includes('yad2'),
+    meta: channels.includes('meta'),
+  });
+
+  function add(type, links, changes = {}, previous = null) {
+    for (const link of links) {
+      const [key, frameId] = typeof link === 'string' ? [link, link] : link;
+      routes.set(key, {type, frameId, changes, previous});
+    }
+  }
+
+  add('new', [
+    ['new', 'intake'], 'intake', 'photos', 'stockReady', 'arrived', 'choose',
+    'approved', 'draft', 'site', 'post', 'sent', 'confirmed', 'metaDraft',
+    'metaResult', 'published',
+  ]);
+  add('new', ['identity', ['no-stock-id', 'identity']], {chassis: false});
+  add('new', ['missing', 'again', ['missing-photos', 'missing']], {photos: 5});
+  add('new', ['slots'], {photos: 5, slots: 0});
+  add('new', [['no-slots', 'missing']], {photos: 7, slots: 0});
+  add('new', ['none', ['no-channels', 'none']], {channels: only()});
+  add('new', [['site-only', 'site']], {channels: only('site')});
+  add('new', [['yad-only', 'confirmed']], {channels: only('yad2')});
+  add('new', [['meta-only', 'metaDraft'], ['meta-paused', 'metaResult']], {
+    channels: only('meta'), paid: false,
+  });
+  add('new', [['meta-live', 'metaResult']], {channels: only('meta'), paid: true});
+  add('new', [['skip-yad', 'published']], {
+    channels: only('site', 'yad2'), photos: 5, repair: false,
+  });
+
+  add('timeout', ['uncertain', ['timeout', 'uncertain'], ['yad-found', 'confirmed']], {
+    channels: only('yad2'), receipt: 'present',
+  });
+  add('timeout', ['retry', ['yad-absent', 'retry']], {
+    channels: only('yad2'), receipt: 'absent',
+  });
+
+  add('sold', [['sale-start', 'markSale'], 'markSale', 'sold', 'siteSold', 'remove', 'down', 'saleEnd']);
+  add('sold', ['review', 'reviewed', ['shared-ad', 'review']], {shared: true});
+  add('sold', [['single-ad', 'review']], {shared: false});
+  add('sold', [['sold-waiting', 'sold']], {pickup: true});
+  add('manual', ['manual', ['manual-start', 'manual']]);
+
+  add('price', [
+    ['price-start', 'editAmount'], 'editAmount', 'price', 'priceConfirm',
+    'price-approve-site', 'price-site', 'price-approve-yad2', 'price-yad2',
+    'price-approve-meta', 'price-meta', 'priceEnd',
+  ], {yadPrice: 'full'});
+  add('price', [['no-price', 'price-yad2']], {yadPrice: 'none'});
+  add('price', [['monthly-price', 'price-site']], {sitePrice: 'monthly'});
+  add('price', [['defer-price', 'price-site']], {priceUpdates: {site: false}});
+
+  add('return', [['return-start', 'backIn'], 'backIn', 'returned']);
+  add('return', [['restore', 'returned']], {}, ['sold', 'saleEnd']);
+  add('return', ['verifyReturn', ['verify-return', 'verifyReturn']], {}, ['manual', 'manual']);
+
+  function resolve(key, flow) {
+    if (typeof key !== 'string' || !routes.has(key)) return null;
+    const {type, frameId, changes, previous} = routes.get(key);
+    const defaults = flow.defaults();
+    const options = {
+      ...defaults,
+      ...changes,
+      channels: {...defaults.channels, ...changes.channels},
+      priceUpdates: {...defaults.priceUpdates, ...changes.priceUpdates},
+    };
+    let parent = null;
+    if (previous) {
+      const [previousType, previousId] = previous;
+      parent = flow.guided(previousType, options, null).find(frame => frame.id === previousId)?.state;
+      if (!parent) return null;
+    }
+    const index = flow.guided(type, options, parent).findIndex(frame => frame.id === frameId);
+    if (index === -1) return null;
+    return parent ? {type, options, index, frameId, parent} : {type, options, index, frameId};
+  }
+
+  return Object.freeze({resolve, keys: Object.freeze([...routes.keys()])});
+})();
+
 
 // Each wave shows work that happened together. A later wave waits for the first handoff.
 function routeWaves(frame){
@@ -3960,6 +4102,7 @@ const root=document.getElementById('motor-route');
 const q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s)),id=n=>q('#mv-'+n);
 const svgNS='http://www.w3.org/2000/svg';
 const paths={
+  map:'M15 9h7v6h-7zM2 3h7v6H2zM2 15h7v6H2zM15 12h-3V6H9m3 6v6H9',
   person:'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2',
   agent:'M12 3v4 M9 3h6 M5 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM8 12v2m8-2v2m-6 3h4',
   branch:'M18 3v6a4 4 0 0 1-4 4H5m4-4-4 4 4 4M18 10v11',
@@ -4062,18 +4205,31 @@ function revisit(i){
   if(i<0||i>=sequence.length||i>reached)return;
   paused();at=i;draw(true,{action:'seek'});
 }
+function guidedSteps(k,o,previous){
+  const full=F.guided(k,o,previous);
+  // The missing-reply example starts at the first uncertain observation.
+  // Keep prior events in the receipt without asking for intake again.
+  const start=k==='timeout'&&!previous?full.findIndex(f=>f.id==='uncertain'):-1;
+  return start>0?full.slice(start):full;
+}
 function updatePlan(values,run=false,changed=''){
   const oldId=now().id,prior=at;
   paused();Object.assign(opts,values);
-  sequence=F.guided(type,opts,parent);
+  sequence=guidedSteps(type,opts,parent);
   const found=sequence.findIndex(x=>x.id===oldId);
   at=found<0?Math.min(prior,sequence.length-1):found;reached=at;
   if(run)advance();else draw(true,{action:changed==='offers'?'offers':'selected',channel:changed});
 }
-function begin(k,source=null,config=null,auto=false,change='start'){
+function begin(k,source=null,config=null,auto=false,change='start',entryId=''){
   clearTimeout(timer);cycle++;
   type=k;parent=source?clone(source):null;opts=config?clone(config):F.defaults();
-  sequence=F.guided(k,opts,parent);at=0;reached=0;playing=auto&&!reduced.matches;
+  if(k==='timeout'&&!source&&!entryId){
+    opts.channels={site:false,yad2:true,meta:false};
+    entryId='uncertain';
+  }
+  sequence=guidedSteps(k,opts,parent);
+  at=Math.max(0,sequence.findIndex(f=>f.id===entryId));reached=at;
+  playing=auto&&!reduced.matches;
   q('[data-action=setup]').setAttribute('aria-label','הגדרות התרחיש');
   all('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(k===b.dataset.case)));
   draw(true,{action:change});
@@ -4285,7 +4441,17 @@ root.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){paused();draw(false)}});
 id('logo').src=MEDIA[8];
 id('hero').src=MEDIA[0];
-begin('new');
+// A map link chooses an existing synthetic fixture and a known frame only.
+// No input fields, real listing ids or external addresses are accepted.
+function fromMap(){
+  const match=/^#demo\/([a-zA-Z0-9-]{1,28})$/.exec(location.hash);
+  const entry=match&&MapEntry.resolve(match[1],F);
+  if(!id('cover').hidden)closePanel();
+  if(!entry){begin('new');return}
+  begin(entry.type,entry.parent||null,entry.options,false,'start',entry.frameId);
+}
+window.addEventListener('hashchange',fromMap);
+fromMap();
 })();
 </script>
 <noscript>יש לפתוח את ההדמיה בדפדפן שמאפשר JavaScript.</noscript></body></html>

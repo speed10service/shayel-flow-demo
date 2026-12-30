@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-uWKBuqWR8j/R90kCIi6dnImdX1j6JKaNvpUw+Z1q2iU='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>שייאל מוטורס | מפת התרחישים</title>
+</head><body><style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#fff;--ink:#182d3a;--sub:#485e6b;--rule:#d8e1e6;--bg:#f2f5f6;--wire:#9eafb9;--accent:#165f9c;--select:#eaf3fe;--navy:#142938;--gold:#ffcf55;--teal:#096858;--amber:#925112;--amberbg:#fff3d6;--greenbg:#ddf5e9;--rose:#a43a31;--rosebg:#fff0ec}
+body{margin:0;font:16px/1.45 Arial,sans-serif;color:var(--ink);background:var(--bg)}
+#map-app{max-width:1720px;margin:auto;isolation:isolate}
+button,a,select,input{font:inherit;color:inherit;outline-offset:4px}
+button,a,select{cursor:pointer}
+button:disabled{cursor:default;opacity:.52}
+button,a{display:inline-flex;align-items:center;gap:9px;justify-content:center;min-height:44px;padding:8px 14px;background:transparent;border:none;text-decoration:none;font-size:15px;font-weight:600;touch-action:manipulation}
+button,a,select,input{border-radius:8px}
+button:hover:not(:disabled),a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent)}
+p,h1,h2,h3,h4{margin:0}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.15;text-wrap:balance}
+.mast{display:flex;align-items:center;gap:24px;background:var(--navy);color:#fff;padding:10px clamp(20px,3vw,48px)}
+h1{font-size:25px}
+.brand{display:flex;gap:7px;align-items:center;font-size:15px;font-weight:700;letter-spacing:1px;margin-inline-end:auto}
+.back{border:1px solid #70808d;border-radius:8px;color:#fff}
+.back:hover{border-color:var(--gold);color:var(--gold)}
+main{padding:0 clamp(16px,2.4vw,42px)}
+nav{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding-block:13px}
+nav button,nav select,nav input{border:1px solid var(--rule);background:var(--paper);height:44px;color:var(--ink)}
+nav button{white-space:nowrap}
+nav :is(input,select){padding:7px 10px;min-width:0;font-size:16px}
+.picker,.lookup{position:relative;display:flex;gap:10px;align-items:center;min-width:0}
+.picker span,.lookup label{font-size:14px;color:var(--sub)}
+.picker select{width:235px;font-weight:bold}
+.lookup{margin-inline-start:auto}
+.lookup input{width:235px}
+input::placeholder{color:var(--sub)}
+#hits{position:absolute;inset:auto auto auto 0;top:calc(100% + 8px);width:min(360px,90vw);background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:7px;max-height:55vh;overflow:auto;box-shadow:0 10px 32px #14273420;z-index:10}
+#hits button{display:grid;gap:1px;width:100%;text-align:right;justify-content:stretch}
+#hits small{font-weight:400;color:var(--sub);font-size:14px}
+#hits p{padding:12px}
+#hits button:hover{background:var(--select)}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:15px 25px;padding:21px 0 18px}
+.intro h2{font-size:clamp(22px,2vw,31px)}
+.intro p{margin-top:7px;color:var(--sub);max-width:68ch}
+.key{display:flex;flex-wrap:wrap;gap:9px 16px;font-size:14px;align-items:center}
+.key span{display:flex;gap:7px;align-items:center;white-space:nowrap}
+.key i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--accent)}
+.key .question{background:var(--gold);transform:rotate(45deg);border:1px solid #c08828;border-radius:2px}
+.key .held{background:var(--amber)}
+.key .resolved{background:var(--teal);border-radius:50%}
+.workspace{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(268px,22vw,344px);background:var(--paper);border:1px solid var(--rule);border-radius:14px;overflow:hidden;height:clamp(546px,calc(100dvh - 294px),865px)}
+.graph{display:flex;flex-direction:column;min-width:0;min-height:0}
+#viewport{position:relative;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--wire) var(--paper)}
+#viewport.drag{cursor:grabbing;user-select:none}
+#mind{position:relative;direction:ltr;min-width:100%;min-height:100%}
+#wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#wires path{stroke:var(--wire);fill:none;stroke-width:1.7;stroke-linecap:butt;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
+#wires .traced path{stroke:var(--accent);stroke-width:2.6}
+.map-node{position:absolute;direction:rtl;justify-content:flex-start;text-align:right;padding:8px 11px;gap:10px;line-height:1.23;background:var(--paper);border:1.5px solid var(--wire);border-radius:9px;transition:border-color .18s,background .18s,color .18s;overflow-wrap:anywhere}
+.map-node .map-label{text-wrap:balance}
+.map-node i{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.map-node i:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent)}
+.map-node i.question:before,.map-node i.decision:before{background:var(--gold);transform:rotate(45deg);border:1px solid #c08828;border-radius:2px}
+.map-node :is(i.wait,i.stop):before{content:"!";background:transparent;color:var(--amber);width:auto;height:auto;font-size:19px;font-weight:900}
+.map-node i.ok:before{content:"✓";background:none;color:var(--teal);font-weight:800;font-size:18px;width:auto;height:auto}
+.map-node[data-kind=wait]{color:var(--amber);background:var(--amberbg)}
+.map-node[data-kind=stop]{color:var(--rose);background:var(--rosebg)}
+.map-node[data-kind=ok]{color:var(--teal);background:var(--greenbg)}
+.map-node[data-kind=start]{background:var(--navy);color:#fff;border-color:#3f5b6c}
+.map-node[data-kind=start] i:before{background:var(--gold)}
+.map-node[data-kind=decision]{border-color:#ce9d36}
+.map-node.on-route,.map-node.outgoing{border-color:var(--accent)}
+.map-node:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--select)}
+.map-node[aria-pressed=true],.map-node[aria-pressed=true]:hover{border-color:#17598c;background:#195d93;color:#fff;box-shadow:0 0 0 3px var(--select)}
+.map-node[aria-pressed=true] i:before{background:var(--gold);color:white}
+.map-node[aria-pressed=true] :is(.ok,.stop,.wait):before{background:transparent}
+.graph-actions{padding:6px 16px;background:var(--bg);display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--rule);font-size:14px;color:var(--sub)}
+.zoom{display:flex;gap:2px;align-items:center;color:var(--ink);flex:none}
+.zoom button{min-width:44px;font-size:20px}
+.zoom #fit{font-size:14px}
+.zoom button:hover:not(:disabled){background:var(--paper)}
+#inspector{direction:rtl;min-width:0;overflow:auto;border-inline-start:1px solid var(--rule);padding:22px;background:var(--paper);display:flex;gap:15px;flex-direction:column;scrollbar-width:thin}
+#inspector>*{flex:none}
+.detail-top{display:flex;align-items:center;justify-content:space-between}
+#kind{font-size:15px;font-weight:bold;color:var(--accent)}
+#kind[data-kind=wait],#kind[data-kind=stop]{color:var(--amber)}
+#kind[data-kind=ok]{color:var(--teal)}
+#node-title{font-size:clamp(22px,1.85vw,28px)}
+#node-copy{font-size:17px;line-height:1.55}
+#inspector-close{display:none}
+#depends{display:flex;align-items:center;gap:3px 10px;flex-wrap:wrap;background:var(--bg);padding:4px 11px;border-radius:8px}
+#depends small,#rule-note{font-size:14px;color:var(--sub)}
+#depends button{font-size:15px;padding-inline:0;color:var(--accent);text-align:right}
+#branches{display:grid;gap:0}
+#branches h4{font-size:15px;color:var(--sub);margin-bottom:7px}
+#branches button{justify-content:space-between;min-width:0;text-align:right;min-height:45px;border-top:1px solid var(--rule);border-radius:0;padding-inline:0}
+.arr{color:var(--accent);font-size:20px}
+.detail-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+#go-branch,#try-node{background:var(--paper);border:1px solid var(--wire);font-size:16px;padding:11px 13px;text-align:center}
+#go-branch,#try-node.main-action{background:var(--gold);border-color:var(--gold);color:#172635}
+#go-branch:hover,#try-node.main-action:hover{background:#ffde8a}
+footer{color:var(--sub);font-size:14px;padding:15px 2px 19px}
+@media(max-width:1150px){
+ .intro{flex-wrap:wrap;gap:13px;padding-block:15px}
+ .picker span,.lookup label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .workspace{height:clamp(520px,calc(100dvh - 278px),850px)}
+ #inspector{padding:17px}
+}
+@media(max-width:880px){
+ .mast{gap:14px;padding:8px 15px}
+ h1{font-size:21px}
+ .brand{font-size:14px}
+ nav{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px}
+ .picker{grid-column:3;min-width:0}
+ .picker select,.lookup input{width:100%}
+ .lookup{margin:0;grid-column:1/-1}
+ nav button{padding-inline:9px;font-size:14px}
+ #hits{width:100%}
+ .intro{gap:10px}
+ .intro p{font-size:16px}
+ .workspace{display:block;height:auto}
+ .graph{height:min(82dvh,860px);min-height:430px}
+ .graph-actions{order:-1}
+ .zoom{display:none}
+ .graph-actions{padding:10px 12px;border-bottom:1px solid var(--rule);border-top:0}
+ #inspector{display:none}
+ .show-detail #inspector{display:flex;position:fixed;z-index:4;inset:auto 8px 8px;max-height:80dvh;width:auto;border-radius:18px;border:1px solid var(--rule);box-shadow:0 0 0 200vh #06142180;gap:12px;padding:13px 18px 18px}
+ #inspector-close{display:flex;font-size:26px;width:44px;padding:0;border-radius:50%;background:var(--bg)}
+ .key{gap:6px 13px;font-size:14px}
+ #node-copy{font-size:16px}
+ .map-node{padding:6px 12px}
+}
+@media(max-width:580px){
+ .brand{font-size:0;gap:0}
+ .brand img{width:38px;height:38px}
+ .mast{gap:10px}
+ h1{font-size:19px}
+ .back{font-size:14px;padding:7px 10px}
+ main{padding-inline:10px}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#eef3f7;--paper:#172631;--rule:#394c5a;--bg:#0e1b25;--sub:#b9c8d2;--wire:#637c8d;--accent:#9bcbff;--select:#213d51;--teal:#95ebd8;--greenbg:#123e39;--amber:#ffda8a;--amberbg:#493717;--rose:#ffbcab;--rosebg:#4f2c2e}
+ .map-node[aria-pressed=true],.map-node[aria-pressed=true]:hover{background:#215d92;border-color:#80b9eb;box-shadow:none}
+ .map-node[data-kind=start]:not([aria-pressed=true]){background:#273e4f}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<div id="map-app" dir="rtl" lang="he">
+  <header class="mast">
+    <h1>מפת התרחישים</h1>
+    <a class="back" href="./index.html">להדמיה <span aria-hidden="true">←</span></a>
+    <div class="brand" dir="ltr"><img alt="" id="brand" width="46" height="46">SHAYEL MOTORS</div>
+  </header>
+  <main>
+    <nav aria-label="ניווט במפה">
+      <button type="button" id="map-home">מפה ראשית</button>
+      <button type="button" id="map-prev" hidden>חזרה</button>
+      <label class="picker"><span>מסלול</span><select id="topic"></select></label>
+      <div class="lookup">
+        <label for="map-search">חיפוש במפה</label>
+        <input type="search" id="map-search" autocomplete="off" placeholder="למשל, תמונות או מספר שלדה" aria-controls="hits">
+        <div id="hits" hidden></div>
+      </div>
+    </nav>
+    <section class="intro">
+      <div><h2 id="map-title"></h2><p id="map-summary"></p></div>
+      <div class="key" aria-label="מקרא">
+        <span><i class="ordinary"></i>פעולה</span><span><i class="question"></i>החלטה</span><span><i class="held"></i>נדרש טיפול</span><span><i class="resolved"></i>תוצאה</span>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="graph" aria-label="תרשים התהליך">
+        <div id="viewport" tabindex="0" aria-label="תרשים אינטראקטיבי, אפשר לגלול או לגרור">
+          <div id="mind" role="group">
+            <svg id="wires" aria-hidden="true"></svg>
+            <div id="points"></div>
+          </div>
+        </div>
+        <div class="graph-actions">
+          <span id="instruction">בחרו שלב כדי לראות מה קדם לו ומה יקרה אחריו.</span>
+          <div class="zoom" role="group" aria-label="גודל התרשים">
+            <button type="button" id="bigger" aria-label="הגדלת התרשים">+</button>
+            <button type="button" id="fit" aria-label="התאמה לרוחב">התאמה</button>
+            <button type="button" id="smaller" aria-label="הקטנת התרשים">−</button>
+          </div>
+        </div>
+      </section>
+      <aside id="inspector" aria-label="השלב שנבחר" aria-live="polite">
+        <div class="detail-top"><span id="kind"></span><button type="button" id="inspector-close" aria-label="סגירת פרטי השלב">×</button></div>
+        <h3 id="node-title"></h3>
+        <div id="depends"></div>
+        <p id="node-copy"></p>
+        <div id="branches"></div>
+        <div class="detail-actions">
+          <button id="go-branch" type="button"></button>
+          <a id="try-node" href="./index.html">פתיחת השלב בהדמיה</a>
+          <small id="rule-note" hidden>זהו כלל עבודה. הפעולה אינה מבוצעת בהדמיה.</small>
+        </div>
+      </aside>
+    </div>
+    <footer>מפת תהליך העבודה המוצע בסוכנות. כל הדוגמאות משתמשות ברכב לדוגמה ואינן מפעילות פרסום אמיתי.</footer>
+  </main>
+</div>
+<script>
+(()=>{
+'use strict';
+const MAP_LOGO="data:image/webp;base64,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";
+'use strict';
+
+const extendedMaps = {
+  identity: {
+    title: 'זיהוי וכניסה למלאי',
+    summary: 'בודקים אם זה רכב חדש בסניף, רכב שחזר למלאי או כרטיס שכבר קיים.',
+    nodes: [
+      ['identity-root', null, 'קליטת רכב במלאי', 'מתחילים בעמודה ״סטטוס מלאי״ בכרטיס הרכב. שם הקבוצה והשנה בכותרת הכרטיס אינם מעידים על זמינות הרכב.', 'start', '', ''],
+      ['stock-status', 'identity-root', 'מה סטטוס הרכב?', 'אפשר להכין טיוטה ב״כניסה חדשה״. המעבר ל״במלאי״ פותח טיפול בבחירת ערוצים.', 'decision', '', ''],
+      ['other-yard', 'stock-status', 'רכב זמין במגרש אחר', 'אפשר להציע אותו כרכב דומה. ביד 2 אין פרסום. באתר העמוד נשאר בטיוטה עד להחלטת השותפים.', 'wait', '', ''],
+      ['reserved', 'stock-status', 'מכור מראש או שמור', 'הערת מכירה או שמירה עוצרת פרסום גם אם הסטטוס ״במלאי״. איש צוות בודק ומשחרר את הרכב המסוים אם הוא זמין.', 'stop', '', ''],
+      ['vehicle-id', 'identity-root', 'מזהים את הרכב ואת השורה', 'מספר שלדה מלא בן 17 תווים ומספר שורת monday מזהים את הרכב. חמש הספרות משמשות לחיפוש בלבד ונשמרות כטקסט עם האפסים בתחילה.', 'decision', '', ''],
+      ['missing-vin', 'vehicle-id', 'מספר שלדה חסר', 'ממתינים להשלמת מספר השלדה בכרטיס המלאי כדי לזהות את הרכב לפני פתיחת בקשת פרסום.', 'wait', 'no-stock-id', ''],
+      ['invalid-id', 'vehicle-id', 'הזיהוי שגוי', 'אם מספר השלדה באורך שגוי או שמספר המודעה שייך לרכב אחר, עוצרים את הטיפול ומציינים מה דורש בירור.', 'stop', '', ''],
+      ['duplicate-id', 'vehicle-id', 'שתי שורות לאותו רכב', 'מעכבים את שתיהן ופותחים משימת בירור אחת המציגה אותן זו לצד זו. כך גם כששורה אחת נמכרה ואין סימון של כניסה חדשה.', 'wait', '', ''],
+      ['entry-kind', 'identity-root', 'איזו כניסה למלאי?', 'מחפשים את שורת המלאי ואת בקשת הפרסום המקושרת. כניסה חדשה וביטול עסקה מטופלים בדרכים שונות.', 'decision', '', ''],
+      ['same-entry', 'entry-kind', 'עסקה בוטלה', 'שומרים על אותה שורה והיסטוריה, בודקים מה נשאר באוויר ומציעים לפרסם מחדש רק בערוצים שבהם ההצעה חסרה.', 'action', '', 'cancel'],
+      ['new-entry', 'entry-kind', 'רכב שנקלט מחדש', 'שורת מלאי חדשה המסומנת ״יד 01״ מקבלת בקשת פרסום חדשה. השורה הישנה, המחיר הישן ומספר המודעה הקודמת נשמרים בהיסטוריה.', 'action', '', ''],
+      ['ready-stock', 'entry-kind', 'זמין ומזוהה לפרסום', 'מקשרים בקשת פרסום אחת לכרטיס המזוהה. בחירת הערוצים מתבצעת רק לאחר שהרכב זמין.', 'ok', '', '']
+    ]
+  },
+  alternate: {
+    title: 'חלופות אחרי מכירה',
+    summary: 'אחרי מכירה בודקים מה כבר טופל, אם יש רכב חלופי ומה עושים בכל ערוץ.',
+    nodes: [
+      ['alternate-root', null, 'טיפול אחרי מכירה', 'גם רכב שמחכה לאיסוף יוצא מהיצע המכירה. עמוד האתר נשאר בכתובת הקיימת ומסומן ״נמכר״. בודקים אם כבר טופל ומה יש להציע במקומו.', 'start', '', ''],
+      ['prior-result', 'alternate-root', 'ההסרה כבר טופלה?', 'בודקים את רישום הטיפול מול הערוץ. אם ההסרה כבר אומתה, שומרים את התוצאה. אם נותרה הצעה, ממשיכים לבדוק חלופות.', 'decision', '', ''],
+      ['replacement', 'alternate-root', 'יש דגם זהה?', 'להצעת חלופה משווים יצרן, דגם, רמת גימור ושנה. שימוש במודעה קיימת דורש התאמת צבע ובדיקת התמונות, המחיר והמימון.', 'decision', '', ''],
+      ['twin-stock', 'replacement', 'רכב זהה זמין', 'עמוד הרכב שנמכר נשאר בכתובת הקיימת ומקשר לרכב הזמין. ביד 2 בודקים אם לרכב הזמין כבר יש מודעה משלו.', 'decision', '', ''],
+      ['twin-has-ad', 'twin-stock', 'לרכב החלופי יש מודעה', 'מסירים רק את מודעת הרכב שנמכר אחרי זיהוי הרכב והמודעה. ההצעה של הרכב החלופי נשארת.', 'ok', '', ''],
+      ['twin-no-ad', 'twin-stock', 'לחלופה אין מודעה', 'איש צוות מחליט אם להסיר או להעביר כשיד 2 מאפשרת והפרטים, התמונות, המחיר והמימון אומתו. בלי תמונות מסירים. ברירת המחדל מחכה להחלטת השותפים.', 'wait', '', ''],
+      ['incoming-twin', 'replacement', 'רכב זהה בדרך', 'נדרשים שורת מלאי, מספר שלדה ורכב שאינו שמור. ביד 2 מסירים את מודעת הרכב שנמכר. באתר מציינים שרכב נוסף בדרך ומציעים בקשת עדכון.', 'action', '', ''],
+      ['no-twin', 'replacement', 'אין רכב זהה', 'מסירים את מודעת הרכב שנמכר מיד 2. המנהלת קובעת אם הדגם מגיע בקביעות.', 'decision', '', ''],
+      ['regular-model', 'no-twin', 'הדגם מגיע בקביעות', 'עמוד הרכב שנמכר מציע בקשת עדכון כשיגיע רכב נוסף מהדגם.', 'ok', '', ''],
+      ['rare-model', 'no-twin', 'הדגם נדיר', 'עמוד הרכב שנמכר מפנה לרכב דומה שזמין למכירה.', 'ok', '', ''],
+      ['meta-check', 'alternate-root', 'מה מוצג במודעות Meta?', 'בודקים את המודעות עצמן ומזהים כל מודעה שמציגה את הרכב שנמכר. שם הקמפיין לבדו אינו ראיה לתוכן המודעה.', 'decision', '', 'meta'],
+      ['always-on', 'meta-check', 'הקמפיין הכללי ממשיך', 'הקמפיין הכללי ממשיך גם כשאין מלאי. מודעות גיוס וייעוץ נשארות מחוץ לטיפול ברכב.', 'ok', '', ''],
+      ['actual-ad', 'meta-check', 'מודעה מציגה רכב שנמכר', 'איש צוות בודק אם להחליף או לעצור את המודעה ומגן על ההצעה לרכבים הזמינים במודעה משותפת. זהות הגורם המאשר עדיין מחכה להחלטה.', 'wait', '', '']
+    ]
+  },
+  reconciliation: {
+    title: 'אימות ומניעת כפילויות',
+    summary: 'בודקים שורות ומודעות קיימות לפני פעולה, מבררים תשובה חסרה ומדווחים על פערים.',
+    nodes: [
+      ['reconcile-root', null, 'בדיקה לפני ואחרי פעולה', 'רק מערכת אחת מעדכנת את בקשת הפרסום. אם אותו עדכון מתקבל פעמיים הוא נרשם פעם אחת, ושינויים באותו רכב מתבצעים לפי הסדר.', 'start', '', ''],
+      ['row-lookup', 'reconcile-root', 'יש בקשת פרסום מקושרת?', 'מחפשים בקשה לפי שורת המלאי והכניסה. אם נמצאה התאמה ברורה, ממשיכים באותה בקשה ושומרים את ההיסטוריה.', 'decision', '', ''],
+      ['one-row', 'row-lookup', 'אפשר להמשיך בבקשה', 'כשלא נמצאה בקשה לאחר חיפוש תקין, פותחים אחת. לפני הכתיבה קוראים שוב את פרטי הרכב והקישור.', 'action', '', ''],
+      ['unclear-row', 'row-lookup', 'חיפוש חסר או כפול', 'כשהחיפוש נכשל לא פותחים שורה. שתי שורות נעצרות לבירור אחד. שורה חלופית או ניסיון נוסף אחרי תשובה שאבדה דורשים החלטת אדם.', 'stop', '', ''],
+      ['offer-lookup', 'reconcile-root', 'יש מודעה או טיוטה?', 'לפני שליחה מחפשים בערוץ הצעה לאותו רכב. אם נמצאה, ממשיכים בטיוטה או מעדכנים את המודעה במקום לפתוח חדשה.', 'decision', '', ''],
+      ['fresh-check', 'offer-lookup', 'בודקים שוב לפני שליחה', 'אם הזמינות, המחיר, התמונות או האישור השתנו, עוצרים ומבקשים אישור עדכני. אם הרכב נמכר, מבטלים הכנות ובודקים אם כבר פורסם.', 'action', '', 'sale'],
+      ['lost-response', 'offer-lookup', 'תוצאת הפעולה לא ידועה', 'בודקים את הערוץ לפני ניסיון נוסף. אם ההצעה נמצאה מאמתים אותה. רק היעדר שאומת יכול לעבור לבקשת אישור לניסיון חדש.', 'wait', '', 'recovery'],
+      ['report-status', 'reconcile-root', 'מה אומת בכל ערוץ?', 'קוראים את הערוץ עצמו לפני סימון ״עלה״ או ״ירד״. מתעדים אסמכתה, בדיקה אחרונה וסיבת עיכוב ומרכזים את התוצאות בדיווח אחד.', 'decision', '', ''],
+      ['provider-error', 'report-status', 'הפעולה לא בוצעה', 'נתק, מכסה שנגמרה או כתיבה שנדחתה מסומנים כפעולה שלא בוצעה. תוצאה לא ודאית נשארת לא מאומתת. הערוצים האחרים ממשיכים.', 'wait', '', ''],
+      ['write-check', 'report-status', 'אימות יעד וכתיבה', 'בודקים את החשבון לפני הכתיבה הראשונה ומזהים לוחות, עמודות ותוויות לפי מספרים. כותבים בקבוצות קטנות וקוראים את הנתונים בחזרה.', 'action', '', ''],
+      ['scheduled-check', 'report-status', 'השוואה תקופתית', 'מחפשים רכב שנמכר ועדיין מוצג, רכב זמין שחסר, כפילויות וסוג מודעה שגוי. פותחים משימות לבירור ומשאירים את הערוצים כפי שהם.', 'action', '', ''],
+      ['missing-data', 'report-status', 'חסרים פרטים בכרטיס', 'פותחים למנהלת משימה אחת לרכב ובה מציינים מה חסר ובאיזה שדה להשלים אותו.', 'wait', '', '']
+    ]
+  },
+  yadRules: {
+    title: 'דרישות הפרסום ביד 2',
+    summary: 'בדיקות הכנה, אישור, גישה ותיעוד לפני פרסום או שינוי מודעה ביד 2.',
+    nodes: [
+      ['yad-root', null, 'הכנת מודעה ביד 2', 'בדיקות ההכנה והאישור חלות על הרכב המסוים. מודעה שכבר קיימת עוברת לעדכון לפי הפעולה המבוקשת.', 'start', '', ''],
+      ['package-check', 'yad-root', 'סוג מודעה ומקום פנוי', 'מציגים מקומות פנויים ברגיל, Premium, Ultra ו־Ultra+. בלי מקום בסוג שנבחר הערוץ ממתין. ההדמיה לא רוכשת מקום.', 'decision', '', ''],
+      ['package-owner', 'package-check', 'מי בוחר סוג ומחיר?', 'אחראי הפרסום בסוכנות בוחר את סוג המודעה ואת אופן הצגת המחיר. אם לא נבחר מחיר, המודעה תעלה ללא מחיר.', 'wait', '', ''],
+      ['draft-queue', 'package-check', 'תור עבודה וטיוטה אחת', 'מחזיקים טיוטה אחת פתוחה. רכב שממתין לתשובה מפנה את התור, והטיוטה נבנית מחדש לאחר קבלת התשובה.', 'action', '', ''],
+      ['vehicle-data', 'yad-root', 'בודקים גרסה ותוכן', 'מחפשים את הגרסה לפי מספר רישוי, ובהיעדרו לפי מספר שלדה. נוסח המודעה כולל עד 400 תווים ומסתיים במספר בן חמש ספרות.', 'action', '', ''],
+      ['closest-version', 'vehicle-data', 'גרסה מדויקת חסרה', 'מציעים גרסה קרובה, כותבים את שנת הדגם האמיתית בתיאור וממתינים לאישור אנושי לפני המשך.', 'wait', '', ''],
+      ['photo-proof', 'vehicle-data', 'צילום ראשון וספירה', 'נדרשות לפחות שבע תמונות שונות של הרכב עצמו, עם זווית קדמית ראשונה. סופרים אחרי שמירה כולל תמונת שער. כמות חסרה או סט זהה בשתי מכוניות מעכבים.', 'decision', '', ''],
+      ['approval-gate', 'yad-root', 'אישורים וגישה', 'אפשר להציג את הרכבים הממתינים במרוכז. לכל רכב נבדקים סוג המודעה, בחירת המחיר, הגרסה, התמונות והנוסח לפני אישורו.', 'decision', '', ''],
+      ['provider-terms', 'approval-gate', 'אישור לתנאי יד 2', 'סימון תיבת התנאים נשאר פעולה אנושית. אישור קבוע מחכה להחלטת השותפים ולהסכמת יד 2.', 'wait', '', ''],
+      ['human-auth', 'approval-gate', 'כניסה או אימות אנושי', 'כניסה לחשבון, קוד חד־פעמי ובדיקת ״אני לא רובוט״ ממתינים לאיש צוות. ההתראה מציינת במה נתקלה הפעולה.', 'wait', '', ''],
+      ['listing-record', 'yad-root', 'תיעוד אחרי אימות', 'בודקים את המודעה בערוץ ורושמים מספר מודעה ציבורי ומספר במסך הסוחר. מחירון יד 2 נרשם רק אם הופיע בטופס ובשדה נפרד ממחיר המכירה.', 'ok', '', ''],
+      ['update-existing', 'listing-record', 'מעבר לעדכון מודעה', 'שינוי סוג, מחיר או תמונות והחזרה לאוויר הם פעולות נפרדות על ההצעה המקורית. שומרים את הקישור לרכב ומאמתים את התוצאה.', 'action', '', '']
+    ]
+  }
+};
+
+'use strict';
+// Each edge has a single predecessor. A branch points to another view of
+// the same process. A demo key is a fixed, local scenario, never a command.
+const maps = {
+ overview:{
+  title:'מה קורה כשמעדכנים רכב במלאי?',
+  summary:'בחרו אירוע בלוח המלאי כדי לראות מי מטפל ברכב ומה משתנה בכל ערוץ.',
+  nodes:[
+   ['vehicle',null,'מלאי רכבים','מנהלת סניף רעננה מעדכנת את כרטיס הרכב ב־monday. סוג העדכון קובע אם צריך להכין פרסום, לשנות מודעה, להסיר אותה או להחזיר אותה.','start','',''],
+   ['new','vehicle','רכב חדש','קודם מזהים את הרכב ומצרפים את התמונות. רק רכב זמין יכול לעבור לבחירת ערוצי פרסום.','action','new','stock'],
+   ['choose','new','טיפול בפרסום','אחרי סימון ״במלאי״ נפתחת בקשה אחת לרכב. בעלי הסוכנות בוחרים כל ערוץ בנפרד. אפשר לבחור כמה ערוצים או להשאיר את הרכב במלאי בלבד.','decision','choose','publish'],
+   ['web','choose','אתר שייאל','עמוד הרכב עובר בדיקת פרטים ובדיקת חיפוש לפני אישור. אחרי הפרסום אנליסט האתר בודק את העמוד ששמור בקטלוג.','action','draft','web'],
+   ['yad','choose','יד 2','בודקים את התמונות, סוג המודעה והמקום הפנוי. את תוצאת הפרסום בודקים ביד 2 לפני שמעדכנים את הלוח.','action','post','yad'],
+   ['meta','choose','Meta','צוות יון מכין מודעת פייסבוק ואינסטגרם. הפעלת המודעה והתקציב דורשת החלטה נפרדת.','action','metaDraft','meta'],
+   ['price','vehicle','שינוי מחיר','בודקים אילו ערוצים מציגים את המחיר שהשתנה. עדכון של ערוץ אחד אינו אישור לשנות את האחרים.','action','price-start','price'],
+   ['pricecheck','price','איפה מוצג מחיר מלא?','מעדכנים רק את ההצעות שמציגות את המחיר שהשתנה. אם מוצג רק החזר חודשי והוא לא השתנה, אין צורך לשנות את המודעה.','decision','priceConfirm','price'],
+   ['priceconfirm','pricecheck','אישור לכל ערוץ','אישור מעדכן את ההצעה הקיימת בלבד. אם מחליטים לחכות, המחיר הקודם נשאר גלוי באותו ערוץ.','action','price-approve-site','price'],
+   ['sale','vehicle','הרכב נמכר','המכירה עוצרת גם פעולות פרסום שהתחילו קודם. אם הקונה עדיין לא אסף את הרכב, הוא בכל זאת אינו זמין למכירה.','action','sale-start','sale'],
+   ['stop','sale','הסרה מהאתר','האתר מסיר מיד את הרכב מרשימת הזמינים. הקישור לעמוד נשמר ומציג ״נמכר״.','ok','siteSold','sale'],
+   ['ads','sale','בדיקת המודעות','בודקים אם נותרה מודעה של הרכב ביד 2 או ב־Meta. מסירים רק את ההצעה של הרכב שנמכר.','decision','remove','remove'],
+   ['cleared','ads','המודעות הוסרו','בודקים שהקונה כבר לא רואה הצעה לרכב הזה ושומרים את תוצאות ההסרה.','ok','saleEnd','report'],
+   ['manual','ads','אין אישור להסרה','אם עדיין רואים את המודעה אחרי בקשת הסרה, פותחים טיפול ידני. משאירים את המשימה פתוחה עד שבודקים שוב.','wait','manual-start','remove'],
+   ['back','vehicle','ביטול מכירה','העסקה התבטלה והמרצדס שוב זמינה. בודקים מה כבר הוסר כדי לא ליצור מודעות כפולות.','action','return-start','cancel'],
+   ['remains','back','מה עדיין באוויר?','עוצרים הסרות שטרם בוצעו. לא משנים מודעה קיימת שנבדקה ונמצאה תקינה.','decision','returned','cancel'],
+   ['again','remains','אישור להחזרת פרסום','רק ערוץ שכבר הסיר את ההצעה צריך אישור לפרסם אותה מחדש.','action','restore','cancel']
+  ]
+ },
+ stock:{
+  title:'קליטת רכב בסניף',
+  summary:'מנהלת סניף רעננה מרכזת את הפרטים והתמונות בכרטיס אחד לכל רכב.',
+  nodes:[
+   ['intake',null,'פתיחת כרטיס רכב','מנהלת הסניף מזינה פרטים, מחיר וקילומטרים בלוח ״מלאי רכבים״. הכרטיס ישמש מקור משותף לכל הפרסומים.','start','intake',''],
+   ['vin','intake','מספר השלדה תקין?','בודקים את המספר המלא ואת שורת המלאי כדי לזהות את הרכב גם כשיש כמה כלי רכב מאותו דגם.','decision','intake','identity'],
+   ['missing','vin','חסר מספר שלדה','משלימים את מספר השלדה לפני פתיחת בקשת פרסום. הכרטיס לא יישלח לערוצים עד לזיהוי הרכב.','stop','identity','identity'],
+   ['duplicate','vin','נמצאה כפילות','שתי שורות פעילות לאותו מספר מחייבות בירור. בודקים אם זו חזרה אמיתית למלאי או כרטיס כפול.','wait','','identity'],
+   ['photos','vin','המספר תקין','מצלמים את הרכב ובודקים שהתמונות שייכות לכרטיס הנכון. כל ערוץ יבדוק את התאמתן לדרישותיו.','action','photos',''],
+   ['stock','photos','הרכב זמין למכירה','מנהלת הסניף משנה את ״סטטוס מלאי״ ל״במלאי״. המערכת פותחת בקשה אחת ב״טיפול בפרסום״ ובעלי הסוכנות בוחרים את הערוצים.','ok','stockReady','publish'],
+   ['hold','photos','הרכב עדיין לא זמין','אם הרכב טרם הגיע, נמכר מראש או שמור ללקוח, בודקים את זמינותו לפני שמציעים אותו לקונים.','wait','','identity']
+  ]
+ },
+ publish:{
+  title:'בחירת ערוצי הפרסום',
+  summary:'כל ערוץ מקבל אישור משלו. עיכוב בערוץ אחד לא עוצר את הטיפול באחרים.',
+  nodes:[
+   ['arrived',null,'טיפול בפרסום','עדכון המלאי יצר בקשה אחת המקושרת לרכב. בעלי הסוכנות בוחרים איפה לפרסם ומה להציג לקונים.','start','arrived',''],
+   ['choose','arrived','אילו ערוצים נבחרו?','אפשר לבחור אתר, יד 2 ו־Meta בכל שילוב. לכל ערוץ נשמרים המחיר ואופן ההצגה שאושרו עבורו.','decision','choose',''],
+   ['approved','choose','נבחר ערוץ אחד או יותר','בודקים מחדש שהרכב במלאי ושהאישור תואם את המחיר והתמונות. ממשיכים במקביל רק בערוצים שנבחרו.','action','approved',''],
+   ['website','approved','ערוץ אתר שייאל','מכינים עמוד לרכב ומוודאים שהתמונה, התיאור, הקישור ואופן הצגת המחיר תואמים לכרטיס.','action','draft','web'],
+   ['yad','approved','ערוץ יד 2','בודקים אם קיימת מודעה ומוודאים שהתמונות וסוג המודעה מתאימים לפני שליחה.','action','post','yad'],
+   ['meta','approved','ערוץ מטה','מכינים טיוטה מושהית. הטיוטה אינה מפעילה תקציב פרסום.','action','metaDraft','meta'],
+   ['none','choose','לא נבחר ערוץ','הרכב נשאר במלאי. לא נפתחת מודעה חדשה ולא משנים פרסום קיים.','ok','none',''],
+   ['changed','arrived','פרטי הרכב השתנו','שינוי לאחר אישור מחייב בדיקה חוזרת. אם הרכב נמכר, עוצרים את פעולות הפרסום שלו ומבררים מה כבר עלה.','decision','price','reconciliation'],
+   ['end','arrived','אימות וסיכום התוצאות','אחרי הטיפול בודקים בכל ערוץ מה רואה הקונה. הלוח מציג תוצאות שאומתו ומפרט מה נשאר פתוח.','ok','published','report']
+  ]
+ },
+ web:{
+  title:'פרסום באתר שייאל',
+  summary:'בודקים את העמוד לפני אישור ואת מה שהקונה רואה אחרי הפרסום.',
+  nodes:[
+   ['card',null,'כרטיס הרכב אושר','מנהל תפעול האתר בצוות דור מקבל את פרטי הרכב והתמונות. אם כבר קיים עמוד מתאים, עובדים באותה כתובת.','start','approved',''],
+   ['ready','card','יש פרטים ותמונה מתאימה?','דרושים פרטי רכב ותמונה ראשית מתאימה לעמוד. כשחסר פרט, העמוד נשאר בטיוטה והערוצים האחרים ממשיכים.','decision','',''],
+   ['no','ready','חסר פרט או צילום','משלימים את המידע או תמונת השער. לא מפרסמים עמוד חלקי ולא דורסים שדות שמנהל האתר ערך ידנית.','wait','',''],
+   ['yes','ready','בדיקת עמוד הרכב','מנהל ה־SEO בודק את כותרת העמוד, התיאור וכתובת הקישור. בעלי הסוכנות בודקים את הטיוטה ואת המחיר שנבחר.','decision','draft',''],
+   ['live','yes','העמוד אושר','העמוד מצטרף לקטלוג. אנליסט האתר פותח את הקישור, מאמת את הצגת המחיר ורק אז מעדכנים את הלוח.','ok','site','report'],
+   ['later','yes','ממתינים לאישור','שומרים טיוטה בלבד. הקונה לא רואה אותה ולא נשלח עדכון על פרסום שהושלם.','wait','',''],
+   ['sold','card','הרכב נמכר','מסירים מיד את ההצעה מהקטלוג. מי ששמר את הכתובת יראה שהרכב נמכר.','action','siteSold','alternate']
+  ]
+ },
+ yad:{
+  title:'פרסום מודעה ביד 2',
+  summary:'הודעת שליחה עדיין אינה הוכחה לפרסום. בודקים אם המודעה הופיעה בפועל.',
+  nodes:[
+   ['yad',null,'פרסום ביד 2','סוכן יד 2 מזהה את הרכב, מחפש מודעה קיימת ובודק את המידע שאושר.','start','post','yadRules'],
+   ['verify','yad','אפשר להכין מודעה?','בודקים תמונות, פרטי רכב ומקום פנוי בסוג המודעה שנבחר. מודעה קיימת מתעדכנת במקום לפתוח כפילות.','decision','','yadRules'],
+   ['photos','verify','חסרות תמונות','לפי נוהל הסוכנות דרושות שבע תמונות שונות ליד 2. אפשר להשלים את החסר או להמשיך בערוצים האחרים.','wait','missing-photos',''],
+   ['fixed','photos','התמונות הושלמו','בודקים שוב את המקום הפנוי ומאשרים את הגרסה המתוקנת. עמוד שכבר פורסם באתר נשאר כפי שהיה.','action','again',''],
+   ['capacity-again','photos','התמונות הושלמו, אין מקום','התמונות מוכנות, אבל המכסה עדיין מלאה. לא קונים מקום נוסף ולא מעלים מודעה בלי מקום פנוי.','wait','slots','yadRules'],
+   ['skip','photos','ממשיכים בלי יד 2','החוסר נשאר פתוח ביד 2 בלבד. אם האתר אושר, פרסום הרכב באתר יכול להימשך.','wait','skip-yad','report'],
+   ['capacity','verify','אין מקום במסלול','לא רוכשים מקום נוסף. אפשר לפנות מקום באישור או להשאיר את הבקשה בטיפול.','wait','no-slots','yadRules'],
+   ['post','verify','המודעה מוכנה לאישור','בעלי הסוכנות בודקים את התוכן וסוג המודעה. בהדמיה, אחרי האישור המערכת בודקת שוב את המלאי ושולחת את המודעה.','action','post',''],
+   ['result','post','מה קרה אחרי השליחה?','בודקים את התוצאה בערוץ עצמו. כל עוד אין אימות, העמודה ״ערוץ יד 2״ לא תקבל את הערך ״עלה״.','decision','sent',''],
+   ['ok','result','המודעה נמצאה','משווים את המודעה לרכב ושומרים את מספר המודעה ותאריך הפרסום.','ok','confirmed','report'],
+   ['unknown','result','לא התקבל אישור','ייתכן שהפרסום הצליח למרות שלא התקבלה תשובה. קודם בודקים את רשימת המודעות לפי הרכב.','wait','timeout','recovery'],
+   ['sale','yad','הרכב נמכר','בודקים את מספר המודעה לפני הסרה ומאמתים שההצעה אכן ירדה.','action','remove','remove']
+  ]
+ },
+ recovery:{
+  title:'מה עושים אם לא הגיע אישור מיד 2?',
+  summary:'המודעה כבר נשלחה. לפני ניסיון נוסף צריך לברר אם היא פורסמה.',
+  nodes:[
+   ['sent',null,'המודעה נשלחה','בעלי הסוכנות אישרו את ההצעה. בקשת הפרסום יצאה ליד 2, אבל לא התקבלה תשובה.','start','timeout',''],
+   ['find','sent','האם המודעה קיימת?','מחפשים את הרכב ברשימת המודעות ומוודאים שמדובר באותו רכב. כך נמנעים מפרסום כפול.','decision','uncertain',''],
+   ['yes','find','נמצאה מודעה תואמת','משווים את הפרטים, שומרים את מספר המודעה ומאשרים שהרכב מוצע לקונים. לא שולחים שוב.','ok','yad-found','report'],
+   ['no','find','אומת שאין מודעה','אפשר לבקש אישור חדש. עד אז הרכב לא יישלח שוב לפרסום.','decision','yad-absent',''],
+   ['retry','no','ניתן אישור חדש','בודקים שוב את המלאי ואת גרסת המודעה לפני השליחה. אם הרכב נמכר, לא מפרסמים.','action','retry','yad'],
+   ['pending','no','ממתינים לאישור','הבקשה נשארת פתוחה. אין שליחה חוזרת בלי החלטה מפורשת.','wait','',''],
+   ['unknown','find','אי אפשר לאמת','שומרים את הבקשה כפתוחה לבירור ידני. אין פרסום נוסף ואין סימון של הצלחה.','stop','','reconciliation'],
+   ['sold','sent','הרכב נמכר בזמן הבדיקה','עוצרים את ההעלאה. אם המודעה כבר הופיעה, בודקים את זהותה ומעבירים אותה לטיפול בהסרה.','action','','remove']
+  ]
+ },
+ meta:{
+  title:'מודעה בפייסבוק ובאינסטגרם',
+  summary:'אפשר לאשר את תוכן המודעה ולהשאיר אותה מושהית עד לאישור התקציב.',
+  nodes:[
+   ['brief',null,'ערוץ מטה נבחר','בעלי הסוכנות בוחרים מחיר מלא, החזר חודשי או שניהם. צוות יון מכין תמונה ונוסח שתואמים לרכב.','start','choose',''],
+   ['content','brief','התוכן אושר?','מנהל הביצועים בודק את ההצעה ומעביר לבעלי הסוכנות את הנוסח, התמונה והתקציב היומי.','decision','',''],
+   ['hold','content','ממתינים לאישור תוכן','שינוי בתמונה, במחיר, בשנת הייצור, בקילומטרים או בתנאי המימון מבטל את תוקף האישור הקודם.','wait','',''],
+   ['draft','content','טיוטה מושהית','לאחר אישור התוכן, בונה הקמפיינים מכין טיוטה מושהית בלוח ״מודעות למדיה״. הטיוטה אינה מוצגת לקונים.','decision','metaDraft',''],
+   ['paused','draft','הטיוטה נשארת מושהית','המודעה אינה פעילה, אין הוצאה והקונה לא רואה אותה.','ok','meta-paused','report'],
+   ['active','draft','הפעלה אושרה','בהדמיה בלבד, אנליסט המודעות בודק שהגרסה שאושרה מוצגת לקונים. לא מופעל מסע פרסום אמיתי.','ok','meta-live','report'],
+   ['sold','brief','הרכב נמכר','מזהים כל מודעה שמציגה את הרכב ובודקים אם יש בה גם רכבים אחרים. הקמפיין הכללי נשאר פעיל.','action','review','remove']
+  ]
+ },
+ price:{
+  title:'שינוי מחיר של רכב שכבר פורסם',
+  summary:'כל ערוץ נבדק בנפרד לפי המחיר שמוצג בו כרגע.',
+  nodes:[
+   ['edit',null,'עדכון מחיר במלאי','מנהלת הסניף משנה את ״מחיר ללקוח בטלפון״. המחיר החדש נשמר במלאי לפני שינוי המודעות.','start','editAmount',''],
+   ['what','edit','מה מוצג לקונה?','משווים את ההצעה שמופיעה בכל ערוץ למחיר המעודכן. ייתכן שבכל ערוץ מוצג מחיר אחר.','decision','priceConfirm',''],
+   ['none','what','מודעה ללא מחיר','למודעה אין מחיר פומבי שצריך לשנות. היא נשארת עם אותו מספר מודעה.','ok','no-price',''],
+   ['monthly','what','החזר חודשי בלבד','אם ההחזר לא השתנה, שינוי מחיר הרכב לא מצריך עדכון של ההחזר המוצג.','ok','monthly-price',''],
+   ['full','what','מחיר מלא או שניהם','בעלי הסוכנות מאשרים בנפרד את המחיר החדש לכל הצעה שמציגה את המחיר המלא.','decision','price',''],
+   ['website','full','מחיר באתר שייאל','בודקים את העמוד הקיים ומעדכנים רק את המחיר שאושר, בלי לשנות את כתובת העמוד.','action','price-approve-site',''],
+   ['yad','full','מחיר ביד 2','משנים את ההצעה הקיימת, בלי מודעה חדשה ובלי שימוש במקום נוסף.','action','price-approve-yad2',''],
+   ['meta','full','מחיר בתמונת המודעה','בונה הקמפיינים מעדכן גם את התמונה והנוסח. האישור החדש חל רק על הגרסה שנבדקה.','action','price-approve-meta',''],
+   ['changed','meta','העיצוב עודכן','אחרי האישור אנליסט המודעות משווה את המחיר בתמונה ובנוסח למחיר המעודכן בכרטיס. ההצעה לרכב השני אינה משתנה.','ok','price-meta','report'],
+   ['defer','edit','העדכון נדחה','המחיר הישן נשאר גלוי בערוץ שלא קיבל אישור. הסיכום מציין את הפער במקום להציג עדכון שהושלם.','wait','defer-price','report'],
+   ['done','edit','בדיקה חוזרת','האנליסטים משווים את התוצאה בפועל לכל אישור. מחיר שלא עודכן נשאר בטיפול.','ok','priceEnd','report']
+  ]
+ },
+ sale:{
+  title:'הרכב נמכר',
+  summary:'מרגע המכירה הרכב אינו זמין לקונה אחר, גם אם הוא עדיין במגרש.',
+  nodes:[
+   ['sale',null,'דיווח מכירה במלאי','מנהלת הסניף משנה את סטטוס המלאי. מזהים את הרכב לפי מספר השלדה ובודקים מה עדיין מפורסם.','start','sale-start',''],
+   ['sold','sale','נמכר','המכונית נמכרה. עוצרים הכנות פתוחות ומוודאים שלא תישלח מודעה שממתינה לפרסום.','action','sold',''],
+   ['waiting','sale','נמכר ומחכה לאיסוף','גם הסטטוס ״נמכר- עדיין נמצא במגרש״ מפסיק את פרסום הרכב. אין צורך להמתין למסירה.','action','sold-waiting',''],
+   ['where','sale','מה צריך להסיר?','שני מצבי המכירה מפעילים אותה בדיקה. מאמתים בנפרד את האתר ואת המודעות שבאוויר.','decision','sold',''],
+   ['web','where','האתר מתעדכן מיד','ההצעה יוצאת מהקטלוג. מי ששמר קישור רואה שהרכב נמכר. אם יש רכב דומה, בודקים איזו חלופה מתאימה.','ok','siteSold','alternate'],
+   ['yad','where','הסרה מיד 2','מזהים את המודעה של הרכב שנמכר, מבקשים אישור להסרה ומוודאים שהיא כבר לא פעילה.','action','remove','remove'],
+   ['meta','where','עדכון ב־Meta','בודקים אם צריך לעצור מודעה ייעודית או לשמור הצעה של רכב אחר שמופיע באותו עיצוב.','decision','review','remove'],
+   ['closed','where','אימות בכל ערוץ','משווים את כל התוצאות למצב המלאי. פער פתוח מחייב המשך טיפול.','ok','saleEnd','report'],
+   ['back','sale','העסקה בוטלה','עוצרים הסרות שטרם בוצעו. מה שעדיין באוויר נבדק לפני החלטה על פרסום מחדש.','action','return-start','cancel']
+  ]
+ },
+ remove:{
+  title:'הסרת מודעות אחרי מכירה',
+  summary:'הודעת מכירה מפעילה בדיקה של המודעות הקיימות, כולל מודעות שהועלו ידנית.',
+  nodes:[
+   ['channels',null,'המרצדס נמכרה','באתר מופיע ״נמכר״. כעת בודקים אם היא עדיין מוצעת למכירה ביד 2, בפייסבוק או באינסטגרם.','start','sold',''],
+   ['yad','channels','המודעה ביד 2','מזהים את הרכב ואת מספר המודעה לפני שמאשרים להסיר אותה. גם מודעה שנוצרה ידנית נבדקת.','decision','remove',''],
+   ['gone','yad','ההסרה אומתה','רק אחרי שנבדק שהמודעה ירדה מסמנים ״ירד״ ומעדכנים את המקום הפנוי.','ok','down','report'],
+   ['manual','yad','המודעה עדיין מוצגת','אם אין אישור להסרה או אם ההצעה עדיין מופיעה, איש צוות מסיר אותה ובודק את הקישור. עד אז המשימה פתוחה.','wait','manual-start',''],
+   ['mismatch','yad','המספר שייך לרכב אחר','לא מסירים מודעה של רכב אחר. עוצרים לבירור התאמת המספר לרכב.','stop','','identity'],
+   ['meta','channels','מה מציגה מודעת Meta?','צוות יון בודק את תוכן המודעה, התמונה והיעד שלה. אישור ההסרה מתייחס רק לרכב שנמכר.','decision','review',''],
+   ['single','meta','רק המרצדס','אחרי אישור עוצרים רק את המודעה שמציעה את הרכב שנמכר. קמפיין הסוכנות הכללי נשאר פעיל.','action','single-ad',''],
+   ['shared','meta','המרצדס ורכב נוסף','מאשרים גרסה חלופית שבה ה־BMW נשארת. עצירת המודעה כולה עלולה להסיר גם את הרכב הזמין.','action','shared-ad',''],
+   ['replaced','shared','ה־BMW נשארה באוויר','מאמתים את התמונה, הטקסט והקישור החדשים. המרצדס כבר אינה מוצעת במודעה.','ok','reviewed','report'],
+   ['general','meta','קמפיין כללי','קמפיין שאינו מציג את הרכב שנמכר ממשיך ללא שינוי.','ok','','']
+  ]
+ },
+ cancel:{
+  title:'ביטול מכירה והחזרה למלאי',
+  summary:'בודקים מה כבר הוסר ומה נשאר גלוי. אין הפעלה חוזרת אוטומטית של פרסומים.',
+  nodes:[
+   ['cancel',null,'העסקה בוטלה','מנהלת הסניף מחזירה את הרכב ל״במלאי״. האוטומציה מבטלת הסרות שעדיין לא בוצעו.','start','return-start',''],
+   ['state','cancel','מה מצב הפרסום?','בודקים את אותו רכב ואת אותה כניסה למלאי. בוחנים כל ערוץ לפני שמבקשים לפרסם מחדש.','decision','returned',''],
+   ['present','state','עדיין מופיע לקונים','פרסום קיים ותקין נשאר כפי שהוא. לא מעלים אותו שוב.','ok','returned',''],
+   ['off','state','הפרסום כבר ירד','בוחרים אם להחזיר את ההצעה ומבקשים אישור חדש לערוצים החסרים בלבד.','action','restore','publish'],
+   ['uncertain','state','חסרה תשובה להסרה','בודקים קודם את הקישור. פעולה חוזרת לפני אימות עלולה ליצור כפילות.','wait','verify-return','recovery'],
+   ['returned','cancel','הרכב חזר בעסקה חדשה','זו כניסה חדשה של אותו רכב למלאי. מזהים את השורה הנוכחית ושומרים את המידע על המכירה הקודמת כהיסטוריה.','action','','identity']
+  ]
+ },
+ report:{
+  title:'אימות התוצאות וסגירת הטיפול',
+  summary:'בודקים כל ערוץ בפני עצמו. הצלחה של ערוץ אחד אינה הוכחה שהאחרים הצליחו.',
+  nodes:[
+   ['result',null,'מה רואה הקונה?', 'לאחר כל פרסום, שינוי או הסרה משווים את מה שרואים בערוץ לכרטיס המלאי ולאישור שקיבל.','start','published',''],
+   ['web','result','בדיקת הקישור באתר','אנליסט האתר בצוות דור פותח את הקישור ומוודא שהדגם, הזמינות והמחיר תואמים לכרטיס הרכב.','action','site','web'],
+   ['yad','result','בדיקת מספר מודעה','תפעול יד 2 מחפש את המודעה המתאימה. רושמים פרסום או הסרה רק אחרי שמוודאים שזו המודעה של הרכב הנכון.','action','confirmed','yad'],
+   ['meta','result','בדיקת המודעה ב־Meta','אנליסט המודעות בצוות יון מאמת אם הטיוטה פעילה או מושהית ואילו רכבים מופיעים בה.','action','metaResult','meta'],
+   ['check','result','האם התוצאה אומתה?','שומרים את התוצאה, מועד הבדיקה והתקלה אם קיימת. הדיווח מסביר באיזה ערוץ נדרשת התערבות.','decision','',''],
+   ['done','check','התוצאה תואמת','מסמנים ״עלה״ או ״ירד״ לפי הפעולה שנבדקה ושומרים את הקישור או מספר המודעה.','ok','published',''],
+   ['remain','check','חסר אישור או יש פער','משאירים את הטיפול פתוח לבירור. לא משנים את הנתונים כדי שייראו תקינים ולא מנסים שוב בלי אימות.','wait','skip-yad','reconciliation']
+  ]
+ },
+ ...(typeof extendedMaps==='object'?extendedMaps:{})
+};
+
+'use strict';
+const app=document.getElementById('map-app');
+const $=id=>document.getElementById(id);
+const make=(tag,label,css)=>{
+  const n=document.createElement(tag);
+  if(label)n.textContent=label;
+  if(css)n.className=css;
+  return n;
+};
+const control=(label,fn,css)=>{
+  const n=make('button',label,css);n.type='button';n.addEventListener('click',fn);return n;
+};
+const modes={start:'נקודת התחלה',action:'פעולה',decision:'החלטה',ok:'תוצאה',wait:'המתנה לבדיקה',stop:'נדרש בירור'};
+const topics={overview:'כל התהליך',stock:'קליטת רכב',publish:'בחירת ערוצים',web:'אתר שייאל',yad:'פרסום ביד 2',recovery:'יד 2 · אין אישור פרסום',meta:'Meta · פייסבוק ואינסטגרם',price:'שינוי מחיר',sale:'הרכב נמכר',remove:'הסרת מודעות',cancel:'ביטול מכירה',report:'אימות וסיכום',identity:'זיהוי הרכב',alternate:'רכב חלופי לאחר מכירה',reconciliation:'בירור תקלות וכפילויות',yadRules:'דרישות יד 2'};
+const byTopic={};
+for(const [code,name] of Object.entries(topics)){
+  const option=make('option',name);option.value=code;$('topic').append(option);
+  const entries=new Map();
+  maps[code].nodes.forEach(([id,parent,title,copy,kind,demo,sub])=>{
+    entries.set(id,{id,parent,title,copy,kind,demo,sub,children:[]});
+  });
+  let first=null;
+  for(const n of entries.values()){
+    if(n.parent)entries.get(n.parent).children.push(n);else first=n;
+  }
+  byTopic[code]={entries,first};
+}
+$('brand').src=MAP_LOGO;
+let current='overview',active='',trail=[],zoom=1,tree=null,metrics={};
+const compact=()=>app.clientWidth<=880;
+const vertices=()=>$('points').querySelectorAll('button');
+const lineNS='http://www.w3.org/2000/svg';
+const normalize=q=>q.toLowerCase().replace(/[\s\-–״"׳’·־]/g,'');
+const jumpToHash=()=>{
+  const [,topic,nodeId]=/^#([A-Za-z0-9-]+)(?:\/([A-Za-z0-9-]+))?$/.exec(location.hash)||[];
+  const key=Object.hasOwn(byTopic,topic)?topic:'overview';
+  changeTopic(key,nodeId,false,!!nodeId);
+};
+function saveAddress(){
+  const hash='#'+current+'/'+active;
+  try{history.replaceState(null,'',hash)}catch{/* Embedded local files can lack a URL. */}
+}
+function showResults(){
+  const word=normalize($('map-search').value.trim());
+  const container=$('hits');container.replaceChildren();
+  container.hidden=!word;
+  if(!word)return;
+  const matches=[];
+  for(const [code,graph] of Object.entries(byTopic))for(const n of graph.entries.values()){
+    const line=normalize(n.title),related=normalize(topics[code]+' '+n.copy);
+    const score=line===word?3:line.includes(word)?2:related.includes(word)?1:0;
+    if(score)matches.push({n,code,score});
+  }
+  for(const {n,code} of matches.sort((a,b)=>b.score-a.score).slice(0,10)){
+    const b=control('',()=>{hideResults();$('map-search').value='';changeTopic(code,n.id,true,true)});
+    b.append(make('strong',n.title),make('small',topics[code]));container.append(b);
+  }
+  if(!matches.length)container.append(make('p','לא מצאנו שלב מתאים. נסו מילה אחרת, למשל ״תמונות״.'));
+}
+function hideResults(){$('hits').hidden=true}
+function changeTopic(code,key=null,remember=true,inspect=false){
+  if(!Object.hasOwn(byTopic,code))return;
+  if(remember&&tree&&code!==current)trail.push([current,active]);
+  if(!remember&&code==='overview'&&!key)trail=[];
+  if(trail.length>50)trail.shift();
+  current=code;tree=byTopic[code];active=tree.entries.has(key)?key:tree.first.id;
+  $('topic').value=code;
+  $('map-title').textContent=maps[code].title;
+  $('map-summary').textContent=maps[code].summary;
+  $('map-prev').hidden=!trail.length;
+  $('map-home').hidden=code==='overview'&&active===tree.first.id;
+  zoom=1;$('points').replaceChildren();hideResults();
+  const sequence=[];
+  function visit(n,depth){
+    n.depth=depth;sequence.push(n);
+    const label=make('span',n.title,'map-label');
+    const b=control('',()=>focusNode(n.id,true,false),'map-node');
+    b.dataset.node=n.id;b.dataset.kind=n.kind;b.dir='rtl';if(n.sub)b.dataset.topicLink=n.sub;
+    b.setAttribute('aria-label',n.title+' · '+modes[n.kind]);
+    const mark=make('i','',n.kind);mark.setAttribute('aria-hidden','true');
+    b.append(mark,label);
+    n.button=b;$('points').append(b);
+    n.children.forEach(child=>visit(child,depth+1));
+  }
+  visit(tree.first,0);metrics.sequence=sequence;
+  layout();
+  $('viewport').scrollLeft=0;$('viewport').scrollTop=0;
+  focusNode(active,inspect,inspect);
+}
+function focusNode(key,inspect=true,move=true){
+  const n=tree.entries.get(key);if(!n)return;
+  active=key;hideResults();
+  const walk=new Set();let v=n;
+  while(v){walk.add(v.id);v=tree.entries.get(v.parent)}
+  for(const node of tree.entries.values()){
+    const selected=node.id===key;
+    node.button.setAttribute('aria-pressed',String(selected));
+    node.button.classList.toggle('on-route',walk.has(node.id));
+    node.button.classList.toggle('outgoing',node.parent===key);
+    if(node.line)node.line.classList.toggle('traced',walk.has(node.id)||node.parent===key);
+  }
+  $('map-home').hidden=current==='overview'&&key===tree.first.id;
+  $('kind').textContent=modes[n.kind];
+  $('kind').dataset.kind=n.kind;
+  $('node-title').textContent=n.title;$('node-copy').textContent=n.copy;
+  const depends=$('depends');depends.replaceChildren();depends.hidden=!n.parent;
+  if(n.parent)depends.append(make('small','השלב הקודם'),control(tree.entries.get(n.parent).title,()=>focusNode(n.parent)));
+  const go=$('go-branch');go.hidden=!n.sub;
+  if(n.sub)go.textContent='פתיחת המסלול · '+topics[n.sub];
+  const actions=$('branches');actions.replaceChildren();actions.hidden=!n.children.length;
+  if(n.children.length){
+    actions.append(make('h4',current==='overview'&&!n.parent?'מה השתנה במלאי?':n.children.length>1?'מה האפשרויות?':'השלב הבא'));
+    n.children.forEach(child=>{
+      const b=control('',()=>focusNode(child.id));
+      b.append(make('span',child.title),make('span','←','arr'));actions.append(b);
+    });
+  }
+  const demo=$('try-node');
+  demo.hidden=!n.demo;demo.classList.toggle('main-action',!n.sub);
+  if(n.demo)demo.setAttribute('href','./index.html#demo/'+n.demo);else demo.removeAttribute('href');
+  demo.textContent=n.id==='vehicle'?'להתחלת ההדמיה':'פתיחת השלב בהדמיה';
+  $('rule-note').hidden=!!(n.demo||n.sub||n.children.length);
+  app.classList.toggle('show-detail',inspect&&compact());
+  $('inspector').scrollTop=0;saveAddress();
+  if(move)reveal(n);
+  if(inspect&&compact())$('inspector-close').focus({preventScroll:true});
+}
+function reveal(n){
+  const view=$('viewport');
+  const a=view.getBoundingClientRect(),b=n.button.getBoundingClientRect();
+  const scroll={left:0,top:0};
+  if(b.left<a.left+12||b.right>a.right-12)scroll.left=(b.left+b.right-a.left-a.right)/2;
+  if(b.top<a.top+12||b.bottom>a.bottom-12)scroll.top=(b.top+b.bottom-a.top-a.bottom)/2;
+  if(scroll.left||scroll.top)view.scrollBy({...scroll,behavior:'auto'});
+}
+// A single parent tree keeps the path legible. Cross-process links lead to a
+// separate branch, keeping irrelevant dependencies off the current drawing.
+function layout(){
+  if(!tree)return;
+  const viewport=$('viewport'),mind=$('mind'),w=Math.floor(viewport.clientWidth),small=compact();
+  if(!w)return;
+  const seq=metrics.sequence;
+  const maxDepth=Math.max(...seq.map(n=>n.depth));
+  const pad=small?14:22;
+  const span=small?0:Math.max(36,Math.min(68,w*.056));
+  const nw=small?0:Math.max(152,Math.min(216,(w-pad*2-span*maxDepth)/(maxDepth+1)));
+  let contentW=small?w:Math.max(w,Math.round((nw*(maxDepth+1)+span*maxDepth+pad*2)*zoom));
+  const col=small?0:(contentW-2*pad-nw*zoom)/maxDepth;
+  const leafCount=seq.filter(n=>!n.children.length).length;
+  const pitch=small?0:Math.max(64,Math.min(104,(viewport.clientHeight-pad*2-2)/leafCount))*zoom;
+  let cursor=0,treeH=0;
+  function branch(n){
+    n.w=small?w-2*pad-n.depth*19:nw*zoom;
+    n.x=small?pad:contentW-pad-n.depth*col-n.w;
+    n.h=small?54:Math.min(62*zoom,pitch-11);
+    if(small){n.y=pad+cursor+27;cursor+=64}
+    n.children.forEach(branch);
+    if(!small){
+      if(!n.children.length){n.y=cursor+pitch/2;cursor+=pitch}
+      else n.y=(n.children[0].y+n.children[n.children.length-1].y)/2;
+    }
+  }
+  branch(tree.first);treeH=Math.max(cursor+2*pad,viewport.clientHeight);
+  const offset=small?0:(treeH-cursor)/2;
+  mind.style.width=contentW+'px';mind.style.height=treeH+'px';
+  for(const n of seq){
+    n.y+=offset;
+    Object.assign(n.button.style,{width:n.w+'px',height:n.h+'px',top:(n.y-n.h/2)+'px',left:n.x+'px',
+      fontSize:(small?16:Math.max(14,Math.min(17,(nw-14)/10)*Math.min(zoom,1.2)))+'px'});
+  }
+  const svg=$('wires');svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+contentW+' '+treeH);
+  svg.setAttribute('width',String(contentW));svg.setAttribute('height',String(treeH));
+  for(const n of seq){
+    if(!n.parent)continue;
+    const p=tree.entries.get(n.parent);
+    const g=document.createElementNS(lineNS,'g'),line=document.createElementNS(lineNS,'path');
+    const edge=n.x+n.w;
+    const start=small?p.x+p.w-9:p.x,sy=small?p.y+p.h/2:p.y;
+    const mid=small?start:(start+edge)/2;
+    const path=small?'M'+start+' '+sy+' V'+n.y+' H'+edge:
+      'M'+start+' '+sy+' H'+mid+' V'+n.y+' H'+edge;
+    line.setAttribute('d',path);line.dataset.edge=n.id;
+    const arrow=document.createElementNS(lineNS,'path');
+    arrow.setAttribute('d','M'+(edge+6)+' '+(n.y-4)+' L'+(edge+1)+' '+n.y+' L'+(edge+6)+' '+(n.y+4));
+    g.append(line,arrow);svg.append(g);n.line=g;
+    g.classList.toggle('traced',n.button.classList.contains('on-route')||n.parent===active);
+  }
+  $('bigger').disabled=zoom>=1.5;$('smaller').disabled=zoom<=.9;
+  $('instruction').textContent=small?'בחרו שלב כדי לראות את התנאים והתוצאה.':'בחרו שלב כדי לראות מה קדם לו ומה יקרה אחריו.';
+  if(!small)app.classList.remove('show-detail');
+}
+function dismissInspector(){
+  app.classList.remove('show-detail');
+  tree.entries.get(active)?.button.focus({preventScroll:true});
+}
+$('map-home').onclick=()=>{trail=[];changeTopic('overview',null,false)};
+$('map-prev').onclick=()=>{const previous=trail.pop();if(previous)changeTopic(...previous,false)};
+$('go-branch').onclick=()=>{const to=tree.entries.get(active)?.sub;if(to)changeTopic(to)};
+$('inspector-close').onclick=dismissInspector;
+$('topic').onchange=e=>changeTopic(e.target.value);
+$('map-search').oninput=showResults;
+$('map-search').onfocus=showResults;
+$('map-search').onkeydown=e=>{if(e.key==='ArrowDown'){$('hits').querySelector('button')?.focus();e.preventDefault()}};
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('.lookup'))hideResults();
+ if(app.classList.contains('show-detail')&&!e.target.closest('#inspector')&&!e.target.closest('.map-node'))app.classList.remove('show-detail');
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){hideResults();if(app.classList.contains('show-detail'))dismissInspector()}
+});
+for(const [id,inc] of [['bigger',.1],['smaller',-.1],['fit',0]]){
+  $(id).onclick=()=>{zoom=inc?Math.max(.9,Math.min(1.5,Math.round((zoom+inc)*10)/10)):1;layout();reveal(tree.entries.get(active))};
+}
+let drag=null;
+$('viewport').addEventListener('pointerdown',e=>{
+ if(e.button!==0||e.target.closest('button')||e.pointerType==='touch')return;
+ const v=$('viewport');drag={x:e.clientX,y:e.clientY,l:v.scrollLeft,t:v.scrollTop};v.setPointerCapture(e.pointerId);v.classList.add('drag');
+});
+$('viewport').addEventListener('pointermove',e=>{
+ if(!drag)return;const v=$('viewport');
+ v.scrollLeft=drag.l+drag.x-e.clientX;v.scrollTop=drag.t+drag.y-e.clientY;
+});
+$('viewport').addEventListener('lostpointercapture',()=>{drag=null;$('viewport').classList.remove('drag')});
+window.addEventListener('hashchange',jumpToHash);
+window.addEventListener('resize',layout);
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>layout()).observe($('viewport'));
+jumpToHash();
+})();
+</script>
+<noscript>יש לפתוח את ההדמיה בדפדפן שמאפשר JavaScript.</noscript></body></html>
