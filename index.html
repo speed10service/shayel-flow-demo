@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-rgs30P+YIHICT71qpia0f0jqP4Qr8YivvlPzMac1T+A='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-rXYuEuqV2sy306eS0s82sg1UdhyHsK6791yKqbvu+Yw='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>שייאל מוטורס | מהמלאי למכירה</title>
 <style>body{margin:0;padding:clamp(4px,1.4vw,20px);background:#edf1f7}#motor-route{box-shadow:0 12px 45px #31476610}@media(prefers-color-scheme:dark){body{background:#101726}}</style>
 </head><body><style>
@@ -762,6 +762,64 @@ body:has(#mv-cover[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  #motor-route *,#motor-route *:after,#motor-route *:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Transport follows Hebrew reading order. The first step is at the right edge. */
+#motor-route .controls .player{direction:rtl;gap:8px}
+#motor-route .player .play{gap:9px}
+#motor-route .step-nav{display:inline-flex;gap:3px;min-height:44px;padding-inline:6px;border-radius:7px;color:var(--sub);font-size:15px}
+#motor-route .step-nav i{width:19px;height:19px}
+#motor-route .step-nav:hover{background:var(--soft)}
+#motor-route .controls{flex-wrap:wrap}
+#motor-route .controls .progress{min-width:128px}
+@container route (max-width:800px){
+ #motor-route .controls{display:grid;grid-template-columns:1fr auto;grid-template-areas:'meter meter' 'player speed';align-items:center;gap:5px}
+ #motor-route .controls .progress{grid-area:meter;width:100%}
+ #motor-route .controls .player{grid-area:player;gap:5px}
+ #motor-route .controls .actions{grid-area:speed;gap:0}
+ #motor-route .step-nav{font-size:14px;min-width:44px;padding-inline:2px}
+ #motor-route .controls .play{min-width:0;padding-inline:8px;gap:7px;font-size:14px;white-space:nowrap}
+ #motor-route .controls .actions button{min-width:44px;width:44px}
+}
+@container route (max-width:428px){
+ #motor-route .controls .player:has([data-action=next]:not([hidden])) .step-nav span{display:none}
+ #motor-route .controls .player:has([data-action=next]:not([hidden])) .step-nav{width:44px}
+}
+@container route (max-width:350px){
+ #motor-route .controls{padding-inline:6px}
+ #motor-route .controls .player .play{padding-inline:5px}
+ #motor-route .controls .player .step-nav{gap:0}
+ #motor-route .controls .player:has([data-action=next]:not([hidden])) [data-action=play] span{display:none}
+ #motor-route .controls .player:has([data-action=next]:not([hidden])) [data-action=play]{width:48px}
+}
+
+/* A fading thumbnail remains inside the outgoing preview's own cell. */
+#motor-route .targets .channel .preview .leaving{inset-inline:auto 0;max-width:100%;height:100%;object-fit:cover}
+/* Size the workspace by its available layout pixels even in WebKit views
+   where container queries see the scaled, physical width. */
+#motor-route[data-fit=stack] .stage,#motor-route[data-fit=mobile] .stage{
+ grid-template-columns:minmax(0,1fr);grid-template-areas:"task" "scene" "receipt" "play";grid-template-rows:auto auto auto auto}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px;margin-bottom:12px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .scenarios button{font-size:15px;padding:5px 2px;min-height:46px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .scenarios button i{display:none}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .caption{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-height:0;padding:18px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .caption h2{font-size:23px;max-width:100%;margin-block:8px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .caption p{font-size:16px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .caption .narration{flex:0 1 auto}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .targets .channel{grid-template-columns:28px 1fr;gap:6px;padding:10px 2px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .targets .preview{display:none}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .scene{padding:14px;grid-template-columns:29% 24% 32%;min-height:0}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .stockcap small{display:none}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .cover{width:100%;height:100%;max-width:100%;max-height:100%;padding:10px}
+#motor-route:is([data-fit=stack],[data-fit=mobile]) .drawer{max-height:100%}
+#motor-route[data-fit=mobile] .scene{grid-template-columns:52% 38%;grid-template-rows:auto auto;row-gap:46px}
+#motor-route[data-fit=mobile] .targets{grid-column:1/-1;grid-row:2;display:flex;padding:0}
+#motor-route[data-fit=mobile] .targets .channel{flex:1 1 33%;display:flex;flex-direction:column;text-align:center}
+#motor-route[data-fit=mobile] .target-title{display:none}
+#motor-route[data-fit=mobile] .mast{grid-template-columns:auto 1fr;gap:7px}
+#motor-route[data-fit=mobile] .mast h1{font-size:20px}
+#motor-route[data-fit=mobile] .sandbox{grid-row:2;grid-column:1/-1}
+#motor-route[data-fit=mobile] .identity strong{font-size:14px}
+#motor-route[data-fit=mobile] .identity img{width:32px;height:32px}
 #motor-route .intake-vehicle,
 #motor-route .intake-preview {
   border: 1px solid var(--rule);
@@ -985,10 +1043,10 @@ body:has(#mv-cover[open]){overflow:hidden}
       </div>
       <div class="hint" id="mv-hint" role="tooltip" hidden><span id="mv-hint-num"></span><span id="mv-hint-copy"></span></div>
       <div class="controls">
-        <div class="player">
-          <button type="button" data-action="play" class="play"><i data-icon="play"></i><span>הפעלה</span></button>
-          <button type="button" data-action="prev" class="solo" aria-label="הפעולה הקודמת"><i data-icon="prev"></i></button>
-          <button type="button" data-action="next" class="solo" aria-label="הפעולה הבאה"><i data-icon="next"></i></button>
+        <div class="player" dir="rtl" role="group" aria-label="ניווט בין שלבי ההדמיה">
+          <button type="button" data-action="prev" class="step-nav" aria-label="השלב הקודם" hidden><i data-icon="prev"></i><span>הקודם</span></button>
+          <button type="button" data-action="play" class="play"><span>הפעלה</span><i data-icon="play"></i></button>
+          <button type="button" data-action="next" class="step-nav" aria-label="השלב הבא" hidden><span>הבא</span><i data-icon="next"></i></button>
         </div>
         <div class="progress" aria-label="פעולות במסלול" id="mv-progress"></div>
         <div class="actions">
@@ -2667,8 +2725,8 @@ const paths={
   web:'M3 5h18v14H3Z M3 9h18M7 7h.2m2.8 0h.2',
   eye:'M2 12S5 5 12 5s10 7 10 7-3 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   history:'M3 4v5h5 M3.3 9a9 9 0 1 1 1.2 9 M12 7v5l-3 2',
-  next:'M5 5v14 M19 5l-10 7 10 7Z',prev:'M19 5v14 M5 5l10 7-10 7Z',
-  play:'M6 4 20 12 6 20Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',
+  next:'M15 5 8 12l7 7',prev:'M9 5l7 7-7 7',
+  play:'M18 4 4 12 18 20Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',
   x:'M5 5l14 14M5 19 19 5',reset:'M20 5v6h-6 M20 11C18 2 4 2 4 12c0 8 10 12 15 5',
   board:'M8 4H4v17h16V4h-4 M8 2h8v5H8z M8 13l3 3 5-5',
   check:'M4 12l5 5L20 6',box:'M4 4h16v16H4Z',info:'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M12 11v5M12 7h.1',
@@ -2685,7 +2743,7 @@ function icon(host,type){
     });
   }else{
     const a=document.createElementNS(svgNS,'path');
-    for(const [k,v] of Object.entries({d:paths[type],stroke:'currentColor',fill:['play','pause','prev','next'].includes(type)?'currentColor':'none',
+    for(const [k,v] of Object.entries({d:paths[type],stroke:'currentColor',fill:['play','pause'].includes(type)?'currentColor':'none',
       'stroke-linejoin':'round','stroke-width':type==='meta'?2.3:1.8,'stroke-linecap':'round'}))a.setAttribute(k,v);
     img.append(a);
   }
@@ -2726,8 +2784,9 @@ function transport(){
   play.querySelector('span').textContent=playing?'השהיה':last?'ניגון חוזר':'ניגון רציף';
   play.setAttribute('aria-label',playing?'עצירת הניגון':'הרצת דוגמה מלאה, כולל החלטות מדומות');
   q('[data-action=prev]').disabled=at===0;
+  q('[data-action=prev]').hidden=at===0;
   q('[data-action=next]').disabled=last||!!now()?.ask;
-  q('[data-action=next]').hidden=!playing;
+  q('[data-action=next]').hidden=!playing||last||!!now()?.ask;
   q('[data-action=speed]').textContent=String(speed)+'×';
 }
 function schedule(){
@@ -3005,8 +3064,19 @@ function settings(){
     closePanel();begin(type,null,candidate,false,'config');
   },'primarybutton','save'));
 }
-if(typeof ResizeObserver==='function')new ResizeObserver(()=>placeGuide()).observe(q('.stage'));
-window.addEventListener('resize',placeGuide);
+function fitWorkspace(){
+  const width=root.clientWidth;
+  const scaled=getComputedStyle(document.documentElement).zoom;
+  const fit=Number(scaled)>1&&width<=1000?(width<=650?'mobile':'stack'):'native';
+  if(root.dataset.fit!==fit)root.dataset.fit=fit;
+  placeGuide();
+}
+fitWorkspace();
+let fitTimeout;
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>{
+  clearTimeout(fitTimeout);fitTimeout=setTimeout(fitWorkspace,0);
+}).observe(root);
+window.addEventListener('resize',fitWorkspace);
 const commands={
   setup:settings, allsteps:openSteps, play,prev:()=>revisit(at-1),
   next:()=>{if(!now().ask){paused();advance()}},
