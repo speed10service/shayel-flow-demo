@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-/WK8HJ7HovsU09KkpR9lI8IqOHpgemXJ6sq/UyRAuqY='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-pbVC7SMGIN6hP+Q+DeHEEzXbKZWX5QVRPZH4/ePTq/Q='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>שייאל מוטורס | מהמלאי למכירה</title>
 <style>body{margin:0;padding:clamp(4px,1.4vw,20px);background:#edf1f7}#motor-route{box-shadow:0 12px 45px #31476610}@media(prefers-color-scheme:dark){body{background:#101726}}</style>
 </head><body><style>
@@ -1258,6 +1258,40 @@ body:has(#mv-cover[open]){overflow:hidden}
  #motor-route .scene .gate:disabled .gate-info{display:none}
  #motor-route .scene .gate:disabled #mv-board-reason{font-size:14px}
 }
+
+/* The entry packet crosses from the manager pane into the inventory card.
+   It is positioned in the full work area, never relative to the board. */
+#motor-route .stage>.edit-transfer{z-index:4;max-width:235px;min-height:76px;padding:12px 16px;border-width:2px;border-inline-start-width:6px;box-shadow:0 7px 25px #0b182d36}
+#motor-route .stage>.edit-transfer bdi{font-family:Arial,sans-serif;margin-top:4px}
+#motor-route .stage>.entry-landing{pointer-events:none;position:absolute;z-index:3;left:0;top:0;border:4px solid var(--ok);border-radius:14px;}
+#motor-route .change .watch-transfer{display:flex;min-width:44px;min-height:44px;border:1px solid currentColor;padding:6px 11px;border-radius:9px;line-height:1.3;background:var(--paper);color:var(--active);gap:6px;flex:none;font-size:14px;font-weight:600}
+#motor-route .watch-transfer i{width:17px;height:17px}
+#motor-route .watch-transfer:hover:not(:disabled){background:var(--activeBg)}
+#motor-route .watch-transfer:active:not(:disabled){transform:scale(.97)}
+#motor-route .change>div{flex:1 1 auto}
+#motor-route .stock[data-entry=intake] .photo img{filter:saturate(.8)}
+#motor-route .stock[data-entry=intake] .photo:after{content:'לפני הקליטה במלאי'}
+#motor-route .stock[data-entry=photos] .photo:after{content:'טרם צורפו תמונות'}
+#motor-route .stock .photo img{transition:filter .55s ease,opacity .55s ease}
+@container route (max-width:1000px){
+ #motor-route .stage>.edit-transfer{min-height:62px;max-width:180px}
+ #motor-route .stage>.edit-transfer bdi{display:none}
+}
+@container route (max-width:650px){
+ #motor-route .stage>.edit-transfer{flex-direction:column;padding:5px;gap:3px;border-width:2px;max-width:min(29cqi,111px);min-height:52px;text-align:center}
+ #motor-route .edit-transfer strong{font-size:14px}
+ #motor-route .flight-photos img{width:36px;height:28px;margin-inline-end:-15px}
+ #motor-route .flight-photos{padding-inline-end:15px}
+ #motor-route .change .watch-transfer{flex-direction:column;padding:5px 6px;max-width:80px;font-size:14px;gap:4px}
+ #motor-route .change-sign{display:none}
+}
+@media(prefers-reduced-motion:reduce){#motor-route .edit-transfer,#motor-route .entry-landing{transition:none!important}}
+
+#motor-route .stage>.edit-transfer[data-stack=true]{flex-direction:column;gap:4px;padding:5px 4px;text-align:center;min-height:52px;border-width:2px}
+#motor-route .edit-transfer[data-stack=true] bdi{display:none}
+#motor-route .edit-transfer[data-stack=true] strong{font-size:14px;line-height:1.22}
+#motor-route .edit-transfer[data-stack=true] .flight-photos{padding-inline-end:18px}
+#motor-route .edit-transfer[data-stack=true] .flight-photos img{width:31px;height:26px;margin-inline-end:-18px}
 </style>
 <div id="motor-route" dir="rtl" lang="he">
   <header class="mast">
@@ -1303,6 +1337,7 @@ body:has(#mv-cover[open]){overflow:hidden}
       <div id="mv-change" class="change" role="status" aria-live="polite" aria-atomic="true">
         <span class="change-sign"><i data-icon="check"></i></span>
         <div><strong id="mv-change-where"></strong><span id="mv-change-what"></span></div>
+        <button type="button" data-action="replay" class="watch-transfer" hidden><i data-icon="reset"></i><span>ניגון המעבר שוב</span></button>
       </div>
       <div class="caption">
         <div class="narration" aria-live="polite" aria-atomic="true">
@@ -2048,7 +2083,7 @@ function routeDiagram(root,reduce){
     if(!frame)return;
     const past=frame.navigation==='back'||frame.action==='seek';
     const preview=frame.action==='selected'||frame.action==='offers'||frame.id==='selection';
-    const same=session?.frame.id===frame.id&&session.frame.state===frame.state;
+    const same=frame.action!=='replay'&&session?.frame.id===frame.id&&session.frame.state===frame.state;
     const mode=past?'history':preview?'preview':animate&&!reduce.matches?'live':'still';
     if(same&&session.mode===mode)return;
     const waves=routeWaves(frame).filter(wave=>wave.length);
@@ -2405,6 +2440,7 @@ const controlHelp={
   setup:'שנו את נתוני הדוגמה ואת התוצאה שתחזור מהערוצים.',
   allsteps:'ראו את מסלול התרחיש ואת כל שלבי העבודה בסוכנות.',
   prev:'חזרו פעולה אחת אחורה ונסו בחירה אחרת.',
+  replay:'צפו שוב בתנועה בין המערכות. הנתונים לא ישתנו.',
   next:'עברו לתוצאה הבאה בהדמיה.',
   speed:'שנו את מהירות הניגון והאנימציה.',
   reset:'מחקו את הבחירות בהדמיה זו והתחילו מהתחלה.',
@@ -2894,13 +2930,14 @@ function cancelCues(){
 function appear(n,kind,delay=0,dx=0,dy=6){
   if(!n||reduced.matches||typeof n.animate!=='function')return;
   n.dataset.transition=kind;
+  const duration=Math.max(290,(['prompt','request','guidance','photos','record','publication'].includes(kind)?570:460)/speed);
   const a=n.animate([
-    {opacity:.25,transform:'translate('+dx+'px,'+dy+'px)'},
+    {opacity:.18,transform:'translate('+dx+'px,'+dy+'px)'},
     {opacity:1,transform:'translate(0,0)'}
-  ],{duration:Math.max(230,360/speed),delay:delay/speed,easing:'cubic-bezier(.18,.77,.28,1)',fill:'none'});
+  ],{duration,delay:delay/speed,easing:'cubic-bezier(.18,.77,.28,1)',fill:'none'});
   cues.push(a);
   // Some hidden views suspend the animation timeline while timers continue.
-  setTimeout(()=>{if(a.playState!=='idle')a.cancel()},Math.max(230,360/speed)+(delay/speed)+25);
+  setTimeout(()=>{if(a.playState!=='idle')a.cancel()},duration+(delay/speed)+25);
 }
 function fadeAway(n){
   if(reduced.matches||typeof n.animate!=='function'){n.remove();return}
@@ -2946,9 +2983,10 @@ function stageChanges(frame,action,animate){
   stage.dataset.stock=s.stock;
   if(!active)return;
   if(before.id!==frame.id||local){
-    appear(q('.narration'),'prompt',0,local?0:6,local?7:0);
+    appear(q('.narration'),'prompt',0,local?0:(action.action==='seek'?-22:22),local?14:0);
+    appear(id('change-what'),'outcome',0,0,14);
     if(!playing)appear(id('hint'),'tooltip',0,0,4);
-    if(!playing)appear(anchor?.parentElement,'guidance',0,0,6);
+    if(!playing)appear(anchor?.parentElement,'guidance',0,0,18);
   }
   if(local)return;
   if(frame.id==='photos')appear(q('.stockfacts'),'record');
@@ -2997,56 +3035,83 @@ function startPanelMotion(source){
   const where=(source?.getBoundingClientRect?.()||{}).left||0;
   const dx=(where>innerWidth/2?1:-1)*Math.min(54,innerWidth*.032);
   dialogCue=sheet.animate([
-    {transform:'translate('+dx+'px,34px) scale(.90)',opacity:.26},
+    {transform:'translate('+dx+'px,46px) scale(.88)',opacity:.06},
     {transform:'translate(0,0) scale(1)',opacity:1}
-  ],{duration:410,easing:'cubic-bezier(.2,.75,.2,1)'});
-  const ticket=dialogCue;setTimeout(()=>ticket.cancel(),445);
+  ],{duration:540,easing:'cubic-bezier(.2,.75,.2,1)'});
+  const ticket=dialogCue;setTimeout(()=>ticket.cancel(),575);
 }
 function clearFlight(){
   localFlight++;clearTimeout(localCancel);cancelAnimationFrame(localFrame);
-  for(const el of all('.edit-transfer'))el.remove();
+  for(const el of all('.edit-transfer,.entry-landing'))el.remove();
 }
 function showFlight(f,action){
   clearFlight();
-  if(reduced.matches||action.action==='seek'||action.action==='selected'||action.action==='offers')return;
+  // Entry is a local handoff from the operator to inventory. No request
+  // exists on the publication board until the later במלאי event.
+  if(reduced.matches||['start','seek','selected','offers','case','config','reset'].includes(action.action))return;
   const phase=f.id;
-  const scene=q('.scene'),s=f.state;
-  const entrance=['intake','markSale','editAmount','backIn'].includes(phase);
-  if(entrance&&!playing&&action.action!=='case')return;
-  const track={
-    intake:['רכב חדש','stock'],photos:['כרטיס הרכב נשמר','stock'],
-    stockReady:['התמונות צורפו','stock'],editAmount:['מחיר נוכחי','stock'],
-    markSale:['הרכב מוצע למכירה','stock'],backIn:['המכירה בוטלה','stock']
-  }[phase];
-  if(!track)return;
-  const container=el('div',undefined,'edit-transfer');container.setAttribute('aria-hidden','true');
-  container.dataset.edit=phase;
+  if(!['photos','stockReady'].includes(phase))return;
+  const stage=q('.stage'),record=statusKey('stock'),source=q('.caption');
+  const photos=phase==='stockReady';
+  const card=el('div',undefined,'edit-transfer');
+  card.setAttribute('aria-hidden','true');card.dataset.edit=phase;card.dataset.from='manager';card.dataset.to='stock';
   const pack=el('div',undefined,'flight-photos');
-  const amount=phase==='stockReady'?3:1;
-  for(let i=0;i<amount;i++){const im=photo(i);im.alt='';pack.append(im)}
-  const label=el('div');label.append(el('strong',track[0]),el('bdi',phase==='editAmount'?money(s.price):'Mercedes-AMG G 63'));
-  container.append(pack,label);scene.append(container);
-  const area=scene.getBoundingClientRect(),record=statusKey(track[1]).getBoundingClientRect();
-  const w=container.offsetWidth,h=container.offsetHeight;
-  const bound=(x,m)=>Math.max(5,Math.min(x,m-5));
-  const x=bound(record.left-area.left+record.width/2-w/2,scene.clientWidth-w);
-  const y=bound(record.top-area.top+record.height*.58-h/2,scene.clientHeight-h);
-  const vertical=scene.clientWidth<600;
-  const startX=vertical?bound(12,scene.clientWidth-w):Math.max(14,x-Math.min(330,scene.clientWidth*.5));
-  const startY=vertical?Math.max(5,y-58):Math.min(scene.clientHeight-h-6,y+44);
-  const origin=performance.now(),run=localFlight,duration=1550/speed;
+  for(let i=0;i<(photos?3:1);i++){const im=photo(i);im.alt='';pack.append(im)}
+  const label=el('div');label.append(el('strong',photos?'תמונות הרכב':'פרטי הרכב'),el('bdi','Mercedes-AMG G 63'));
+  card.append(pack,label);stage.append(card);
+  const outline=el('div',undefined,'entry-landing');
+  outline.setAttribute('aria-hidden','true');stage.append(outline);
+  const origin=performance.now(),run=localFlight,duration=1960/speed;
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   function tick(){
-    if(run!==localFlight||!container.isConnected)return;
+    if(run!==localFlight||!card.isConnected)return;
+    const rect=stage.getBoundingClientRect(),r=record.getBoundingClientRect(),op=source.getBoundingClientRect();
+    const ax=stage.offsetWidth/rect.width,ay=stage.offsetHeight/rect.height;
+    const narrow=op.bottom<=r.top+2;
+    const x=(r.left+r.width/2-rect.left)*ax;
+    const limit=narrow?Math.max(70,Math.min(122,2*(stage.clientWidth-x-41))):235;
+    if(card.style.maxWidth!==limit+'px')card.style.maxWidth=limit+'px';
+    if(card.dataset.stack!==String(narrow))card.dataset.stack=String(narrow);
+    const w=card.offsetWidth,h=card.offsetHeight;
+    const y=(r.top+r.height*(photos?.65:.5)-rect.top)*ay;
+    const beginX=clamp(narrow?stage.clientWidth-w/2-5:(op.left+op.width*.54-rect.left)*ax,
+      x+Math.min(36,stage.clientWidth-x-w/2-5),stage.clientWidth-w/2-5);
+    const beginY=narrow?Math.max(h/2+5,(op.bottom-rect.top)*ay-h*.82):
+      clamp((op.top+op.height*.55-rect.top)*ay,h/2,stage.clientHeight-h/2);
     const t=Math.min(1,(performance.now()-origin)/duration);
-    const d=.5-.5*Math.cos(Math.PI*Math.min(1,t/.74));
-    container.style.transform='translate3d('+(startX+(x-startX)*d)+'px,'+(startY+(y-startY)*d-Math.sin(d*Math.PI)*24)+'px,0) scale('+(t>.87?1-(t-.87)*1.8:.94+.06*Math.min(1,t*7))+')';
-    container.style.opacity=String(Math.min(1,t*8,(1-t)*8));
-    if(t>=1){container.remove();nudge(phase==='stockReady'?id('photo-count'):q('.stockfacts'));return}
+    const u=Math.min(1,t/.70),d=u*u*(3-2*u);
+    const hereX=beginX+(x-beginX)*d;
+    const hereY=beginY+(y-beginY)*d-(narrow?6:32)*Math.sin(Math.PI*d);
+    const distance=Math.min(1,Math.max(0,(t-.68)/.32));
+    card.style.transform='translate3d('+hereX+'px,'+hereY+'px,0) translate(-50%,-50%) scale('+(1-.2*distance)+')';
+    card.style.opacity=String(Math.min(1,.42+t*8,(1-t)*5));
+    outline.style.left=(r.left-rect.left)*ax+'px';outline.style.top=(r.top-rect.top)*ay+'px';
+    outline.style.width=r.width*ax+'px';outline.style.height=r.height*ay+'px';
+    outline.style.opacity=String(Math.sin(Math.PI*distance)*.95);
+    outline.style.transform='scale('+(1+.03*distance)+')';
+    if(t>=1){card.remove();outline.remove();nudge(photos?id('photo-count'):id('price'));return}
     let waiting=true;
     const next=()=>{if(!waiting||run!==localFlight)return;waiting=false;cancelAnimationFrame(localFrame);clearTimeout(localCancel);tick()};
-    localFrame=requestAnimationFrame(next);localCancel=setTimeout(next,45);
+    localFrame=requestAnimationFrame(next);localCancel=setTimeout(next,32);
   }
   tick();
+}
+function canReplay(f){
+  return ['photos','stockReady'].includes(f.id)||routeWaves({...f,nextStep:sequence[at+1]?.id}).some(
+    wave=>wave.some(leg=>!['selection','blocked','review','no-reply','record'].includes(leg.kind)));
+}
+function replayTransition(){
+  const f=now();
+  if(!canReplay(f)||!id('cover').hidden)return;
+  if(reduced.matches)motionOptIn=true;
+  paused();cancelCues();
+  // Replay visuals only. Do not submit a choice, update state or append history.
+  showFlight(f,{action:'replay'});
+  diagram.draw({...f,nextStep:sequence[at+1]?.id,action:'replay'},speed,true);
+  nudge(id('change-what'));showGuide(f);
+  const control=q('[data-action=replay]');
+  control.querySelector('span').textContent='ניגון המעבר שוב';
+  q('.scene').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function describeContext(f){
   const s=f.state,early=['intake','photos','stockReady','identity'].includes(f.id);
@@ -3766,7 +3831,11 @@ function btn(label,fn,cls,action){
   if(action)b.dataset.intent=action;
   return b;
 }
-const F=VehicleFlow,reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const F=VehicleFlow,motionMedia=window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionOptIn=false;
+const reduced={get matches(){return motionMedia.matches&&!motionOptIn},
+  addEventListener:(name,fn)=>motionMedia.addEventListener?.(name,fn)};
+motionMedia.addEventListener?.('change',()=>{motionOptIn=false});
 const diagram=routeDiagram(root,reduced);
 const channelColumns={site:'ערוץ אתר שייאל',yad2:'ערוץ יד 2',meta:'ערוץ מטה'};
 const boardValue=F.boardValue;
@@ -3926,6 +3995,9 @@ function draw(animate=true,action={}){
     b.disabled=i>reached;progress.append(b);
   });
   transport();updateFeedback(frame,action,animate);showGuide(frame);
+  const replay=q('[data-action=replay]');
+  replay.hidden=playing||!canReplay(frame);
+  replay.querySelector('span').textContent=reduced.matches?'הפעלת אנימציות':'ניגון המעבר שוב';
   stageChanges(frame,action,animate);
   diagram.draw({...edgeFor(frame,action),nextStep:sequence[at+1]?.id,action:action.action,navigation:action.action==='seek'?'back':'forward'},speed,animate);if(animate)showFlight(frame,action);bindHints();schedule();
   if(action.action&&!playing&&action.action!=='start')keepInView();
@@ -4005,7 +4077,7 @@ const commands={
   setup:settings, allsteps:openSteps, play,prev:()=>revisit(at-1),
   next:()=>{if(!now().ask){paused();advance()}},
   speed:()=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.75:1;transport();schedule()},
-  roles:openTeam,reset:()=>begin(type,null,null,false,'reset'),history:openHistory,close:closePanel
+  replay:replayTransition,roles:openTeam,reset:()=>begin(type,null,null,false,'reset'),history:openHistory,close:closePanel
 };
 for(const b of all('[data-action]'))b.addEventListener('click',()=>commands[b.dataset.action]());
 for(const b of all('[data-case]'))b.addEventListener('click',()=>{
