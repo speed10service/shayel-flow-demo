@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-YuCF26moEv17tqNMV8Lf0/yv2u6D58Df+e+IVqxm3VA='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-rgs30P+YIHICT71qpia0f0jqP4Qr8YivvlPzMac1T+A='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>שייאל מוטורס | מהמלאי למכירה</title>
 <style>body{margin:0;padding:clamp(4px,1.4vw,20px);background:#edf1f7}#motor-route{box-shadow:0 12px 45px #31476610}@media(prefers-color-scheme:dark){body{background:#101726}}</style>
 </head><body><style>
@@ -503,6 +503,428 @@ body:has(#mv-cover[open]){overflow:hidden}
 #motor-route .choicebtn:focus-visible,#motor-route .quiet:focus-visible,#motor-route .stock-go:focus-visible,#motor-route .primarybutton:focus-visible{outline:3px solid #5595ff;outline-offset:4px}
 #motor-route .options button:focus-visible{outline:3px solid #fff}
 @media(prefers-reduced-motion:reduce){#motor-route *,#motor-route *:before,#motor-route *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* One decision column, one responsive diagram and one result line. */
+#motor-route{
+ --active:#1359aa;--activeBg:#eaf3ff;--pulse:#145fb6;--focus:#2366c4;
+ --ink:#15222d;--sub:#455768;--canvas:#f4f6f8;--soft:#f2f4f6;--rule:#d9e0e5;--navy:#12212d;
+ --gold:#f7ca55;--new-edge:#188a73;--warn:#924307;--warnBg:#fff1d9;--idle:#526476;
+ --space:clamp(12px,2vw,30px);--radius:14px;--shadow:0 2px 4px #0d25320a;
+ max-width:1500px;margin:auto;border-radius:var(--radius);font-family:"Arial Hebrew",Arial,sans-serif;
+}
+#motor-route .mast{padding:10px var(--space);min-height:70px;gap:24px;display:grid;grid-template-columns:auto 1fr auto;direction:ltr}
+#motor-route .mast h1{direction:rtl;text-align:right;font-size:clamp(23px,2.1cqi,30px);margin:0;order:3;letter-spacing:-.03em}
+#motor-route .identity{gap:6px}
+#motor-route .identity img{width:52px;height:52px}
+#motor-route .identity strong{font-size:16px}
+#motor-route .sandbox{font-size:14px;direction:rtl;color:var(--sub);justify-self:end;padding-inline-start:24px;border-inline-start:1px solid var(--rule)}
+#motor-route main{padding:0 var(--space) 3px}
+#motor-route .scenarios{display:flex;gap:clamp(10px,2.7cqi,42px);margin:0 0 20px;background:transparent;border-radius:0;border-block-end:1px solid var(--rule);padding:0}
+#motor-route .scenarios button{flex:0 0 auto;min-height:58px;font-size:16px;font-weight:500;padding:8px 3px;color:var(--sub);position:relative}
+#motor-route .scenarios button i{width:19px;height:19px}
+#motor-route .scenarios [aria-pressed=true]{background:none;color:var(--ink);box-shadow:none;font-weight:700}
+#motor-route .scenarios [aria-pressed=true] i{color:var(--ink)}
+#motor-route .scenarios [aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:4px;background:var(--gold);border-radius:4px 4px 0 0;animation:underline .26s var(--ease)}
+@keyframes underline{from{transform:scaleX(.22)}to{transform:scaleX(1)}}
+#motor-route .stage{display:grid;grid-template-columns:clamp(310px,28cqi,388px) minmax(0,1fr);grid-template-areas:"task scene" "task receipt" "play play";grid-template-rows:1fr auto auto;gap:0;align-items:stretch;overflow:hidden;border-radius:var(--radius);background:var(--paper);border:1px solid var(--rule);box-shadow:none}
+#motor-route .caption{grid-area:task;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;background:#152532;color:#fbfdff;padding:clamp(20px,2.1cqi,34px);gap:22px;min-height:460px}
+#motor-route .narration{flex:0 1 auto}
+#motor-route .who{display:flex;flex-wrap:wrap;gap:8px;color:#ffdb7d;font-size:14px;font-weight:600}
+#motor-route .who span+span{padding-inline-start:9px;color:#d1dce3;border-inline-start:1px solid #718192}
+#motor-route .caption h2{font-size:clamp(26px,2.35cqi,35px);max-width:19ch;line-height:1.17;margin:18px 0 12px;letter-spacing:-.035em;text-wrap:balance}
+#motor-route .caption p{color:#e2eaf0;font-size:17px;line-height:1.55}
+#motor-route .roles-link{display:inline-flex;min-height:44px;color:#d6e7fa;gap:6px;font-weight:400;font-size:14px;line-height:1.35;text-align:right;margin-top:9px}
+#motor-route .roles-link span{text-decoration:underline;text-decoration-color:#8da6b7;text-underline-offset:4px}
+#motor-route .roles-link i{width:18px;height:18px}
+#motor-route .roles-link:hover:not(:disabled){color:white}
+#motor-route .caption .stock-actions,#motor-route .caption .choices:not(:empty),#motor-route .caption .choices:has(.options){padding:0;display:flex;flex-direction:column;flex:0 0 auto;align-items:stretch;gap:10px;width:100%}
+#motor-route .caption .choices:has(.auto-note){display:none}
+#motor-route .caption .hint{width:100%;min-height:34px;padding:5px 0;border-radius:0;gap:8px;box-shadow:none;justify-content:flex-start;color:#ffe09a;background:none;white-space:normal;line-height:1.4}
+#motor-route .caption .hint:after{content:"↓";position:static;flex:none;font-size:19px;transform:none;background:transparent;line-height:1;color:var(--gold);text-align:center;width:20px;height:22px;z-index:1}
+#motor-route .caption .hint #mv-hint-num{width:23px;height:23px;color:#ffe09a;border:1px solid #e7bd57;font-size:14px;background:none}
+#motor-route .caption .hint #mv-hint-copy{font-size:15px;flex:1}
+#motor-route .caption .choices .choicebtn,#motor-route .caption .stock-go,#motor-route .caption .choices .quiet.aim{display:flex;gap:8px;flex:none;align-items:center;justify-content:center;padding:12px 10px;min-height:50px;width:100%;border-radius:9px;background:var(--gold);color:#1b2029;border:0;font-size:17px;font-weight:700;line-height:1.35;outline:0;box-shadow:none;margin:0}
+#motor-route .caption :is(.stock-go,.choicebtn,.quiet.aim):hover:not(:disabled){color:#161d29;background:#ffdd84}
+#motor-route .caption button:focus-visible{outline:3px solid white!important;outline-offset:3px}
+#motor-route .caption .choices:has(.aim.quiet) .choicebtn,#motor-route .caption .choices .quiet:not(.aim){color:#e1ebf1;border:1px solid #768795;min-height:45px;background:none;font-size:15px;font-weight:500}
+#motor-route .caption .choices .options{flex-direction:column;align-items:stretch;gap:7px;margin:0;width:100%}
+#motor-route .caption .choices .options button{padding:7px 12px;min-height:44px;flex:1 0 auto;font-size:16px;justify-content:flex-start;gap:10px;background:none;color:#d8e1eb;border-color:#758794;border-radius:8px}
+#motor-route .caption .options button[aria-pressed=true]{background:#223f4f;color:white;border-color:#70bdab}
+#motor-route .caption .options button[aria-pressed=true] i{color:#72e4be}
+#motor-route .caption .options button:disabled{opacity:.68}
+#motor-route .caption .choices [data-intent=offers]:not(.aim){border:0;min-height:44px;color:#edf1f8;font-size:15px;justify-content:flex-start;padding:4px 0;text-decoration:underline;text-underline-offset:5px}
+#motor-route .scene{grid-area:scene;background:var(--canvas);grid-template-columns:29% 22% 32%;gap:0;align-items:center;min-height:378px;margin:0;padding:24px clamp(12px,1.7cqi,26px);box-shadow:none;overflow:hidden}
+#motor-route .unit{background:var(--paper);border-radius:12px;border:1px solid var(--rule);box-shadow:none}
+#motor-route .scene .unit.was-changed{border-color:var(--new-edge)}
+#motor-route[data-first=true] .scene .unit.was-changed{border-color:#86add7}
+#motor-route .scene .stock{min-width:0}
+#motor-route .stockcap{font-size:16px;padding:12px 13px;gap:6px}
+#motor-route .stockcap i{width:21px;height:20px}
+#motor-route .stockcap small{font-size:14px;display:none}
+#motor-route .stock .photo{aspect-ratio:1.38}
+#motor-route .stock .photo img{object-fit:cover;object-position:50% 58%}
+#motor-route .stock[data-entry=intake] .photo img,#motor-route .stock[data-entry=photos] .photo img{opacity:1}
+#motor-route .stock[data-entry=intake] .photo:after,#motor-route .stock[data-entry=photos] .photo:after{font-size:14px;padding:3px 7px}
+#motor-route .stock .pill{font-size:14px;max-width:calc(100% - 12px);inset:6px 6px auto auto}
+#motor-route .stockfacts{display:grid;gap:7px;padding:12px}
+#motor-route .stockfacts strong{font-size:clamp(16px,1.38cqi,20px)}
+#motor-route .stockfacts .carline{font-size:14px}
+#motor-route .photo-meter{font-size:14px;padding:0 12px 10px}
+#motor-route #mv-view-stock:not(:empty){padding:0 11px 10px}
+#motor-route #mv-view-stock button{color:var(--ink);font-size:14px;font-weight:500;width:100%;min-height:44px;background:var(--soft);border-radius:7px;box-shadow:none}
+#motor-route #mv-view-stock button:hover{background:var(--activeBg);color:var(--active)}
+#motor-route .scene .gate{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:right;padding:15px 12px 0;gap:8px;min-height:0}
+#motor-route .gate .monday-mark{align-self:flex-end;font-size:14px;gap:6px;color:var(--sub)}
+#motor-route .gate strong{font-size:18px}
+#motor-route .gate-info{display:block;font-weight:700;line-height:1.33;padding:5px 7px;text-align:right;border-radius:5px;background:var(--tint);font-size:15px}
+#motor-route #mv-board-reason{font-size:14px;font-weight:400;line-height:1.42;color:var(--sub)}
+#motor-route .board-view{display:flex;align-items:center;justify-content:center;min-height:44px;border-top:1px solid var(--rule);color:var(--active);font-size:14px;font-weight:600}
+#motor-route .targets{display:grid;position:relative;gap:0;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:0 12px}
+#motor-route .target-title{font-size:16px;padding:13px 2px;border-bottom:1px solid var(--rule)}
+#motor-route .targets .channel{position:relative;min-height:92px;background:transparent;gap:7px;padding:13px 1px;display:grid;grid-template-columns:32px auto 19px;grid-template-rows:auto;justify-items:stretch;align-items:center;width:100%;border:0;border-radius:0;box-shadow:none;outline-offset:2px}
+#motor-route .targets .channel+.channel{border-top:1px solid var(--rule)}
+#motor-route .targets .channel .logo{width:32px;height:32px;border-radius:8px;align-self:start;font-size:16px}
+#motor-route .channel .labels{gap:5px;justify-items:start;text-align:right}
+#motor-route .channel .labels strong{font-size:16px;text-align:right}
+#motor-route .channel .result{display:inline-flex;align-items:center;justify-content:start;text-align:right;width:fit-content;font-size:14px;min-height:0;max-width:100%;font-weight:500}
+#motor-route .channel .result:before{display:none;content:none}
+#motor-route .channel .extra{color:var(--sub);font-weight:400;font-size:14px;line-height:1.35;word-break:normal}
+#motor-route .targets .preview{display:flex;width:auto;align-items:center;gap:4px;justify-content:center;color:var(--active);font-size:14px}
+#motor-route .targets .preview i{width:18px;height:18px}
+#motor-route .targets .preview span{display:none}
+#motor-route .targets .channel:hover{background:var(--canvas);box-shadow:none}
+#motor-route .targets .channel.was-changed:after{content:'';position:absolute;inset-block:10px;inset-inline-start:-12px;width:3px;border-radius:20px;background:var(--new-edge)}
+#motor-route .targets .channel[data-tone=warn].was-changed:after{background:var(--warn)}
+#motor-route .scene [data-tone=ask] .changed-field,#motor-route .scene [data-tone=warn] .changed-field{color:var(--warn);background:var(--warnBg);box-shadow:0 0 0 3px var(--warnBg)}
+#motor-route .scene [data-tone=idle] .changed-field,#motor-route .scene [data-tone=active] .changed-field{color:var(--active);background:var(--activeBg);box-shadow:0 0 0 3px var(--activeBg)}
+#motor-route .scene .result.changed-field:before{display:none;content:none}
+#motor-route .scene .unit[data-tone=warn].was-changed{border-color:var(--warn)}
+#motor-route .scene .gate[data-tone=ask].was-changed{border-color:var(--rule)}
+#motor-route .change{grid-area:receipt;min-height:76px;padding:12px 22px;gap:15px;align-items:center;border-top:1px solid var(--rule)}
+#motor-route .change>div{display:grid;gap:3px;max-width:65ch}
+#motor-route .change strong{font-size:15px}
+#motor-route .change #mv-change-what{font-size:16px;line-height:1.4}
+#motor-route .change-sign{display:flex;width:30px;height:30px;align-items:center;justify-content:center}
+#motor-route .change-sign i{width:25px;height:25px}
+#motor-route .controls{grid-area:play;background:var(--paper);border-top:1px solid var(--rule);padding:9px 16px;gap:12px;min-height:64px}
+#motor-route .controls .play{background:transparent;border:1px solid var(--rule);font-size:15px;min-height:44px;padding:0 14px;min-width:0;color:var(--ink);border-radius:8px}
+#motor-route .controls .play:hover{color:var(--active);border-color:var(--active)}
+#motor-route .progress{min-height:44px}
+#motor-route .progress button{height:44px;min-height:44px}
+#motor-route .legend{justify-content:flex-start;gap:22px;padding-block:8px;color:var(--sub)}
+#motor-route .legend button{min-height:44px;gap:7px;font-size:15px;color:var(--sub);padding-inline:3px}
+#motor-route .legend button:last-child{margin-inline-start:auto}
+#motor-route .channel-overview{border-bottom:1px solid var(--rule);padding-block:9px}
+#motor-route .channel-overview .row{border:none;font-weight:bold;padding-bottom:5px}
+#motor-route .channel-overview p{color:var(--sub)}
+#motor-route .channel-overview bdi{color:var(--status)}
+#motor-route .next-task{padding:13px 16px;background:var(--tint);border-right:4px solid var(--status);border-radius:7px}
+#motor-route .next-task h3{font-size:19px;color:var(--status);margin-bottom:5px}
+#motor-route .drawer .primarybutton{min-height:48px}
+#motor-route .drawer button:focus-visible,#motor-route .drawer summary:focus-visible{outline:3px solid var(--focus)}
+@container route (min-width:1320px){
+ #motor-route .targets .channel{grid-template-columns:38px auto 54px}
+ #motor-route .targets .preview{display:grid;justify-items:center}
+ #motor-route .targets .preview span{display:block}
+ #motor-route .targets .channel .logo{width:36px;height:36px}
+ #motor-route .stockcap small{display:block}
+}
+@container route (max-width:1170px){
+ #motor-route .stage{grid-template-columns:298px minmax(0,1fr)}
+ #motor-route .caption{padding:19px;gap:16px}
+ #motor-route .scene{grid-template-columns:28% 24% 32%;padding:14px}
+ #motor-route .scene .gate{padding:11px 8px 0}
+ #motor-route .targets{padding-inline:9px}
+ #motor-route .targets .channel{grid-template-columns:28px auto 16px;gap:6px}
+ #motor-route .targets .channel .logo{width:28px;height:28px}
+ #motor-route .stockfacts{padding:9px}
+ #motor-route .photo-meter{padding-inline:8px}
+ #motor-route .snapshots{display:none}
+ #motor-route .scenarios{justify-content:space-between;gap:6px}
+ #motor-route .scenarios button{font-size:15px;gap:5px}
+}
+@container route (max-width:1000px){
+ #motor-route .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"task" "scene" "receipt" "play";grid-template-rows:auto auto auto auto}
+ #motor-route .caption{display:grid;grid-template-columns:1fr minmax(242px,40%);align-items:center;min-height:0;padding:16px 21px;gap:20px}
+ #motor-route .caption .narration{grid-column:1;grid-row:1}
+ #motor-route .caption h2{font-size:24px;max-width:100%;margin:9px 0 6px;line-height:1.23}
+ #motor-route .caption p{font-size:16px}
+ #motor-route .caption .stock-actions,#motor-route .caption .choices{grid-column:2;grid-row:1}
+ #motor-route .caption .roles-link{margin:3px 0 -5px}
+ #motor-route .scene{min-height:0;padding:16px 20px;grid-template-columns:28% 24% 32%}
+ #motor-route .scenarios button i{display:none}
+ #motor-route .mast{gap:14px}
+ #motor-route .scenarios button{min-height:51px}
+ #motor-route .legend i{display:flex}
+ #motor-route .change{min-height:64px}
+}
+@container route (max-width:760px){
+ #motor-route .scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 6px;margin-bottom:10px;padding:4px 0}
+ #motor-route .scenarios button{min-height:44px;font-size:14px;padding:5px 1px}
+ #motor-route .scenarios [aria-pressed=true]:after{height:3px;right:10px;left:10px}
+ #motor-route .mast{grid-template-columns:auto 1fr;gap:5px 10px;padding-block:7px;min-height:56px}
+ #motor-route .mast .sandbox{grid-column:1/-1;grid-row:2;padding:0;border:0;justify-self:start;font-size:14px;line-height:1.2}
+ #motor-route .identity strong{font-size:14px}
+ #motor-route .mast h1{font-size:22px}
+ #motor-route .identity img{width:40px;height:40px}
+ #motor-route .mast .sandbox i{display:flex}
+ #motor-route .legend{gap:8px;justify-content:space-between}
+ #motor-route .legend button{font-size:14px}
+ #motor-route .legend i{display:none}
+ #motor-route .caption{display:flex;align-items:stretch;gap:12px;padding:16px 18px 18px}
+ #motor-route .caption .roles-link{margin:0}
+ #motor-route .caption .stock-actions,#motor-route .caption .choices:not(:empty){gap:7px}
+ #motor-route .caption .choices .options{display:flex;flex-direction:row;gap:6px}
+ #motor-route .caption .choices .options button{font-size:14px;flex:1 1 auto;padding:5px;justify-content:center;gap:5px}
+ #motor-route .controls{padding-inline:12px}
+}
+@container route (max-width:650px){
+ #motor-route .scene{grid-template-columns:51% 39%;grid-template-rows:auto auto;row-gap:35px;padding:15px 12px;align-items:center}
+ #motor-route .scene .stock{grid-column:1;grid-row:1}
+ #motor-route .scene .gate{grid-column:2;grid-row:1;gap:6px;align-self:center;padding:10px 8px 0}
+ #motor-route .stock .photo{aspect-ratio:1.84}
+ #motor-route .stockcap{padding:7px 9px;gap:4px;font-size:14px}
+ #motor-route .scene .gate strong{font-size:16px}
+ #motor-route .scene .gate-info{font-size:14px}
+ #motor-route .gate .monday-mark{gap:5px;font-size:14px}
+ #motor-route .scene .targets{grid-column:1/-1;grid-row:2;display:flex;gap:0;align-items:stretch;padding:0}
+ #motor-route .targets .channel{display:flex;flex:1 1 33%;padding:10px 6px;min-height:96px;flex-direction:column;align-items:center;text-align:center;gap:5px}
+ #motor-route .targets .channel+.channel{border-top:0;border-inline-start:1px solid var(--rule)}
+ #motor-route .targets .channel .labels{justify-items:center;gap:5px}
+ #motor-route .targets .channel .result,#motor-route .targets .extra{text-align:center}
+ #motor-route .targets .channel .logo{align-self:center}
+ #motor-route .targets .channel .labels strong{font-size:15px}
+ #motor-route .targets .preview,#motor-route .target-title{display:none}
+ #motor-route .targets .channel.was-changed:after{inset:0 8px auto;height:3px;width:auto}
+ #motor-route .caption .stock-actions .stock-go{font-size:16px}
+ #motor-route .pill{font-size:14px}
+ #motor-route .change{padding:11px 14px;gap:9px}
+ #motor-route .change-sign{width:19px}
+ #motor-route .legend button{font-size:14px;white-space:normal}
+ #motor-route .legend button:last-child{margin:0}
+ #motor-route .caption .roles-link{min-height:44px}
+}
+@container route (max-width:380px){
+ #motor-route .identity strong{font-size:14px;letter-spacing:0}
+ #motor-route .identity img{width:32px;height:32px}
+ #motor-route .mast h1{font-size:19px}
+ #motor-route .mast .sandbox{font-size:14px}
+ #motor-route .caption{padding-inline:13px}
+ #motor-route .caption h2{font-size:22px}
+ #motor-route .controls .play{padding-inline:7px}
+}
+@media(prefers-color-scheme:dark){
+ #motor-route{--ink:#f5f7fa;--sub:#c2ceda;--paper:#172631;--canvas:#0e1b25;--soft:#253845;--rule:#354956;--pulse:#8bb8ff;--active:#9acbff;--activeBg:#1b3850;--new:#92f2d5;--new-bg:#103f39;--new-edge:#58c6af;--warn:#ffd58b;--warnBg:#473924;--idle:#c7d4e2}
+ #motor-route .caption{background:#172631;border-inline-end:1px solid var(--rule)}
+ #motor-route .stage .stock-go[data-intent=stock-action]{background:var(--gold);color:#131c20}
+}
+
+#motor-route .targets .channel .preview{position:relative;flex:none}
+#motor-route .targets .channel .preview .listing-thumb,
+#motor-route .targets .channel .preview .leaving{display:block;object-fit:cover;width:54px;height:39px;border-radius:5px;object-position:50% 62%;pointer-events:none}
+#motor-route .targets .channel .preview .leaving{position:absolute;inset:0;z-index:1}
+#motor-route .channel[data-listed=true] .preview i{display:none}
+#motor-route .targets .channel[data-listed=true]{grid-template-columns:32px minmax(0,1fr) 54px}
+#motor-route .stage[data-stock=sold] .stock .photo img,#motor-route .stage[data-stock=waiting] .stock .photo img{filter:grayscale(85%);opacity:.66}
+#motor-route .stock .photo img{transition:filter .35s ease,opacity .28s ease}
+#motor-route .stage[data-stock=sold] .pill,#motor-route .stage[data-stock=waiting] .pill{background:#8a351c;color:white}
+#motor-route[data-first=true] .stock .changed-field{background:none;box-shadow:none;color:var(--ink)}
+#motor-route .stockfacts strong{font-size:clamp(15px,1.3cqi,19px)}
+#motor-route .scene .channel.was-changed:is([data-tone=idle],[data-tone=active]):after{background:var(--active)}
+#motor-route .scene .channel.was-changed[data-tone=ask]:after{background:var(--warn)}
+#motor-route .stockfacts .carline,#motor-route .stock .photo-meter{font-size:14px}
+#motor-route .scene .pill{flex-wrap:nowrap}
+#motor-route .scene .pill:before{display:none}
+#motor-route .caption .stock-actions .hint,#motor-route .caption .choices .hint{animation:hintEnter .34s var(--ease)}
+@keyframes hintEnter{from{transform:translateY(-4px)}to{transform:none}}
+#motor-route .caption .hint:after{animation:hintPoint .8s ease-in-out 2}
+@keyframes hintPoint{50%{transform:translateY(3px)}}
+#motor-route button:is(.play,.configure){transition:background-color .18s,color .18s}
+#motor-route .scenario button:active{transform:none}
+#motor-route .steps-list .step-team{color:var(--active)}
+#motor-route .caption .roles-link:focus-visible{outline:2px solid white}
+#motor-route .scene .channel .labels{overflow-wrap:normal}
+#motor-route .scene .channel .extra{overflow-wrap:anywhere}
+#motor-route .intake-fields select[dir=ltr]{padding-inline:12px 24px;background-position:calc(100% - 17px) center,calc(100% - 12px) center}
+#motor-route .scenarios button{min-height:46px;transform:none}
+@container route (max-width:1170px){
+ #motor-route .targets .channel[data-listed=true]{grid-template-columns:28px auto}
+ #motor-route .targets .channel[data-listed=true] .preview{grid-column:1/-1;justify-content:start;padding-inline-start:36px}
+ #motor-route .targets .channel[data-listed=true] .preview span{display:block}
+}
+@container route (max-width:650px){
+ #motor-route .targets .channel[data-listed=true] .preview{display:block;padding:0;margin-top:auto}
+ #motor-route .targets .channel[data-listed=true] .preview span{display:none}
+ #motor-route .stockfacts strong{font-size:14px;letter-spacing:-.035em;line-height:1.3}
+ #motor-route .scene .channel .labels{overflow-wrap:anywhere}
+ #motor-route .scene .channel .extra{font-size:14px}
+ #motor-route .photo-meter b{margin-inline-start:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ #motor-route *,#motor-route *:after,#motor-route *:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+#motor-route .intake-vehicle,
+#motor-route .intake-preview {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+#motor-route .intake-vehicle strong {
+  display: inline-block;
+  font-size: 18px;
+}
+#motor-route .intake-vehicle p {
+  color: var(--sub);
+}
+#motor-route .intake-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+#motor-route .intake-fields .intake-wide,
+#motor-route .intake-fields label:last-child:nth-child(odd),
+#motor-route .intake-fields label:only-child {
+  grid-column: 1 / -1;
+}
+#motor-route .intake-fields :is(input, select) {
+  min-width: 0;
+  scroll-margin-block: 64px 124px;
+}
+#motor-route .intake-fields input {
+  font-variant-numeric: tabular-nums;
+}
+#motor-route .intake-fields [aria-invalid="true"] {
+  border-color: var(--warn);
+}
+#motor-route .intake-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 7px 12px;
+  background: var(--soft);
+}
+#motor-route .intake-preview h3,
+#motor-route .intake-preview bdi {
+  font-size: 16px;
+  font-weight: 700;
+}
+#motor-route .intake-preview bdi {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+#motor-route .intake-action {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  gap: 7px;
+  margin: 0 -4px;
+  padding: 8px 4px 5px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  box-shadow: 0 -9px 14px -11px #0005;
+}
+#motor-route .intake-action .primarybutton {
+  width: 100%;
+}
+#motor-route .intake-photo-status {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#motor-route .photo-picker:has(.intake-photo-state) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+#motor-route .photo-picker:has(.intake-photo-state) img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+#motor-route .photo-picker .missing:has(.intake-photo-state) {
+  opacity: 1;
+}
+#motor-route .photo-picker .missing .intake-photo-state {
+  color: var(--sub);
+}
+#motor-route .photo-picker .missing img {
+  opacity: .46;
+}
+#motor-route .intake-photo-state {
+  display: block;
+  margin-top: 3px;
+  text-align: center;
+  font-size: 14px;
+}
+#motor-route .intake-photo-choice {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 16px;
+}
+#motor-route .intake-photo-consequence {
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--soft);
+}
+@media (max-width: 359px) {
+  #motor-route .intake-fields {
+    grid-template-columns: 1fr;
+  }
+  #motor-route .photo-picker:has(.intake-photo-state) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+#motor-route .history-journal {
+  min-width: 0;
+  color: var(--ink);
+}
+#motor-route .history-context {
+  margin: 0;
+  padding-block: 4px 12px;
+  font-weight: 700;
+}
+#motor-route .history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#motor-route .history-list .logline {
+  border: 0;
+  border-block-start: 1px solid var(--rule);
+  padding: 12px 0;
+}
+#motor-route .history-list .logline::before {
+  content: none;
+}
+#motor-route .history-list .logline p {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 400;
+}
+#motor-route .history-list .logline small {
+  display: block;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#motor-route .history-empty {
+  margin: 0 0 8px;
+  color: var(--sub);
+}
+#motor-route .history-pending {
+  margin-block: 8px 4px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--active);
+  background: var(--soft);
+}
+#motor-route .history-pending h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+#motor-route .history-pending p {
+  margin: 0;
+}
+#motor-route .history-close {
+  min-height: 44px;
+}
 </style>
 <div id="motor-route" dir="rtl" lang="he">
   <header class="mast">
@@ -510,16 +932,11 @@ body:has(#mv-cover[open]){overflow:hidden}
       <img id="mv-logo" alt="" width="54" height="54">
       <strong dir="ltr">SHAYEL MOTORS</strong>
     </div>
+    <h1>מהמלאי למכירה</h1>
     <div class="sandbox"><i data-icon="shield"></i>הדמיה בלבד · אין פרסום אמיתי</div>
   </header>
   <main>
-    <div class="headline">
-      <div class="topic"><h1>מהמלאי למכירה</h1><p>איך עדכון ב-monday משנה את מה שהקונה רואה?</p></div>
-      <div class="top-actions">
-        <button type="button" class="configure" data-action="allsteps"><i data-icon="board"></i>כל השלבים</button>
-        <button type="button" class="configure" data-action="setup"><i data-icon="sliders"></i>הגדרות</button>
-      </div>
-    </div>
+
     <nav aria-label="בחירת תרחיש" class="scenarios">
       <button type="button" data-case="new"><i data-icon="plus"></i>רכב חדש</button>
       <button type="button" data-case="sold"><i data-icon="key"></i>הרכב נמכר</button>
@@ -536,30 +953,34 @@ body:has(#mv-cover[open]){overflow:hidden}
           <span class="photo"><img id="mv-hero" alt="מרצדס לדוגמה"><span class="pill" id="mv-availability"></span></span>
           <span class="stockfacts"><strong dir="ltr">Mercedes-AMG G 63</strong><span class="carline"><span>2025 · רעננה</span><bdi id="mv-price" dir="ltr"></bdi></span></span>
           <span class="photo-meter"><span>תמונות הרכב</span><span class="snapshots" id="mv-mini" aria-hidden="true"></span><b id="mv-photo-count">0</b></span>
-          <div class="stock-actions"><button type="button" class="stock-go" id="mv-stock-go"></button></div>
+          <div id="mv-view-stock"></div>
         </div>
         <button type="button" class="unit gate" data-node="board">
           <span class="monday-mark"><i data-icon="monday"></i><bdi dir="ltr">monday</bdi></span>
-          <strong>טיפול בפרסום</strong><small id="mv-status-label">סטטוס טיפול</small><span class="gate-info" id="mv-order"></span>
-          <span class="small-board" id="mv-mini-board" hidden></span>
+          <strong>טיפול בפרסום</strong><span class="gate-info" id="mv-order"></span>
+          <span id="mv-board-reason"></span><span class="board-view">פרטי הבקשה</span>
         </button>
         <div class="targets">
-          <button type="button" class="unit channel" data-node="site"><span class="logo site-logo"><i data-icon="web"></i></span><span class="labels"><strong>אתר שייאל</strong><span class="result"></span></span><i class="preview" data-icon="eye"></i></button>
-          <button type="button" class="unit channel" data-node="yad2"><span class="logo yad-logo"><span dir="rtl">יד2</span></span><span class="labels"><strong>יד 2</strong><span class="result"></span></span><i class="preview" data-icon="eye"></i></button>
-          <button type="button" class="unit channel" data-node="meta"><span class="logo meta-logo"><i data-icon="meta"></i></span><span class="labels"><strong dir="ltr">Meta</strong><span class="result"></span></span><i class="preview" data-icon="eye"></i></button>
+          <strong class="target-title">מה הקונים רואים?</strong>
+          <button type="button" class="unit channel" data-node="site"><span class="logo site-logo"><i data-icon="web"></i></span><span class="labels"><strong>אתר שייאל</strong><span class="result"></span></span><span class="preview"><i data-icon="eye"></i><span>תצוגה</span></span></button>
+          <button type="button" class="unit channel" data-node="yad2"><span class="logo yad-logo"><span dir="rtl">יד2</span></span><span class="labels"><strong>יד 2</strong><span class="result"></span></span><span class="preview"><i data-icon="eye"></i><span>תצוגה</span></span></button>
+          <button type="button" class="unit channel" data-node="meta"><span class="logo meta-logo"><i data-icon="meta"></i></span><span class="labels"><strong dir="ltr">Meta</strong><span class="result"></span></span><span class="preview"><i data-icon="eye"></i><span>תצוגה</span></span></button>
         </div>
       </div>
       <div id="mv-change" class="change" role="status" aria-live="polite" aria-atomic="true">
         <span class="change-sign"><i data-icon="check"></i></span>
         <div><strong id="mv-change-where"></strong><span id="mv-change-what"></span></div>
-        <button type="button" class="locate" data-action="locate" aria-label="הדגשה חוזרת של השינוי בתרשים"><i data-icon="locate"></i><span>הצגה בתרשים</span></button>
       </div>
       <div class="caption">
         <div class="narration" aria-live="polite" aria-atomic="true">
           <div class="who"><span id="mv-step"></span><span id="mv-actor"></span></div>
           <h2 id="mv-heading"></h2>
           <p id="mv-explanation"></p>
+          <div class="responsible">
+            <button type="button" data-action="roles" class="roles-link"><i data-icon="info"></i><span id="mv-team"></span></button>
+          </div>
         </div>
+          <div class="stock-actions" id="mv-task-action"><button type="button" class="stock-go" id="mv-stock-go"></button></div>
         <div class="choices" id="mv-choices"></div>
       </div>
       <div class="hint" id="mv-hint" role="tooltip" hidden><span id="mv-hint-num"></span><span id="mv-hint-copy"></span></div>
@@ -578,7 +999,8 @@ body:has(#mv-cover[open]){overflow:hidden}
     </article>
     <div id="mv-hover" class="hover-note" role="tooltip" hidden></div>
     <footer class="legend">
-      <span><i data-icon="eye"></i>לחיצה על כל ערוץ תציג מה רואה הקונה.</span>
+      <button type="button" data-action="allsteps"><i data-icon="board"></i>כל השלבים</button>
+      <button type="button" data-action="setup"><i data-icon="sliders"></i>הגדרות התרחיש</button>
       <button type="button" data-action="history"><i data-icon="history"></i>יומן פעולות</button>
     </footer>
   </main>
@@ -603,7 +1025,7 @@ const VehicleFlow = (() => {
   const copy = value => JSON.parse(JSON.stringify(value));
   const money = n => n.toLocaleString('en-US')+' ₪';
   const defaults = () => ({
-    price:950000, revised:925000, monthly:6900, km:8400, photos:7, slots:1, chassis:true,
+    vin:'TESTCAR0000000063',priceUpdates:{site:true,yad2:true,meta:true},price:950000, revised:925000, monthly:6900, km:8400, photos:7, slots:1, chassis:true,
     channels:{site:true,yad2:true,meta:true}, sitePrice:'full',yadPrice:'none',metaPrice:'full',budget:50,
     tier:'regular', shared:true, paid:false, pickup:false, receipt:'present',repair:true,freeSlot:true
   });
@@ -617,6 +1039,7 @@ const VehicleFlow = (() => {
     if(!Number.isSafeInteger(o.budget)||o.budget<1||o.budget>99999)throw Error('הזינו תקציב יומי לדוגמה בין 1 ל־99,999 שקלים.');
     if(!Number.isSafeInteger(o.km)||o.km<0||o.km>999999)throw Error('הזינו מספר קילומטרים תקין.');
     if(!['regular','premium','ultra','ultra+'].includes(o.tier)||!['present','absent'].includes(o.receipt))throw Error('בחירה לא תקינה.');
+    if(!keys.every(k=>typeof o.priceUpdates?.[k]==='boolean'))throw Error('בדקו את אישורי המחיר.');
     if(!keys.every(k=>typeof o.channels[k]==='boolean'))throw Error('יש לבחור ערוצים.');
     for(const k of ['chassis','shared','paid','pickup','repair','freeSlot'])if(typeof o[k]!=='boolean')throw Error('הגדרה לא תקינה.');
   }
@@ -632,12 +1055,12 @@ const VehicleFlow = (() => {
   }
   function initial(o,live){
     const s={stock:live?'available':'new',price:o.price,monthly:o.monthly,photos:o.photos,
-      chassis:o.chassis,slots:live?0:o.slots,tier:o.tier,board:'טרם נפתחה משימה',bt:'idle',
+      chassis:o.chassis&&/^[A-HJ-NPR-Z0-9]{17}$/.test(o.vin),vin:o.vin,slots:live?0:o.slots,tier:o.tier,board:'טרם נפתחה משימה',bt:'idle',
       site:channel(),yad2:channel(),meta:channel(),shared:live&&o.shared,second:live&&o.shared,
       general:true,revision:1,approvedRevision:0,notes:[],offer:{site:o.sitePrice,yad2:o.yadPrice,meta:o.metaPrice}};
     if(live){
       for(const k of keys)Object.assign(s[k],{phase:'live',visible:true,work:'מוצג לקונים',tone:'ok',
-        approved:true,checked:true,price:o.price,format:s.offer[k],ref:{site:'G63',yad2:'731204',meta:'M-218'}[k]});
+        approved:true,checked:true,photos:s.photos,price:o.price,format:s.offer[k],ref:{site:'G63',yad2:'731204',meta:'M-218'}[k]});
       s.approvedRevision=1;
       s.meta.budget=o.budget;
       s.meta.work=o.shared?'שני רכבים במודעה':'מודעה פעילה';
@@ -656,7 +1079,7 @@ const VehicleFlow = (() => {
       const [from,to]=edge.split('>');
       const focus=to||from;
       if(![...keys,'stock','board'].includes(focus))throw Error('unknown node');
-      s.notes.push({who:person[who],title});
+      s.notes.push({id,who:person[who],title,photos:s.photos,price:s.price,selected:keys.filter(k=>o.channels[k]),siteLive:s.site.visible,metaLive:s.meta.visible,shared:s.shared,waiting:s.stock==='waiting',pending:s.bt==='warn'});
       frames.push({id,actor:person[who],title,why,from,to:to||null,focus,ask,next,state:copy(s)});
     }
     const enter=(k,work,format=s.offer[k])=>{
@@ -666,7 +1089,7 @@ const VehicleFlow = (() => {
         s.slots--;
       }
       if(s.stock!=='available'||s.approvedRevision!==s.revision||!s[k].approved)throw Error('אין אישור לפרטים העדכניים.');
-      touch(k,'live',work,'ok',{visible:true,price:s.price,format,ref,checked:true});
+      touch(k,'live',work,'ok',{visible:true,price:s.price,photos:s[k].visible?s[k].photos:s.photos,format,ref,checked:true});
     };
     function end(id,title,why,edge='board'){
       add(id,'check',title,why,edge,'end');
@@ -733,7 +1156,7 @@ const VehicleFlow = (() => {
           touch('yad2','prepared','מוכן להעלאה','ask',{format:o.yadPrice,price:s.price});
           board('אישור הפרסום ביד2','ask');
           add('post','owner','המודעה ביד2 מחכה לאישור',
-            'בדקו את נוסח המודעה, שבע התמונות וסוג המודעה. אחרי האישור המערכת תבדוק שוב שהרכב במלאי ותפרסם אותו אוטומטית בהדמיה.',
+            'המודעה כוללת שבע תמונות'+(o.yadPrice==='full'?' ומחיר של '+money(s.price):' ללא ציון מחיר')+'. אחרי האישור המערכת תוודא שהרכב במלאי ותשלח את המודעה ליד 2.',
             'board>yad2','post','אישור פרסום ביד2');
           if(type!=='timeout'||o.receipt==='present')enter('yad2','מוצג לקונים');
           touch('yad2','unknown','ממתינים לאימות','active',{checked:false,ref:null});
@@ -840,7 +1263,7 @@ const VehicleFlow = (() => {
       if(!s.chassis){
         board('חסר מספר שלדה','warn');
         add('identity','stock','לא ניתן לזהות את הרכב בוודאות','בלי מספר שלדה אי אפשר לבדוק אם הרכב כבר מופיע במלאי. הוסיפו את המספר לדוגמה כדי לפתוח בקשה אחת בלבד.','stock','confirm','השלמת מספר שלדה');
-        s.chassis=true;
+        s.chassis=true;s.vin=defaults().vin;
       }
       s.stock='available';
       board('נכנסה בקשה חדשה');
@@ -858,21 +1281,35 @@ const VehicleFlow = (() => {
       board('מחיר חדש לאישור','ask');
       add('price','stock','המחיר השתנה בלוח המלאי',
         'המחיר הקודם היה '+money(o.price)+'. במלאי נרשם עכשיו '+money(o.revised)+'. שינוי בלוח לא מעדכן מודעה קיימת בלי בדיקה.','stock>board');
-      add('priceConfirm','owner','לפני העדכון בודקים מה מוצג לקונה',
-        'מודעה בלי מחיר יכולה להישאר כפי שהיא. בערוצים שמציגים מחיר מלא נדרש אישור לעדכון. אפשר לראות את המחיר הקודם בכל כרטיס.','board','confirm','אישור המחיר החדש');
-      s.approvedRevision=s.revision;
+      add('priceConfirm','system','אילו מודעות מציגות את המחיר הקודם?',
+        'מחיר מלא דורש אישור נפרד בכל ערוץ. מודעה בלי מחיר או עם החזר חודשי בלבד יכולה להישאר כפי שהיא.','board','confirm','בדיקת המחיר בכל ערוץ');
+      const deferred=[];
       for(const k of eligible){
         const full=['full','both'].includes(s[k].format);
-        s[k].approved=true;
-        if(full)enter(k,'המחיר עודכן',s[k].format);
-        const where={site:'באתר הסוכנות',yad2:'ביד2',meta:'ב-Meta'}[k];
-        add('price-'+k,'check',full?'עדכנו את המחיר '+where:'אין צורך לשנות את המחיר '+where,
-          full?'העדכון חל על ההצעה הקיימת. פתחנו אותה שוב ובדקנו שהמחיר החדש מוצג.':'בערוץ הזה לא הוצג המחיר המלא. לא יצרנו מודעה נוספת ולא שינינו את אופן הצגת המחיר.','board>'+k);
+        const where={site:'באתר שייאל',yad2:'ביד 2',meta:'ב־Meta'}[k];
+        if(full){
+          const change=money(s[k].price)+' למחיר החדש של '+money(s.price)+'.';
+          board('מחכים לאישור המחיר','ask');
+          add('price-approve-'+k,'owner','לעדכן את המחיר '+where+'?',
+            'השינוי הוא מ־'+change+(k==='meta'?' המחיר מופיע גם בתמונה. בדקו את הגרסה החדשה לפני האישור.'+(s.shared?' ההצעה של ה־BMW נשארת ללא שינוי.':''):' האישור תקף רק לערוץ הזה.'),
+            'board>'+k,'channelPrice','אישור המחיר '+where);
+          if(o.priceUpdates[k]){
+            s[k].approved=true;s.approvedRevision=s.revision;
+            enter(k,'המחיר עודכן',s[k].format);board('המחיר נבדק','ok');
+          }else{
+            deferred.push(names[k]);touch(k,'stale','המחיר הקודם','warn');board('מחיר שטרם אושר','warn');
+          }
+        }
+        const unchanged=full&&!o.priceUpdates[k];
+        add('price-'+k,'check',unchanged?'המחיר הקודם נשאר '+where:full?'המחיר עודכן '+where:'אין צורך בשינוי '+where,
+          unchanged?'העדכון לא אושר. הקונים עדיין רואים '+money(s[k].price)+'. אפשר להמשיך לבדיקת הערוצים האחרים.':
+          full?'בדקנו את ההצעה הקיימת. הקונה רואה את המחיר החדש, בלי שנוצרה מודעה נוספת.':'כאן הקונה לא רואה מחיר מלא. שינוי המחיר במלאי לא שינה את ההצעה בערוץ הזה.','board>'+k);
       }
-      board('העדכון הושלם','ok');
-      end('priceEnd','כל ההצעות נבדקו מול המלאי','בדקו מה רואים בכל אחד מהערוצים. מספר המודעה ביד2 נשאר זהה.');
+      board(deferred.length?'מחיר שטרם אושר':'העדכון הושלם',deferred.length?'warn':'ok');
+      end('priceEnd',deferred.length?'חלק מהמחירים עדיין מחכים לאישור':'כל ההצעות נבדקו מול המלאי',
+        deferred.length?'המחיר הקודם נשאר בערוצים הבאים בלבד · '+deferred.join(', ')+'. חזרו לשלב האישור כדי לעדכן אותו.':'בדקו מה מוצג בכל אחד מהערוצים. רק הצעות שהציגו מחיר מלא וקיבלו אישור השתנו.');
     }else if(type==='return'){
-      if(!prior)for(const k of ['site','yad2'])touch(k,'removed','הוסר אחרי המכירה','idle',{visible:false});
+      if(!prior)touchReturn(s);
       s.stock='available';s.slots=s.yad2.visible?0:prior?s.slots:1;s.revision++;
       board('בוטלה משימת ההסרה','active');
       const still=keys.filter(k=>s[k].visible);
@@ -895,16 +1332,16 @@ const VehicleFlow = (() => {
     const pickup=['new','timeout'].includes(type);
     const s=initial(o,!pickup),prefix=[];
     function before(id,title,why,ask,next){
-      s.notes.push({title,who:person.stock});
+      s.notes.push({id,title,who:person.stock,photos:s.photos,price:s.price});
       prefix.push({id,actor:person.stock,title,why,from:'stock',to:null,focus:'stock',ask,next,state:copy(s)});
     }
     if(pickup){
       s.photos=0;
       before('intake','רכב חדש הגיע לסניף רעננה',
-        'מנהלת הסניף פותחת כרטיס בלוח ״מלאי רכבים״ ב-monday. היא בודקת את מספר השלדה כדי שלא ייפתחו שני כרטיסים לאותו רכב.',
+        'פתחו למרצדס כרטיס בלוח ״מלאי רכבים״ ב־monday. מספר השלדה מאפשר לזהות את הרכב ולמנוע כפילות.',
         'intake','יצירת כרטיס רכב');
-      before('photos','פרטי הרכב נשמרו. עכשיו מוסיפים תמונות',
-        'מנהלת הסניף מצלמת את הרכב ומעלה את התמונות לכרטיס שיצרה. כאן אפשר לבחור תמונות לדוגמה ולבדוק מה קורה כשחסרות תמונות.',
+      before('photos','אילו תמונות התקבלו מהסניף?',
+        'מנהלת הסניף מצרפת לכרטיס תמונות של הרכב. באתר אפשר להמשיך עם חמש תמונות. לפרסום ביד 2 נדרשות אצלנו שבע.',
         'photos','הוספת תמונות');
       s.photos=o.photos;
       before('stockReady','התמונות צורפו לכרטיס הרכב',
@@ -930,126 +1367,305 @@ const VehicleFlow = (() => {
     return [...prefix,...frames];
   }
   function touchReturn(s){
-    for(const k of ['site','yad2'])Object.assign(s[k],{visible:false,phase:'removed',work:'הוסר אחרי המכירה',tone:'idle'});
+    Object.assign(s.site,{visible:false,phase:'sold',work:'עמוד מסומן ״נמכר״',tone:'ok',approved:false});
+    Object.assign(s.yad2,{visible:false,phase:'removed',work:'אין מודעה פעילה',tone:'idle',approved:false});
   }
   return {defaults,plan,guided,validate,keys,names,money,boardValue};
 })();
 
-// SVG paths follow the actual rendered node positions, including on a phone.
+// Each wave shows work that happened together. A later wave waits for the first handoff.
+function routeWaves(frame){
+  const {id,state}=frame;
+  const keys=['site','yad2','meta'];
+  const leg=(from,to,kind,event,label)=>({from,to,kind,event,label});
+  const stock=(event,label)=>leg('stock','board','send',event,label);
+  const out=(channel,kind,event,label)=>leg('board',channel,kind,event,label);
+  const back=(channel,kind,event,label)=>leg(channel,'board',kind,event,label);
+  const single=item=>[[item]];
+  const sendAndCheck=(channel,activity,request,result)=>[
+    [out(channel,'send',activity,request)],
+    [back(channel,'confirm',activity,result)]
+  ];
+  const notes=state.notes||[];
+  const notedAfter=(step,start)=>notes.findLastIndex(note=>note.id===step)>notes.findLastIndex(note=>note.id===start);
+
+  switch(id){
+    case 'arrived': return single(stock('intake','בקשה חדשה'));
+    case 'returned': return single(stock('return','חזרה למלאי'));
+    case 'price': return single(stock('price','מחיר חדש'));
+    case 'choose':
+    case 'selection': {
+      const selected=notes.findLast(note=>note.id==='choose')?.selected||[];
+      return [keys.filter(key=>selected.includes(key)&&!state[key].visible)
+        .map(key=>out(key,'selection','publication','נבחר לפרסום'))];
+    }
+    case 'approved': {
+      const selected=keys.filter(key=>state[key].phase==='approved'&&state[key].approved)
+        .map(key=>out(key,'approval','publication','אושר לטיפול'));
+      return [[out('stock','check','publication','בדיקת מלאי'),...selected.slice(0,1)],selected.slice(1)];
+    }
+    case 'draft': return single(out('site','draft','site-draft','טיוטת אתר'));
+    case 'site':
+      return state.site.visible&&state.site.checked
+        ?sendAndCheck('site','site-publish','פרסום באתר','הקישור נשמר'):[];
+    case 'missing':
+    case 'slots': return single(out('yad2','blocked','yad2-preflight','חסום לפרסום'));
+    case 'again':
+    case 'post': return single(out('yad2','review','yad2-publish','ממתין לאישור'));
+    case 'sent': return single(out('yad2','send','yad2-publish','נשלח ליד 2'));
+    case 'uncertain': return single(out('yad2','no-reply','yad2-publish','אין תשובה'));
+    case 'confirmed':
+      if(!state.yad2.visible||!state.yad2.checked||!state.yad2.ref)return [];
+      return notedAfter('retry','sent')
+        ?sendAndCheck('yad2','yad2-retry','ניסיון חדש','המודעה אומתה')
+        :single(back('yad2','confirm','yad2-publish','המודעה אומתה'));
+    case 'metaDraft': return single(out('meta','draft','meta-draft','הוכנה טיוטה'));
+    case 'metaResult':
+      if(state.meta.visible&&state.meta.checked)return sendAndCheck('meta','meta-publish','הפעלה בדוגמה','ההפעלה אומתה');
+      return state.meta.phase==='paused'&&state.meta.checked
+        ?single(back('meta','hold','meta-draft','טיוטה מושהית')):[];
+    case 'sold': {
+      const first=single(stock('sale','סימון נמכר'));
+      return frame.nextStep==='siteSold'&&state.site.phase==='sold'&&state.site.checked&&!state.site.visible
+        ?first.concat(sendAndCheck('site','site-sale','הוסר מהקטלוג','האתר עודכן')):first;
+    }
+    case 'siteSold': return single(back('site','record','site-sale','האתר עודכן'));
+    case 'remove': return single(out('yad2','review','yad2-remove','בדיקת מודעה'));
+    case 'manual': return [
+      [out('yad2','send','yad2-remove','בקשת הסרה')],
+      [out('yad2','no-reply','yad2-remove','אין תשובה')]
+    ];
+    case 'down':
+      if(state.yad2.phase!=='removed'||state.yad2.visible||!state.yad2.checked)return [];
+      if(notedAfter('manual','sold'))return single(back('yad2','confirm','yad2-remove','ההסרה אומתה'));
+      return state.yad2.ref
+        ?sendAndCheck('yad2','yad2-remove','בקשת הסרה','ההסרה אומתה')
+        :[[out('yad2','check','yad2-search','בדיקת מודעה')],[back('yad2','confirm','yad2-search','אין מודעה פעילה')]];
+    case 'review': return single(out('meta','review','meta-remove','ממתין לאישור'));
+    case 'reviewed': {
+      const {phase,visible,checked}=state.meta;
+      if(visible||!checked)return [];
+      if(phase==='replaced')return sendAndCheck('meta','meta-replace','החלפת מודעה','הגרסה אומתה');
+      return phase==='removed'?sendAndCheck('meta','meta-remove','הפסקת מודעה','ההסרה אומתה'):[];
+    }
+    case 'verifyReturn': return single(out('yad2','review','return','בדיקת מודעה'));
+  }
+  const priceChannel=keys.find(key=>id==='price-'+key||id==='price-approve-'+key);
+  if(!priceChannel)return [];
+  const channel=state[priceChannel];
+  if(id==='price-approve-'+priceChannel)return single(out(priceChannel,'review','price','אישור מחיר'));
+  if(!channel.visible||!channel.checked)return [];
+  if(!['full','both'].includes(channel.format))return single(back(priceChannel,'record','price','ללא שינוי'));
+  if(channel.approved&&channel.price===state.price)return sendAndCheck(priceChannel,'price','עדכון מחיר','המחיר אומת');
+  return single(out(priceChannel,'blocked','price','העדכון נדחה'));
+}
+
+// Route outlines use node borders. Moving content stays between the cards.
 function routeDiagram(root,reduce){
   const stage=root.querySelector('.scene'),paper=root.querySelector('.paths');
-  const node=k=>root.querySelector('[data-node="'+k+'"]');
+  const node=key=>root.querySelector('[data-node="'+key+'"]');
   const ns='http://www.w3.org/2000/svg';
   const svg=(tag,attrs,parent=paper)=>{
-    const e=document.createElementNS(ns,tag);
-    for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));
-    parent.append(e);return e;
+    const element=document.createElementNS(ns,tag);
+    for(const [key,value] of Object.entries(attrs))element.setAttribute(key,String(value));
+    parent.append(element);
+    return element;
   };
-  let move=0,last=null,finished=0,animating=false,revision=0,backup=0;
-  function draw(frame, speed=1, animate=true){
-    if(!frame)return;
-    last=frame;
-    cancelAnimationFrame(move);clearTimeout(backup);animating=false;revision++;
-    const r=stage.getBoundingClientRect(),w=stage.clientWidth,h=stage.clientHeight;
-    if(!w||!h)return;
-    const ratioX=w/r.width,ratioY=h/r.height;
-    const box=k=>{
-      const b=node(k).getBoundingClientRect();
-      return {l:(b.left-r.left)*ratioX,t:(b.top-r.top)*ratioY,r:(b.right-r.left)*ratioX,b:(b.bottom-r.top)*ratioY,
-        x:(b.left+b.width/2-r.left)*ratioX,y:(b.top+b.height/2-r.top)*ratioY};
+  const stillKinds=new Set(['selection','blocked','review','no-reply','record']);
+  const symbols={
+    send:'M-5 -3.5H5V3.5H-5Z M-5 -3L0 .5 5 -3',
+    check:'M1.7 -1A3.6 3.6 0 1 1-5.5 -1 3.6 3.6 0 0 1 1.7 -1Z M.8 1.6 5 5',
+    approval:'M-2.5 -5H-5V5H5V-5H2.5 M-2.5 -6H2.5V-3.2H-2.5Z M-2.5 .8-.4 2.9 2.9-.6',
+    draft:'M-4.5 -6H1.5L5 -2.5V6H-4.5Z M1.5 -6V-2.5H5 M-2.5 0H2.5 M-2.5 2.7H2.5',
+    confirm:'M-5 0-1.7 3.4 5.4-4',
+    hold:'M-2.4 -4V4 M2.4 -4V4',
+    selection:'M-5 -5H5V5H-5Z M-3 0-1 2.2 3-2.5',
+    blocked:'M-4 -4 4 4 M4 -4-4 4',
+    review:'M-5 -4.5H5V4.5H-5Z M-5 -1.6H5 M-2.5 1.6H1.8',
+    'no-reply':'M0 -5A5 5 0 1 1 0 5 5 5 0 0 1 0 -5Z M0 -2.8V0L2.4 1.6',
+    record:'M-5 0-1.7 3.4 5.4-4'
+  };
+  const color=kind=>{
+    if(['no-reply','blocked','hold','review'].includes(kind))return 'var(--warn)';
+    if(['confirm','record'].includes(kind))return 'var(--ok)';
+    return 'var(--pulse)';
+  };
+  const routeKey=(from,to)=>[from,to].includes('stock')?'stock-board':'board-'+(from==='board'?to:from);
+  const format=(point)=>point.join(' ');
+  let session=null,frameRequest=0,fallback=0;
+
+  function dimensions(){
+    const limit=paper.getBoundingClientRect();
+    const width=stage.clientWidth,height=stage.clientHeight;
+    if(!width||!height||!limit.width||!limit.height)return null;
+    const sx=width/limit.width,sy=height/limit.height;
+    const box=key=>{
+      const b=node(key).getBoundingClientRect();
+      return {
+        left:(b.left-limit.left)*sx,right:(b.right-limit.left)*sx,
+        top:(b.top-limit.top)*sy,bottom:(b.bottom-limit.top)*sy,
+        x:(b.left+b.width/2-limit.left)*sx,y:(b.top+b.height/2-limit.top)*sy,
+        width:b.width*sx,height:b.height*sy
+      };
     };
-    const units=['site','yad2','meta'],gate=box('board'),car=box('stock'),top=box('site');
-    const compact=top.t>=gate.b-2;
-    const routes=[['stock','board',car.l,car.y,gate.r,gate.y,false]];
-    units.forEach((k,i)=>{
-      const target=box(k);
-      if(compact)routes.push(['board',k,gate.x,gate.b,target.x,target.t,true]);
-      else routes.push(['board',k,gate.l,gate.y+(i-1)*23,target.r,target.y,false]);
+    const board=box('board'),stock=box('stock'),keys=['site','yad2','meta'],targets=keys.map(box);
+    const compact=targets.every(target=>target.top>=board.bottom-2);
+    const layouts=new Map();
+    layouts.set('stock-board',{start:[stock.left,stock.y],end:[board.right,board.y],down:false});
+    targets.forEach((target,index)=>{
+      const offset=index-1;
+      const start=compact
+        ?[board.x-offset*Math.min(board.width*.24,24),board.bottom]
+        :[board.left,board.y+offset*Math.min(board.height*.26,28)];
+      const end=compact?[target.x,target.top]:[target.right,target.y];
+      layouts.set('board-'+keys[index],{start,end,down:compact});
     });
-    paper.replaceChildren();paper.setAttribute('viewBox','0 0 '+w+' '+h);
-    const focus=frame.focus,direction=frame.to;
-    let packet=null;
-    for(const [u,v,sx,sy,ex,ey,down] of routes){
-      const reverse=frame.from===v&&direction===u;
-      const live=reverse||(frame.from===u&&direction===v);
-      const a=reverse?[ex,ey]:[sx,sy],b=reverse?[sx,sy]:[ex,ey];
-      let d='M'+a.join(' ');
-      if(down){
-        const mid=(Math.max(car.b,gate.b)+ey)/2;
-        const sign=reverse?-1:1,dx=Math.sign(b[0]-a[0]),rad=Math.min(11,Math.abs(b[0]-a[0])/2,Math.abs(ey-mid)-1);
-        d+=' L'+a[0]+' '+(mid-sign*rad)+' Q'+a[0]+' '+mid+' '+(a[0]+dx*rad)+' '+mid+
-           ' H'+(b[0]-dx*rad)+' Q'+b[0]+' '+mid+' '+b[0]+' '+(mid+sign*rad)+' L'+b.join(' ');
-      }else{
-        const x=(a[0]+b[0])/2;
-        d+=' C'+x+' '+a[1]+' '+x+' '+b[1]+' '+b.join(' ');
-      }
-      const state=frame.state[v],ok=state?.tone==='ok'||(v==='board'&&frame.state.bt==='ok');
-      const color=live?'var(--pulse)':ok?'var(--ok)':'var(--path)';
-      const line=svg('path',{d,fill:'none',stroke:color,'stroke-width':live?3:2,'stroke-linecap':'round','opacity':live?1:ok?.7:.82,'data-link':u+'-'+v});
-      if(!live&&!ok)line.setAttribute('stroke-dasharray','5 5');
-      if(live)line.setAttribute('data-moving','true');
-      svg('circle',{cx:a[0],cy:a[1],r:3,fill:color});
-      const head=down?(reverse?'M-5 8L0 0L5 8':'M-5 -8L0 0L5 -8'):(reverse?'M-8 -5L0 0L-8 5':'M8 -5L0 0L8 5');
-      svg('path',{d:head,stroke:color,fill:'none','stroke-width':2.5,'stroke-linejoin':'round','stroke-linecap':'round',transform:'translate('+b[0]+' '+b[1]+')'});
-      if(live)packet={line,length:line.getTotalLength(),vertical:down,a,b};
-    }
-    if(!packet)return;
-    const descriptors={
-      selection:'בחירה',arrived:'במלאי',approved:'בדיקה',site:'פרסום',missing:'חסימה',slots:'בדיקה',post:'אישור',sent:'פרסום',uncertain:'בירור',confirmed:'אימות',
-      metaDraft:'טיוטה',metaResult:'אימות',sold:'נמכר',siteSold:'הסרה',remove:'הסרה',manual:'בדיקה',down:'אימות',
-      review:'עדכון',reviewed:'אימות',price:'מחיר חדש',returned:'במלאי'
-    };
-    if(w>870&&!packet.vertical){
-      const c=packet.line.getPointAtLength(packet.length*.5);
-      const label=svg('text',{x:c.x,y:c.y-18,'text-anchor':'middle',fill:'var(--pulse)','font-size':14,'font-weight':'bold','paint-order':'stroke',stroke:'var(--canvas)','stroke-width':'5','stroke-linejoin':'round',direction:'rtl'});
-      label.textContent=descriptors[frame.id]||'עדכון';
-    }
-    if(reduce.matches||!animate)return;
-    const lit=svg('path',{d:packet.line.getAttribute('d'),class:'journey',stroke:'var(--paper)','stroke-width':2,fill:'none','stroke-dasharray':'7 18','stroke-linecap':'round',opacity:.74});
-    const which=revision;animating=true;
-    const token=svg('g',{'data-transfer':'packet'});
-    const trail=[];
-    for(let i=1;i<=6;i++)trail.push(svg('circle',{r:4-i*.38,fill:'var(--pulse)',opacity:.68-i*.09}));
-    svg('circle',{r:15,fill:'var(--pulse)',opacity:'.13'},token);
-    svg('circle',{r:9,fill:'var(--pulse)',stroke:'var(--paper)','stroke-width':2.5},token);
-    svg('path',{d:frame.from==='board'?'M-4 -2.8H4V3H-4Z M-4 -2.5L0 .4L4 -2.5':'M-3.5 0L-1 2.6L4 -2.8',stroke:'var(--paper)','stroke-width':1.35,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},token);
-    const span=Math.min(2450,Math.max(1550,packet.length*9))/speed;
-    const start=performance.now();finished=start+span;
-    function tick(now){
-      if(which!==revision)return;
-      const t=Math.max(0,Math.min(1,(now-start)/span));
-      lit.setAttribute('stroke-dashoffset',String(-t*110));
-      const pos=packet.line.getPointAtLength(packet.length*(.5-.5*Math.cos(Math.PI*t)));
-      token.setAttribute('transform','translate('+pos.x+' '+pos.y+')');
-      token.setAttribute('opacity',String(Math.min(1,t*12,(1-t)*8)));
-      trail.forEach((e,i)=>{
-        const p=packet.line.getPointAtLength(Math.max(0,packet.length*(.5-.5*Math.cos(Math.PI*t))-(i+1)*5));
-        e.setAttribute('cx',p.x);e.setAttribute('cy',p.y);
-        e.setAttribute('visibility',t>.08&&t<.96?'visible':'hidden');
-      });
-      if(t<1){
-        // Some embedded viewers suspend animation frames while still showing
-        // the widget. Race one frame against a bounded fallback, never both.
-        move=requestAnimationFrame(ts=>{clearTimeout(backup);if(which===revision)tick(ts)});
-        backup=setTimeout(()=>{if(which===revision){cancelAnimationFrame(move);tick(performance.now())}},66);
-        return;
-      }
-      token.remove();lit.remove();trail.forEach(x=>x.remove());animating=false;
-      const target=node(focus);target.classList.remove('arrive');void target.offsetWidth;target.classList.add('arrive');
-    }
-    tick(start);
+    return {width,height,layouts};
   }
-  const redraw=()=>{if(last)draw(last,1,finished>performance.now()+500)};
+  function pathFor(start,end,down){
+    if(down){
+      const mid=(start[1]+end[1])/2;
+      return 'M'+format(start)+' C'+start[0]+' '+mid+' '+end[0]+' '+mid+' '+format(end);
+    }
+    const mid=(start[0]+end[0])/2;
+    return 'M'+format(start)+' C'+mid+' '+start[1]+' '+mid+' '+end[1]+' '+format(end);
+  }
+  function cancelTick(){
+    cancelAnimationFrame(frameRequest);
+    clearTimeout(fallback);
+    frameRequest=0;fallback=0;
+  }
+  function render(){
+    cancelTick();
+    if(!session)return;
+    const geometry=dimensions();
+    if(!geometry)return;
+    const {width,height,layouts}=geometry;
+    const {waves}=session;
+    paper.replaceChildren();
+    paper.setAttribute('viewBox','0 0 '+width+' '+height);
+    paper.dataset.routeMode=session.mode;
+    for(const [key,layout] of layouts){
+      svg('path',{d:pathFor(layout.start,layout.end,layout.down),fill:'none',stroke:'var(--path)',
+        'stroke-width':2,'stroke-dasharray':'4 5','stroke-linecap':'round','data-link':key});
+    }
+    const layers=waves.map((wave,index)=>wave.map(item=>{
+      const key=routeKey(item.from,item.to),layout=layouts.get(key);
+      const isReturn=item.from===key.split('-')[1];
+      const start=isReturn?layout.end:layout.start,end=isReturn?layout.start:layout.end;
+      const group=svg('g',{'data-leg':key,'data-from':item.from,'data-to':item.to,
+        'data-direction':isReturn?'return':'send','data-kind':item.kind,'data-event':item.event,'data-wave':index});
+      const stroke=color(item.kind);
+      const d=pathFor(start,end,layout.down);
+      const outline=svg('path',{d,stroke,fill:'none','stroke-width':2.2,'stroke-linecap':'round',
+        'stroke-dasharray':stillKinds.has(item.kind)&&item.kind!=='record'?'5 5':'none'},group);
+      const trace=svg('path',{d,stroke,fill:'none','stroke-width':3.5,'stroke-linecap':'round'},group);
+      const length=trace.getTotalLength();
+      const head=svg('path',{d:'M-5 -4L0 0-5 4',fill:'none',stroke,'stroke-width':2.25,
+        'stroke-linecap':'round','stroke-linejoin':'round'},group);
+      const token=svg('g',{},group);
+      svg('rect',{x:-11,y:-10,width:22,height:20,rx:item.kind==='confirm'?10:5,fill:'var(--paper)',
+        stroke,'stroke-width':2},token);
+      svg('path',{d:symbols[item.kind],fill:'none',stroke,'stroke-width':1.65,
+        'stroke-linecap':'round','stroke-linejoin':'round'},token);
+      const point=trace.getPointAtLength(length*.5);
+      const label=svg('text',{x:point.x,y:point.y-15,'text-anchor':'middle',fill:stroke,
+        'font-size':13,'font-weight':700,'paint-order':'stroke',stroke:'var(--canvas)',
+        'stroke-width':4,'stroke-linejoin':'round',direction:'rtl'},group);
+      label.textContent=item.label;
+      // Short gaps keep icon and route visible without placing text over a card.
+      const labelFits=!layout.down&&Math.abs(start[0]-end[0])>=Math.max(86,item.label.length*7+14);
+      return {item,group,outline,trace,head,token,label,labelFits,length};
+    }));
+    update(layers);
+  }
+  function present(layer,phase,progress=1){
+    const {item,group,outline,trace,head,token,label,labelFits,length}=layer;
+    group.dataset.stage=phase;
+    group.style.display=phase==='pending'?'none':'';
+    const moving=phase==='moving';
+    if(moving)token.dataset.transfer='packet';
+    else delete token.dataset.transfer;
+    if(phase==='pending')return;
+    const openEnd=['selection','review','blocked','no-reply'].includes(item.kind);
+    outline.setAttribute('opacity',moving?.45:.75);
+    trace.setAttribute('visibility',moving?'visible':'hidden');
+    trace.setAttribute('stroke-dasharray',Math.max(.01,length*progress)+' '+length);
+    const routePoint=ratio=>trace.getPointAtLength(Math.max(0,Math.min(length,length*ratio)));
+    const position=routePoint(moving?progress:openEnd?.68:.52);
+    token.setAttribute('transform','translate('+position.x+' '+position.y+')');
+    token.setAttribute('opacity',moving?Math.min(1,.4+progress*4):1);
+    const tip=Math.max(.06,Math.min(.94,moving?progress+13/length:1-8/length));
+    const headAt=routePoint(tip),earlier=routePoint(tip-.035);
+    const angle=Math.atan2(headAt.y-earlier.y,headAt.x-earlier.x)*180/Math.PI;
+    head.setAttribute('transform','translate('+headAt.x+' '+headAt.y+') rotate('+angle+')');
+    head.setAttribute('visibility',openEnd||moving&&progress>.94?'hidden':'visible');
+    label.setAttribute('visibility',labelFits&&(!moving||progress>.5)?'visible':'hidden');
+  }
+  function update(layers){
+    const active=session;
+    const time=performance.now();
+    const elapsed=active.mode==='live'?Math.max(0,(time-active.start)*active.speed):Infinity;
+    const waveTime=1100;
+    // A stationary status such as no reply does not consume another animation slot.
+    const limits=layers.map(wave=>wave.some(layer=>!stillKinds.has(layer.item.kind))?waveTime:0);
+    let index=0,progress=1,remaining=elapsed;
+    while(index<layers.length&&remaining>=limits[index]){
+      remaining-=limits[index];index++;
+    }
+    if(index<layers.length)progress=remaining/limits[index];
+    const recent=new Map();
+    layers.forEach((wave,waveIndex)=>wave.forEach(layer=>{
+      if(waveIndex<=index)recent.set(layer.group.dataset.leg,layer);
+    }));
+    const allRecent=Array.from(recent.values());
+    const visible=new Set(allRecent.every(layer=>layer.item.kind==='selection')?allRecent:allRecent.slice(-2));
+    layers.forEach((wave,waveIndex)=>wave.forEach(layer=>{
+      if(!visible.has(layer))present(layer,'pending');
+      else if(waveIndex===index&&!stillKinds.has(layer.item.kind))present(layer,'moving',progress);
+      else present(layer,'still');
+    }));
+    if(index>=layers.length)return;
+    let waiting=true;
+    const next=()=>{
+      if(!waiting||session!==active)return;
+      waiting=false;
+      cancelTick();update(layers);
+    };
+    frameRequest=requestAnimationFrame(next);
+    // Embedded viewers can suspend animation frames. Never run both callbacks.
+    fallback=setTimeout(next,65);
+  }
+  function draw(frame,speed=1,animate=true){
+    if(!frame)return;
+    const past=frame.navigation==='back'||frame.action==='seek';
+    const preview=frame.action==='selected'||frame.action==='offers'||frame.id==='selection';
+    const same=session?.frame.id===frame.id&&session.frame.state===frame.state;
+    const mode=past?'history':preview?'preview':animate&&!reduce.matches?'live':'still';
+    if(same&&session.mode===mode)return;
+    const waves=routeWaves(frame).filter(wave=>wave.length);
+    if(same&&mode==='live'&&session.mode==='still')return;
+    session={frame,waves,mode,start:performance.now(),speed:Number.isFinite(speed)&&speed>0?speed:1};
+    render();
+  }
+  function stop(){
+    if(session?.mode!=='live')return;
+    session.mode='still';
+    render();
+  }
   if(typeof ResizeObserver==='function'){
-    const sensor=new ResizeObserver(redraw);sensor.observe(stage);
-  }else window.addEventListener('resize',redraw);
-  return {draw,stop:()=>{if(animating)draw(last,1,false)}};
+    const observer=new ResizeObserver(render);
+    observer.observe(stage);
+    for(const key of ['stock','board','site','yad2','meta'])observer.observe(node(key));
+  }else window.addEventListener('resize',render);
+  reduce.addEventListener?.('change',()=>{if(reduce.matches)stop()});
+  return {draw,stop};
 }
 function isIntake(f){return ['intake','photos','stockReady','markSale','editAmount'].includes(f.ask)}
 const prompts={
-  intake:'לחצו על ״מלאי רכבים״ כדי ליצור כרטיס',
-  photos:'לחצו כאן כדי להוסיף את תמונות הרכב',
-  stockReady:'לחצו על הכרטיס וסמנו ״במלאי״',
+  intake:'כאן מתחילים',
+  photos:'צרפו את תמונות הרכב',
+  stockReady:'עדכנו את סטטוס המלאי',
   backIn:'החזירו את הרכב למלאי',
   markSale:'בחרו את מצב הרכב אחרי המכירה',
   editAmount:'לחצו כאן כדי להזין מחיר חדש',
@@ -1058,18 +1674,18 @@ const prompts={
   approved:'המשיכו לבדיקת הרכב לפני הפרסום',
   draft:'בדקו את העמוד ואשרו פרסום',
   site:'בדקו מה השתנה והמשיכו',
-  post:'אשרו פרסום או סמנו שהרכב נמכר',
+  post:'אישור יפעיל את הפרסום האוטומטי',
   sent:'המשיכו לבדיקת התוצאה ביד2',
   uncertain:'בדקו את יד2 לפני ניסיון נוסף',
   retry:'אשרו ניסיון חדש רק אחרי הבדיקה',
   metaDraft:'בחרו אם להפעיל את המודעה בדוגמה',
   siteSold:'בדקו מה נשאר באוויר אחרי המכירה',
-  remove:'אשרו הסרה או בטלו את העסקה',
+  remove:'האישור חל רק על המודעה של הרכב שנמכר',
   manual:'השלימו את ההסרה ובדקו את הקישור',
   review:'בחרו מה יישאר בפרסום',
   missing:'השלימו את החסר או דלגו על יד2',
   slots:'בחרו אם לפנות מקום למודעה',
-  priceConfirm:'אשרו את המחיר המעודכן',
+  priceConfirm:'בדקו באילו ערוצים השתנה המחיר',
   returned:'סגרו את הבקשה הישנה והמשיכו',
   sold:'פתחו את המשימה להסרת ההצעות'
 };
@@ -1099,7 +1715,7 @@ function showGuide(frame){
     'price-meta':'בדקו את כל השינויים',sold:'בדקו מה ירד מיד ומה עדיין מופיע',
     metaResult:'סכמו מה הקונה רואה בכל ערוץ'
   };
-  id('hint-copy').textContent=frame.ask==='end'?'בדקו את התוצאה בכל ערוץ':hints[frame.id]||prompts[frame.id]||'המשיכו לבדיקת התוצאה';
+  id('hint-copy').textContent=frame.ask==='channelPrice'?'האישור חל רק על הערוץ הזה':frame.ask==='end'?'בדקו את התוצאה בכל ערוץ':hints[frame.id]||prompts[frame.id]||'המשיכו לבדיקת התוצאה';
   id('hint-num').textContent=String(at+1);root.dataset.aim=stockAction?'stock':'choice';
   anchor.before(bubble);bubble.hidden=false;placeGuide();
 }
@@ -1143,7 +1759,7 @@ function openSteps(){
   const trail=el('ol',undefined,'steps-list');
   sequence.forEach((f,i)=>{
     const li=el('li'),head=el('span',String(i+1));
-    const title=el('div');title.append(el('strong',f.title),el('small',f.actor));
+    const title=el('div');title.append(el('strong',f.title),el('small',assignment(f).who),el('small',assignment(f).label,'step-team'));
     if(i===at){li.setAttribute('aria-current','step');title.append(el('b','כאן אתם נמצאים'))}
     if(i<=reached){
       const button=btn('',()=>{closePanel();revisit(i)},'step-link','jump-'+i);
@@ -1162,54 +1778,6 @@ function openSteps(){
   });
   overview.append(listing);p.append(trail,overview,btn('חזרה לשלב הנוכחי',closePanel,'primarybutton','dismiss'));
 }
-function fromStock(f){
-  if(f.ask==='stockReady'){advance();return}
-  if(f.ask==='markSale'){advance();return}
-  const p=openPanel(f.ask==='photos'?'מלאי רכבים · תמונות הרכב':f.ask==='editAmount'?'מלאי רכבים · עדכון מחיר':'מלאי רכבים · כרטיס חדש');
-  p.append(el('p','מנהלת סניף רעננה · נתוני דוגמה בלבד','dim'));
-  const group=el('div',undefined,'pair');
-  if(f.ask==='photos'){
-    p.append(el('p','מנהלת הסניף צילמה את הרכב. בחרו כמה מהתמונות לצרף לכרטיס. אפשר להשאיר שתיים בחוץ כדי לבדוק מה יקרה ביד2.'));
-    const pack=el('div',undefined,'photo-picker');
-    const status=el('p',undefined,'dim');
-    const save=btn('',()=>{closePanel();updatePlan({photos:amount},true)},'primarybutton','attach');
-    let amount=opts.photos;
-    const refresh=()=>{
-      pack.replaceChildren();
-      for(let i=0;i<7;i++){const figure=el('div');figure.append(photo(i));figure.classList.toggle('missing',i>=amount);pack.append(figure)}
-      status.textContent=amount+' מתוך 7 תמונות נבחרו';save.textContent='צירוף '+amount+' תמונות לכרטיס';
-    };
-    const change=btn('',()=>{amount=amount===7?5:7;change.textContent=amount===7?'לבחור חמש בלבד':'לבחור את כל השבע';refresh()},'minor','photo-change');
-    change.textContent=amount===7?'לבחור חמש בלבד':'לבחור את כל השבע';
-    refresh();p.append(pack,status,change,tooltipButton(save,'צרפו את התמונות שנבחרו'),save);return;
-  }
-  const fields={};
-  function number(k,caption,value){
-    const label=el('label',caption),i=el('input');i.type='number';i.min=k==='km'?'0':'1';i.max=k==='km'?'999999':'99999999';i.dir='ltr';i.value=String(value);i.dataset.entry=k;
-    fields[k]=i;label.append(i);return label;
-  }
-  if(f.ask==='intake'){
-    p.append(row('חברה','Mercedes-Benz'),row('דגם','G 63'),row('רמת גימור','AMG'),row('שנת יצור','2025'),row('צבע','כסוף'));
-    const vin=el('label','מספר שלדה לדוגמה'),select=el('select');
-    for(const [v,t] of [['yes','DEMO-063'],['no','עדיין חסר']]){const o=el('option',t);o.value=v;select.append(o)}
-    select.value=opts.chassis?'yes':'no';select.dataset.entry='chassis';fields.chassis=select;vin.append(select);
-    group.append(vin,number('km',"קילומטראז'",opts.km),number('price','מחיר ללקוח בטלפון',opts.price),number('monthly','מחיר חודשי - מימון',opts.monthly));p.append(group);
-  }else{
-    p.append(row('מחיר קודם',money(opts.price)),number('revised','מחיר חדש בש״ח',opts.revised));
-  }
-  const msg=el('p','','issue');msg.setAttribute('role','alert');msg.hidden=true;
-  const save=btn(f.ask==='intake'?'שמירה בלוח מלאי רכבים':'שמירת המחיר החדש',()=>{
-    const candidate={...opts};
-    for(const [k,n] of Object.entries(fields))candidate[k]=k==='chassis'?n.value==='yes':(/^[0-9]{1,8}$/.test(n.value)?Number(n.value):NaN);
-    try{
-      F.validate(candidate);
-      if(f.ask==='editAmount'&&candidate.revised===candidate.price)throw Error('הזינו מחיר שונה מהמחיר הנוכחי.');
-    }catch(e){msg.textContent=e.message;msg.hidden=false;return}
-    closePanel();updatePlan(candidate,true);
-  },'primarybutton','record');
-  p.append(msg,tooltipButton(save,f.ask==='intake'?'בדקו את הפרטים ושמרו את הכרטיס':'עדכנו את המחיר ושמרו'),save);
-}
-
 function offerSettings(){
   const s=now().state,p=openPanel('בחירת מחיר וסוג מודעה');
   p.append(el('p','בחרו מה יראו הקונים בכל ערוץ. שמירה מעדכנת את הדוגמה לפני אישור הפרסום.','dim'));
@@ -1248,7 +1816,7 @@ function offerSettings(){
 // The green result points to the last affected value. The amber guide only
 // describes a control. A vehicle photo is never a second way to submit a form.
 const resultField=k=>statusKey(k).querySelector('.result');
-const boardCell=k=>q('[data-column="'+k+'"]');
+const boardCell=()=>id('order');
 const priceText=(format,amount,monthly)=>format==='monthly'?F.money(monthly)+' לחודש':
   format==='both'?F.money(amount)+' או '+F.money(monthly)+' לחודש':
   format==='none'?'ללא מחיר':F.money(amount);
@@ -1267,8 +1835,6 @@ function repaintStatus(frame){
     }
     id('mini').dataset.amount=String(s.photos);
   }
-  const mini=id('mini-board');
-  mini.hidden=!treatment(frame);
   for(const k of F.keys){
     const c=s[k],card=statusKey(k),result=resultField(k),label=card.querySelector('.labels');
     if(selecting&&!c.visible){
@@ -1279,7 +1845,15 @@ function repaintStatus(frame){
     if(!extra.parentElement)label.append(extra);
     let info='';
     if(c.visible&&c.checked)info=priceText(c.format,c.price,s.monthly);
-    if(c.phase==='blocked')info='הפרסום ממתין';
+    if(c.phase==='blocked'){
+      info=s.photos<7?'צורפו '+s.photos+' מתוך 7 תמונות':'אין מקום פנוי במסלול';
+      if(s.photos===7&&s.slots>0){result.textContent='ממתין לאישור';info='יש מקום פנוי';card.dataset.tone='ask'}
+      else result.textContent=s.photos<7?'חסרות שתי תמונות':'אין מקום פנוי';
+    }
+    if(c.phase==='empty'&&!selecting)result.textContent='עדיין לא פורסם';
+    if(c.phase==='approved')result.textContent='מוכן להעלאה';
+    if(c.phase==='unknown')info='הפרסום טרם אומת';
+    if(c.phase==='paused')info='הקונים לא רואים את המודעה';
     if(c.phase==='prepared'||c.phase==='draft')info=priceText(c.format,s.price,s.monthly);
     if(selecting&&!c.visible&&opts.channels[k]){
       info=priceText(k==='site'?opts.sitePrice:k==='yad2'?opts.yadPrice:opts.metaPrice,s.price,s.monthly);
@@ -1291,16 +1865,12 @@ function repaintStatus(frame){
     if(c.phase==='stale')info=F.money(c.price);
     extra.textContent=info;extra.hidden=!info;
     card.setAttribute('aria-label',channelColumns[k]+' · '+result.textContent+(info?' · '+info:'')+' · תצוגה לקונה');
-    let cell=boardCell(k);
-    if(!cell){
-      const line=el('span',undefined,'board-line');
-      cell=el('bdi');cell.dataset.column=k;
-      line.append(el('span',({site:'אתר שייאל',yad2:'יד 2',meta:'מטה'})[k]),cell);
-      mini.append(line);
-    }
-    cell.textContent=boardValue(c);
-    cell.closest('.board-line').dataset.tone=cell.textContent==='עלה'?'ok':cell.textContent==='צריך להוריד'?'warn':cell.textContent==='מוכן להעלאה'?'active':'idle';
   }
+  const status=boardSummary(frame);
+  id('order').textContent=status.line;
+  id('board-reason').textContent=status.detail;
+  statusKey('board').dataset.tone=status.tone;
+  statusKey('board').setAttribute('aria-label','monday · טיפול בפרסום · '+status.line+' · '+status.detail+' · פתיחת הבקשה');
 }
 function describeResult(f,action){
   const s=f.state,car='מלאי רכבים',desk='טיפול בפרסום';
@@ -1352,15 +1922,18 @@ function describeResult(f,action){
     editAmount:()=>change(car,'זה המחיר הנוכחי של המרצדס. אפשר לנסות מחיר חדש.',amount),
     price:()=>change(car,'מחיר ללקוח בטלפון השתנה מ־'+money(opts.price)+' ל־'+money(s.price)+'.',amount,...cards.filter((_,i)=>s[F.keys[i]].phase==='stale')),
     priceConfirm:()=>change(desk,'סומנו רק המודעות שמציגות את המחיר הקודם.',amount,...cards.filter((_,i)=>s[F.keys[i]].phase==='stale')),
-    priceEnd:()=>change(desk,'כל המודעות נבדקו. לא נוצרו מודעות כפולות.',order,...cards),
+    priceEnd:()=>change(desk,s.bt==='warn'?'המחיר עודכן רק בערוצים שאושרו. שאר ההצעות מחכות להחלטה.':'כל המודעות נבדקו. לא נוצרו מודעות כפולות.',order,...cards),
     backIn:()=>change(car,'העסקה בוטלה. באתר וביד2 ההצעה כבר ירדה, וב-Meta היא עדיין פעילה.',avail,meta),
     returned:()=>change(car,'הרכב חזר למלאי. בוטלו בקשות הסרה שטרם בוצעו.',avail,order),
     verifyReturn:()=>change('יד 2','הטיפול בהסרה נעצר. נבדוק קודם אם המודעה עדיין פעילה.',yad)
   };
   let r;
-  if(f.id.startsWith('price-')){
+  if(f.id.startsWith('price-approve-')){
+    const k=f.id.slice(14);
+    r=change(F.names[k],'טרם אושר עדכון. המחיר המוצג כרגע הוא '+money(s[k].price)+'.',resultField(k));
+  }else if(f.id.startsWith('price-')){
     const k=f.id.slice(6),c=s[k];
-    r=change(F.names[k],['full','both'].includes(c.format)?'המחיר הקודם הוחלף ב־'+money(s.price)+'.':'המחיר המלא לא הוצג כאן. המודעה נשארה ללא שינוי.',resultField(k),statusKey(k).querySelector('.extra'));
+    r=change(F.names[k],c.phase==='stale'?'השינוי לא אושר. המחיר הקודם נשאר במודעה.':['full','both'].includes(c.format)?'המחיר הקודם הוחלף ב־'+money(s.price)+'.':'המחיר המלא לא הוצג כאן. המודעה נשארה ללא שינוי.',resultField(k),statusKey(k).querySelector('.extra'));
   }else r=results[f.id]?.()||change(desk,f.title,order);
   if(action.action==='reset')r.what='התרחיש אופס. '+r.what;
   if(action.action==='seek')r.what='חזרתם לפעולה '+(at+1)+'. '+r.what;
@@ -1384,52 +1957,21 @@ function updateFeedback(f,action,animate){
   id('change').dataset.start=String(first);root.dataset.first=String(first);
   const mark=id('change').querySelector('i');
   icon(mark,first?'info':f.state.bt==='warn'?'clock':'check');
-  id('change').dataset.blocked=String(f.state.bt==='warn');
+  const warn=statusKey('board').dataset.tone==='warn';
+  id('change').dataset.blocked=String(warn);
+  root.dataset.problem=String(warn);
+  icon(mark,first?'info':warn?'clock':'check');
   for(const n of r.fields){
     n.classList.add('changed-field');
     n.closest('[data-node]')?.classList.add('was-changed');
   }
   if(animate){
-    nudge(r.fields[0]);nudge(id('change-what'));
-    if(action.action==='case'||action.action==='reset')nudge(q('[data-case][aria-pressed=true]'));
+    nudge(id('change-what'));
   }
 }
 function edgeFor(f,action){
   if(action.action==='selected')return {...f,from:'board',to:action.channel,focus:action.channel,id:'selection'};
   return f;
-}
-function locateChange(){
-  const n=lastResult?.fields.find(field=>field.offsetWidth);
-  if(n){
-    n.scrollIntoView({block:'nearest',behavior:reduced.matches?'auto':'smooth'});
-    for(const field of lastResult.fields)nudge(field);
-    n.closest('.unit')?.animate?.(reduced.matches?[]:[{outline:'3px solid transparent'},{outline:'3px solid var(--ok)'},{outline:'3px solid transparent'}],{duration:reduced.matches?0:880});
-  }
-}
-function keepInView(){
-  cancelAnimationFrame(moveView);
-  moveView=requestAnimationFrame(()=>{
-    if(!anchor||!root.contains(anchor)||playing||!id('cover').hidden)return;
-    const tip=id('hint').getBoundingClientRect(),target=(anchor.closest('#mv-choices')||anchor).getBoundingClientRect();
-    const changes=lastResult.fields.filter(n=>n.offsetWidth).map(n=>n.getBoundingClientRect());
-    changes.push(id('change').getBoundingClientRect());
-    const first=Math.min(tip.top,...changes.map(r=>r.top)),bottom=Math.max(target.bottom,...changes.map(r=>r.bottom));
-    let delta=0;
-    if(bottom-first<=innerHeight-46){
-      if(first<18)delta=first-18;
-      else if(bottom>innerHeight-18)delta=bottom-innerHeight+18;
-    }else if(tip.top<10||target.bottom>innerHeight-10){
-      delta=(tip.top+target.bottom-innerHeight)/2;
-    }
-    if(Math.abs(delta)>2)window.scrollBy({top:delta,behavior:reduced.matches?'auto':'smooth'});
-    if(root.matches(':focus-within')&&document.activeElement?.matches(':focus-visible')&&
-       actionButton()!==document.activeElement&&!document.activeElement.matches('[data-intent^=select-]')){
-      actionButton()?.focus({preventScroll:true});
-    }
-  });
-}
-function actionButton(){
-  return anchor?.matches('button')?anchor:anchor?.querySelector('button:enabled')||q('[data-intent=confirm]');
 }
 function revealNext(){
   if(playing||!anchor||!root.contains(anchor))return;
@@ -1455,6 +1997,7 @@ function decoratePanel(){
   const tip=f.ask==='end'?'בדקו את התוצאות בכל ערוץ':id('hint-copy').textContent;
   if(id('panel-note').hidden&&!p.querySelector('input,select,.photo-picker')){
     const heading=id('dialog-title').textContent;
+    if(['יומן פעולות','מי עושה מה בשלב הזה?','monday · טיפול בפרסום'].includes(heading)){bindHints();return}
     const message=heading.includes('תצוגה לקונה')?'כך נראה הערוץ ברגע הזה. סגרו את התצוגה כדי להמשיך.':
       heading==='כל השלבים'?'פתחו שלב כדי לראות מה קורה בו. אפשר לחזור לשלב שכבר עברתם.':
       'אחרי הסגירה · '+tip;
@@ -1479,15 +2022,16 @@ const controlHelp={
   reset:'מחקו את הבחירות בהדמיה זו והתחילו מהתחלה.',
   history:'ראו מי פעל ובאיזה סדר עד עכשיו.',
   close:'חזרו לתרשים בלי לשנות את הבחירה.',
-  locate:'ראו שוב איזה שדה השתנה בפעולה האחרונה.'
 };
 function explainControl(b){
   const d=b.dataset;
   if(d.case)return caseHelp[d.case];
+  if(d.action==='roles')return 'מי אחראי לפעולה הזאת ומה הסוכן עושה?';
   if(d.node==='board')return 'פתחו את ״טיפול בפרסום״ כדי לבדוק את סטטוס הטיפול בכל ערוץ.';
   if(d.node)return 'פתחו את התצוגה של '+F.names[d.node]+' כדי לבדוק מה רואה הקונה.';
   if(d.action==='play')return playing?'עצרו כאן כדי לבחור בעצמכם.':'צפו בתרחיש שלם עם החלטות לדוגמה. אפשר לעצור בכל שלב.';
   if(d.intent?.startsWith('select-'))return b.getAttribute('aria-pressed')==='true'?'לחצו כדי להוציא את הערוץ מהבחירה.':'לחצו כדי להוסיף את הערוץ לבחירה.';
+  if(d.intent==='defer')return 'המחיר הקודם יישאר בערוץ הזה. אפשר להמשיך לערוצים האחרים.';
   if(d.intent==='offers')return 'בחרו איזה מחיר יוצג בכל ערוץ. ליד2 בוחרים גם את סוג המודעה.';
   if(d.intent==='activate')return 'ההפעלה בהדמיה בלבד. לא ייגבה כסף.';
   if(d.intent==='cancel-sale')return 'הפסיקו את ההסרות ובדקו אילו פרסומים כבר ירדו.';
@@ -1551,6 +2095,560 @@ function installFeedback(){
       panelUpdate(q('.picture'),b.getAttribute('aria-label')+' מתוך '+all('.photo-line button').length);
     }
   });
+}
+// Job titles and approved team names only. People authorize work in this demo.
+// This file explains an assignment. It cannot dispatch a worker or a provider.
+const roles={
+  stock:['צוות תפעול','מומחה לאוטומציות','מלאי רכבים'],
+  ops:['צוות תפעול','מומחה לאוטומציות','טיפול בפרסום'],
+  dev:['צוות אורי','מפתח צד שרת','טיפול בפרסום'],
+  site:['צוות רם','מנהל תפעול האתר','אתר שייאל'],
+  yad:['תפעול יד 2','מנהל מודעות יד 2','יד 2'],
+  ads:['צוות יון','בונה קמפיינים ב־Meta','מודעות למדיה'],
+  lead:['צוות יון','מנהל ביצועים','מודעות למדיה']
+};
+const duties={
+  intake:['stock','manager','מנהלת הסניף מזינה את הפרטים. סוכן האוטומציות בודק אם כבר קיים כרטיס עם אותו מספר שלדה.'],
+  identity:['stock','manager','מנהלת הסניף משלימה את מספר השלדה. סוכן האוטומציות עוצר את הפרסום עד שאפשר לזהות את הרכב.'],
+  photos:['stock','manager','מנהלת הסניף מצלמת ובוחרת תמונות. סוכן האוטומציות סופר את התמונות שצורפו לרכב.'],
+  stockReady:['stock','manager','מנהלת הסניף מאשרת שהרכב זמין למכירה. שינוי סטטוס המלאי מפעיל את האוטומציה.'],
+  arrived:['ops','auto','האוטומציה פותחת בקשה אחת ומקשרת אותה לכרטיס הרכב. צוות אורי אחראי לכך שעדכון חוזר לא ייצור בקשה נוספת.'],
+  choose:['ops','owner','בעלי הסוכנות בוחרים ערוצים ומחיר לכל ערוץ. סוכן האוטומציות מרכז את הבחירות ומעביר כל בקשה לצוות המתאים.'],
+  approved:['dev','auto','שירות הפרסום משווה את האישור לכרטיס העדכני. צוות אורי אחראי לעצירת פעולה אם המלאי השתנה.'],
+  draft:['site','owner','סוכן האתר מכין טיוטה לפי כרטיס הרכב. בעלי הסוכנות בודקים את אופן הצגת המחיר והתמונות לפני הפרסום.'],
+  site:['site','verify','סוכן האתר בודק את עמוד הרכב בקטלוג. לאחר האימות הוא מעביר את הקישור לעדכון ב־monday.'],
+  missing:['yad','staff','סוכן יד 2 מזהה מחסור בתמונות או במקום לפרסום. צוות הסוכנות מחליט אם להשלים את החסר או להמשיך בלעדיו.'],
+  slots:['yad','staff','סוכן יד 2 בודק מקום פנוי בסוג המודעה שנבחר. איש צוות מוסמך מטפל בחוסר מקום. אין רכישה אוטומטית.'],
+  again:['yad','owner','סוכן יד 2 מכין את הגרסה המתוקנת. בעלי הסוכנות בודקים את התמונות ומאשרים את הפרטים שהשתנו.'],
+  post:['yad','owner','סוכן יד 2 מציג את התמונות, סוג המודעה והמחיר. בעלי הסוכנות מחליטים אם לאשר את הפרסום לרכב הזה.'],
+  sent:['yad','auto','אחרי האישור שירות הפרסום שולח את המודעה בהדמיה. סוכן יד 2 משווה את המודעה שמצא לפרטי הרכב.'],
+  confirmed:['yad','verify','סוכן יד 2 מאמת שהמודעה נראית לקונה. סוכן האוטומציות מעדכן את מספר המודעה ואת הסטטוס ב־monday.'],
+  uncertain:['yad','verify','סוכן יד 2 בודק אם כבר קיימת מודעה. צוות אורי אחראי לכך שהמערכת לא תשלח שוב בקשה בזמן הבירור.'],
+  retry:['yad','owner','סוכן יד 2 מציג את תוצאת הבדיקה. אחרי שנשללה כפילות, בעלי הסוכנות יכולים לאשר ניסיון נוסף.'],
+  metaDraft:['ads','owner','בונה הקמפיינים מכין מודעה מושהית. מנהל הביצועים בודק את התוכן ואת התקציב ומעביר לאישור בעלי הסוכנות.'],
+  metaResult:['lead','verify','מנהל הביצועים בודק אם המודעה נשארה מושהית או הופעלה בהדמיה. רק תוצאה מאומתת נרשמת בלוח.'],
+  published:['ops','verify','סוכן האוטומציות מרכז את התוצאות מהאתר, מיד 2 ומצוות יון. כל ערוץ מדווח בנפרד אם המודעה מופיעה.'],
+  none:['ops','verify','סוכן האוטומציות רושם שלא נבחר פרסום חדש. מודעה שכבר הייתה פעילה נשארת ללא שינוי.'],
+  markSale:['stock','manager','מנהלת הסניף מדווחת על המכירה. סוכן האוטומציות מקשר את הדיווח לרכב הנכון ולמודעות שלו.'],
+  sold:['ops','auto','האוטומציה עוצרת פרסומים שעדיין בהכנה. אתר שייאל מסמן מיד שהרכב נמכר, ותפעול יד 2 וצוות יון בודקים מה נשאר באוויר.'],
+  siteSold:['site','verify','סוכן האתר מוודא שהרכב יצא מהקטלוג ושבקישור המקורי מופיעה הודעת מכירה. אין המתנה לאישור נוסף.'],
+  remove:['yad','owner','סוכן יד 2 בודק את פרטי הרכב ומספר המודעה. בעלי הסוכנות מאשרים הסרה של המודעה המתאימה בלבד.'],
+  manual:['yad','staff','צוות הסוכנות מטפל במודעה שהועלתה ידנית. סוכן יד 2 משאיר את המשימה פתוחה עד לבדיקה שהמודעה ירדה.'],
+  down:['yad','verify','סוכן יד 2 בודק אם עדיין אפשר לראות את המודעה. רק אחרי האימות הוא מעביר את התוצאה ללוח.'],
+  review:['lead','owner','מנהל הביצועים מזהה אילו רכבים משתתפים במודעה. בונה הקמפיינים מכין שינוי ובעלי הסוכנות מאשרים אותו.'],
+  reviewed:['ads','verify','בונה הקמפיינים בודק את הגרסה שמוצגת לקונים. מנהל הביצועים מוודא שהשינוי לא עצר את שאר הקמפיין.'],
+  saleEnd:['ops','verify','סוכן האוטומציות מרכז את בדיקות ההסרה ומאשר שכל הערוצים שנבחרו נבדקו.'],
+  backIn:['stock','manager','מנהלת הסניף מדווחת שהעסקה בוטלה ומחזירה את הרכב למלאי. סוכן האוטומציות עוצר הסרות שטרם בוצעו.'],
+  returned:['ops','auto','האוטומציה משווה את הערוצים למלאי. מודעה קיימת נשארת פעילה. לפרסום שכבר ירד צריך אישור חדש.'],
+  verifyReturn:['yad','verify','סוכן יד 2 בודק את המודעה המקורית לפני שמציעים להעלות מודעה חדשה לאותו רכב.'],
+  editAmount:['stock','manager','מנהלת הסניף משנה את המחיר בכרטיס הרכב. הנתון החדש משמש לבדיקת ההצעות בערוצים השונים.'],
+  price:['ops','auto','סוכן האוטומציות בודק באילו פרסומים מוצג המחיר המלא ואילו מהם מחייבים שינוי.'],
+  priceConfirm:['ops','verify','סוכן האוטומציות משווה את אופן הצגת המחיר בכל ערוץ. כל שינוי מחייב אישור נפרד.'],
+  priceEnd:['ops','verify','סוכן האוטומציות משווה בין המחיר במלאי להצעות הקיימות. ערוץ שלא אושר לעדכון נשאר פתוח לבדיקה.']
+};
+for(const [k,role] of Object.entries({site:'site',yad2:'yad',meta:'ads'})){
+  duties['price-approve-'+k]=[role,'owner',k==='meta'?'בונה הקמפיינים מכין גרסה עם המחיר החדש. בעלי הסוכנות מאשרים את השינוי בתמונה ובנוסח המודעה בלבד.':'הסוכן מציג את ההצעה הקיימת מול המחיר החדש. בעלי הסוכנות בוחרים אם לעדכן את הערוץ הזה.'];
+  duties['price-'+k]=[role,'verify','הסוכן בודק את המחיר המוצג לקונה מול האישור האחרון לערוץ. אם המחיר המלא לא מוצג, אין צורך לעדכן אותו.'];
+}
+const kindNames={manager:'מנהלת סניף רעננה',owner:'אישור בעלי הסוכנות',auto:'פעולה אוטומטית',verify:'בדיקת הסוכן',staff:'צוות הסוכנות'};
+function assignment(f){
+  const [key,mode,work]=duties[f.id];
+  const [team,role,where]=roles[key];
+  return {team,role,where,work,mode,label:team+' · '+role,who:kindNames[mode]};
+}
+function renderAssignment(f){
+  const a=assignment(f);
+  const b=q('[data-action=roles]');
+  id('actor').textContent=a.who+(playing?' · ניגון רציף':'');
+  if(id('team').textContent!==a.label){
+    id('team').textContent=a.label;nudge(id('team'));
+  }
+  b.setAttribute('aria-label','מי עושה מה בשלב הזה? '+a.label);
+  b.dataset.help='לחצו כדי לראות מי מבצע את הפעולה, מה עושה הסוכן ומתי נדרש אישור.';
+}
+function openTeam(){
+  const f=now(),a=assignment(f);
+  const p=openPanel('מי עושה מה בשלב הזה?');
+  p.append(el('h3',f.title),row('אחריות בשלב הזה',a.who),row('צוות',a.team),row('תפקיד הסוכן',a.role),
+    row('מערכת או לוח',a.where),el('p',a.work,'rule'));
+  const follow=sequence[at+1];
+  if(follow){
+    const b=assignment(follow);
+    p.append(el('h3','מי ממשיך מכאן?'),el('p',b.who+' · '+b.team),el('p',follow.title,'dim'));
+  }else{
+    p.append(el('h3','מי בודק את התוצאה?'),el('p','כל צוות בודק את הערוץ שלו. צוות התפעול משווה את התוצאות לכרטיס הרכב ב־monday.','dim'));
+  }
+  p.append(el('p','התפקידים מתארים את התהליך המתוכנן. כל הפעולות כאן נשארות בהדמיה.','dim'));
+  p.append(btn('חזרה לאותה פעולה',closePanel,'primarybutton','dismiss'));
+}
+// Each visual transition is tied to an observed change between two frames.
+// Changing state or moving backwards cancels its effects without replaying work.
+let lastScreen=null, cues=[];
+function cancelCues(){
+  for(const a of cues)a.cancel();cues=[];
+  for(const n of all('[data-transition]'))delete n.dataset.transition;
+  for(const n of all('.leaving'))n.remove();
+}
+function appear(n,kind,delay=0,dx=0,dy=6){
+  if(!n||reduced.matches||typeof n.animate!=='function')return;
+  n.dataset.transition=kind;
+  const a=n.animate([
+    {opacity:.25,transform:'translate('+dx+'px,'+dy+'px)'},
+    {opacity:1,transform:'translate(0,0)'}
+  ],{duration:Math.max(230,360/speed),delay:delay/speed,easing:'cubic-bezier(.18,.77,.28,1)',fill:'none'});
+  cues.push(a);
+  // Some hidden views suspend the animation timeline while timers continue.
+  setTimeout(()=>{if(a.playState!=='idle')a.cancel()},Math.max(230,360/speed)+(delay/speed)+25);
+}
+function fadeAway(n){
+  if(reduced.matches||typeof n.animate!=='function'){n.remove();return}
+  n.className='leaving';n.setAttribute('aria-hidden','true');
+  n.dataset.transition='withdrawal';
+  const a=n.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-7px)'}],
+    {duration:320/speed,easing:'ease-out',fill:'forwards'});
+  a.onfinish=()=>n.remove();cues.push(a);setTimeout(()=>{a.cancel();n.remove()},320/speed+25);
+}
+function stageChanges(frame,action,animate){
+  const before=lastScreen;lastScreen=frame;
+  const local=['case','start','reset','config','seek'].includes(action.action);
+  const active=animate&&!!before&&!reduced.matches;
+  const s=frame.state;
+  cancelCues();
+  for(const k of F.keys){
+    const c=s[k],card=statusKey(k);
+    const live=c.visible&&(c.checked||['unknownRemoval','removal'].includes(c.phase));
+    const onlyOther=k==='meta'&&s.second&&c.phase==='replaced';
+    const show=live||onlyOther;
+    let poster=card.querySelector('.listing-thumb');
+    const picture=onlyOther?'7':'0';
+    if(poster&&(!show||poster.dataset.pic!==picture)){
+      if(active&&!local)fadeAway(poster);else poster.remove();
+      poster=null;
+    }
+    if(show&&!poster){
+      const preview=card.querySelector('.preview');
+      poster=photo(Number(picture));poster.alt='';poster.dataset.pic=picture;
+      poster.className='listing-thumb';preview.prepend(poster);
+      if(active&&!local)appear(poster,'publication',0,10,0);
+    }
+    card.dataset.listed=String(show);
+    card.dataset.phase=c.phase;
+    if(!active||local)continue;
+    if(action.channel===k||action.action==='offers'&&opts.channels[k]){
+      appear(card.querySelector('.labels'),'channel',0,9,0);
+    }else if(before.state[k].phase!==c.phase||before.state[k].price!==c.price){
+      appear(resultField(k),!show&&before.state[k].visible?'withdrawal':'status',0,5,0);
+    }
+  }
+  const stage=q('.stage');stage.dataset.event=frame.id;
+  stage.dataset.stock=s.stock;
+  if(!active)return;
+  if(before.id!==frame.id||local){
+    appear(q('.narration'),'prompt',0,local?0:6,local?7:0);
+    if(!playing)appear(id('hint'),'tooltip',0,0,4);
+    if(!playing)appear(anchor?.parentElement,'guidance',0,0,6);
+  }
+  if(local)return;
+  if(frame.id==='photos')appear(q('.stockfacts'),'record');
+  if(frame.id==='stockReady'||s.photos!==before.state.photos){
+    appear(q('.photo-meter'),'photos',0,8,0);
+  }
+  if(frame.id==='arrived')appear(statusKey('board'),'request',0,10,0);
+  if(['sold','returned','arrived'].includes(frame.id))appear(id('availability'),'inventory',0,0,-5);
+  if(frame.id==='price')appear(id('price'),'price',0,0,-9);
+}
+function keepInView(){
+  cancelAnimationFrame(moveView);
+  const guide=anchor,version=cycle;
+  if(!guide||!id('cover').hidden)return;
+  const visible=guide.closest('.choices')||guide;
+  // Read after layout instead of scrolling to a control that the next click has removed.
+  const adjust=()=>{
+    if(version!==cycle||playing||!root.contains(guide)||!id('cover').hidden)return;
+    const pos=visible.getBoundingClientRect(),help=id('hint').getBoundingClientRect();
+    const marks=lastResult.fields.filter(n=>n.offsetWidth).map(n=>n.getBoundingClientRect());
+    const top=Math.min(pos.top,help.top,...marks.map(r=>r.top));
+    const end=Math.max(pos.bottom,...marks.map(r=>r.bottom));
+    let offset=0;
+    if(end-top<innerHeight-28){
+      if(top<14)offset=top-14;
+      else if(end>innerHeight-14)offset=end-innerHeight+14;
+    }else if(help.top<6||pos.bottom>innerHeight-6){
+      offset=pos.bottom-innerHeight+18;
+      if(help.top-offset<10)offset=help.top-10;
+    }
+    if(Math.abs(offset)>3)window.scrollBy({top:offset,behavior:reduced.matches?'auto':'smooth'});
+  };
+  if(document.activeElement===document.body&&root.dataset.input==='keyboard')guide.focus({preventScroll:true});
+  moveView=requestAnimationFrame(adjust);
+}
+// The diagram describes the work. Only the drawer uses actual Monday field labels.
+function boardSummary(f){
+  const s=f.state, y=s.yad2;
+  const answer=(line,detail,tone)=>({line,detail,tone});
+  if(!treatment(f))return answer('אין בקשה עדיין','היא תיפתח כשהרכב יסומן ״במלאי״.','idle');
+  if(y.phase==='blocked')return s.photos<7?
+    answer('יד 2 ממתין לתמונות','חסרות שתי תמונות. שאר הערוצים ממשיכים.','warn'):
+    answer('אין מקום ביד 2','המסלול שנבחר מלא. שאר הערוצים ממשיכים.','warn');
+  if(y.phase==='unknownRemoval')return answer('ההסרה לא אומתה','עדיין רואים את המודעה ביד 2.','warn');
+  if(y.phase==='unknown')return answer('ממתינים ליד 2','בודקים אם המודעה עלתה. לא שולחים שוב.','warn');
+  if(s.bt==='warn'){
+    const stale=F.keys.filter(k=>s[k].phase==='stale').map(k=>F.names[k]);
+    return answer(stale.length?'טרם אושר מחיר חדש':s.board,stale.length?'המחיר הקודם נשאר ב־'+stale.join(', ')+'.':'נדרשת בדיקה לפני המשך הטיפול.','warn');
+  }
+  if(f.id==='arrived'||f.ask==='choose')return answer('בקשה חדשה','ממתינה לבחירת ערוצים ולאישור.','ask');
+  if(f.id==='approved')return answer('הערוצים נבחרו','המערכת בודקת את כרטיס הרכב מחדש.','active');
+  if(f.id==='remove')return answer('הסרה מיד 2','בודקים את המודעה לפני אישור ההסרה.','ask');
+  if(f.id==='review')return answer('עדכון ב־Meta',s.shared?'צריך להשאיר את ה־BMW במודעה.':'רק המודעה של הרכב שנמכר תוסר.','ask');
+  if(f.id==='metaDraft')return answer('טיוטה ב־Meta','ממתינה להחלטה אם להפעיל את המודעה.','ask');
+  if(f.id==='post')return answer('אישור ליד 2','המודעה מוכנה לבדיקה.','ask');
+  if(f.id==='sold'||f.id==='siteSold')return answer('הסרת רכב שנמכר','בודקים איפה עדיין מוצעת המרצדס.','active');
+  if(f.id==='backIn')return answer('המכירה בוטלה','צריך לבדוק מה נשאר באוויר.','ask');
+  if(f.id==='markSale'||f.id==='editAmount')return answer('הרכב מפורסם','האתר והמודעות פעילים.','ok');
+  if(f.id==='returned')return answer('הרכב חזר למלאי','בודקים אילו הצעות צריך להחזיר.','active');
+  if(f.id==='price'||f.id==='priceConfirm')return answer('בדיקת מחירים','משווים בין המחיר החדש להצעות הקיימות.','active');
+  if(f.ask==='channelPrice')return answer('עדכון מחיר',F.names[f.focus]+' ממתין לאישור נפרד.','ask');
+  if(f.ask==='end')return answer(f.id==='saleEnd'?'ההסרה הושלמה':'הבדיקה הושלמה',f.id==='saleEnd'?'המרצדס אינה מוצעת למכירה.':'אפשר לפתוח את תוצאות הבדיקה לכל ערוץ.','ok');
+  return answer(s.board,f.ask?'נדרשת החלטה לפני המשך הטיפול.':'התוצאה תירשם אחרי הבדיקה.',s.bt);
+}
+function channelInfo(k,s){
+  const c=s[k],format=priceText(c.format,c.price||s.price,s.monthly);
+  if(k==='site'&&c.phase==='sold')return 'העמוד נשמר. במקום הצעה מופיע ״נמכר״.';
+  if(c.phase==='unknownRemoval')return 'בקשת ההסרה נשלחה. המודעה עדיין נראית.';
+  if(c.phase==='unknown')return 'עדיין אין אישור. בודקים לפני שליחה נוספת.';
+  if(c.phase==='blocked')return s.photos<7?'יש '+s.photos+' מתוך 7 תמונות. חסרות '+(7-s.photos)+'.':'אין מקום פנוי בסוג המודעה שנבחר.';
+  if(c.phase==='stale')return 'הקונים עדיין רואים '+money(c.price)+'.';
+  if(c.phase==='replaced')return 'רק ה־BMW מופיעה במודעה.';
+  if(c.visible)return 'מוצג לקונים · '+format;
+  if(c.phase==='paused')return 'טיוטה מושהית. אין חשיפה או חיוב.';
+  if(c.phase==='skipped')return 'הערוץ לא נבחר לפרסום.';
+  if(c.phase==='approved')return 'הערוץ נבחר. עדיין אין הצעה לקונה.';
+  if(c.phase==='draft'||c.phase==='prepared')return 'טיוטה לבדיקה. הלקוחות עדיין לא רואים אותה.';
+  return c.work;
+}
+function openRequest(f){
+  const s=f.state,p=openPanel('monday · טיפול בפרסום'),status=boardSummary(f),official=treatment(f);
+  const current=el('div',undefined,'next-task');
+  current.dataset.tone=status.tone;
+  current.append(el('h3',status.line),el('p',status.detail));
+  p.append(current);
+  if(!official){
+    p.append(el('p','מנהלת הסניף משלימה את כרטיס הרכב בלוח ״מלאי רכבים״. רק אחרי סימון ״במלאי״ תופיע כאן בקשה.'));
+  }else{
+    p.append(row('דגם','Mercedes-AMG G 63'),row('סטטוס מלאי',stockText[s.stock]));
+    if(official!=='—')p.append(row('סטטוס טיפול',official));
+    p.append(el('h3',f.ask==='end'?'מה הקונה רואה עכשיו?':'מצב הפרסום בכל ערוץ'));
+    for(const k of F.keys){
+      const c=s[k],line=el('div',undefined,'channel-overview');
+      const board=boardValue(c);
+      line.dataset.tone=c.tone;
+      line.append(row(channelColumns[k],board==='—'?'טרם סומן':board),el('p',channelInfo(k,s)));
+      p.append(line);
+    }
+    if(f.ask!=='end')p.append(el('p',assignment(f).work,'rule'));
+  }
+  p.append(btn('חזרה להדמיה',closePanel,'primarybutton','dismiss'));
+}
+function stockPanelAction(button, instruction, issue) {
+  const footer = el('div', undefined, 'intake-action');
+  if (issue) footer.append(issue);
+  footer.append(tooltipButton(button, instruction), button);
+  return footer;
+}
+
+function stockPhotoPanel(panel, state) {
+  let amount = opts.photos;
+  const attached = state.photos || 0;
+  const pack = el('div', undefined, 'photo-picker');
+  pack.id = 'mv-intake-photos';
+  pack.setAttribute('role', 'group');
+  pack.setAttribute('aria-label', 'תמונות הרכב לדוגמה');
+  for (let index = 0; index < 7; index++) {
+    const tile = el('div');
+    const image = photo(index);
+    const caption = el('span', undefined, 'intake-photo-state');
+    tile.append(image, caption);
+    pack.append(tile);
+  }
+
+  const status = el('p', undefined, 'intake-photo-status');
+  const consequence = el('p', undefined, 'intake-photo-consequence');
+  const change = btn('', () => {
+    amount = amount === 7 ? 5 : 7;
+    refresh();
+  }, 'minor intake-photo-choice', 'photo-change');
+  change.setAttribute('aria-controls', pack.id);
+  const save = btn('', () => {
+    closePanel();
+    updatePlan({photos: amount}, true);
+  }, 'primarybutton', 'attach');
+
+  function refresh() {
+    [...pack.children].forEach((tile, index) => {
+      const selected = index < amount;
+      tile.classList.toggle('missing', !selected);
+      tile.lastElementChild.textContent = selected ? 'נבחרה' : 'לא נבחרה';
+    });
+    status.textContent = 'בכרטיס כרגע: ' + attached + ' · לצירוף: ' + amount + ' מתוך 7';
+    consequence.textContent = amount === 7 ?
+      'עם 7 תמונות אפשר להמשיך גם ליד 2.' :
+      'יש 5 תמונות. אפשר להכין את עמוד האתר. לפרסום ביד 2 חסרות עוד שתיים.';
+    change.textContent = amount === 7 ? 'בחירת 5 תמונות במקום 7' : 'בחירת כל 7 התמונות';
+    save.textContent = 'צירוף ' + amount + ' תמונות לכרטיס';
+  }
+
+  refresh();
+  panel.append(
+    el('p', 'לפי נוהל הסוכנות, מפרסמים ביד 2 רק כשיש 7 תמונות שונות של הרכב. באתר אפשר להתחיל גם עם 5.'),
+    status,
+    pack,
+    change,
+    consequence,
+    stockPanelAction(save, 'צרפו לכרטיס את התמונות שנבחרו')
+  );
+}
+
+function fromStock(frame) {
+  if (frame.ask === 'stockReady' || frame.ask === 'markSale') {
+    advance();
+    return;
+  }
+  if (frame.ask === 'photos') {
+    stockPhotoPanel(openPanel('מלאי רכבים · תמונות הרכב'), frame.state);
+    return;
+  }
+
+  const creating = frame.ask === 'intake';
+  const panel = openPanel(creating ? 'מלאי רכבים · כרטיס רכב חדש' : 'מלאי רכבים · עדכון מחיר');
+  const entries = {};
+  const group = el('div', undefined, 'intake-fields');
+  const format = value => value.toLocaleString('en-US');
+
+  function amountValue(raw) {
+    const value = raw.trim();
+    if (!/^(?:0|[1-9][0-9]{0,7}|[1-9][0-9]{0,2}(?:,[0-9]{3}){1,2})$/.test(value)) return NaN;
+    return Number(value.replace(/,/g, ''));
+  }
+
+  function field(key, caption) {
+    const label = el('label', caption);
+    const input = el('input');
+    input.type = 'text';
+    input.dir = 'ltr';
+    input.inputMode = 'numeric';
+    input.autocomplete = 'off';
+    input.dataset.entry = key;
+    input.value = format(opts[key]);
+    input.addEventListener('blur', () => {
+      const amount = amountValue(input.value);
+      if (Number.isFinite(amount)) input.value = format(amount);
+    });
+    entries[key] = input;
+    label.append(input);
+    group.append(label);
+  }
+
+  if (creating) {
+    const summary = el('div', undefined, 'intake-vehicle');
+    const name = el('strong', 'Mercedes-AMG G 63');
+    name.dir = 'ltr';
+    summary.append(name, el('p', '2025 · כסוף · סניף רעננה'), el('p', 'נתוני רכב לדוגמה'));
+    panel.append(summary);
+
+    const label = el('label', 'מספר שלדה לדוגמה', 'intake-wide');
+    const chassis = el('select');
+    chassis.dataset.entry = 'chassis';chassis.dir='ltr';
+    for (const [value, text] of [['yes', opts.vin], ['no', 'מספר שלדה חסר']]) {
+      const option = el('option', text);
+      option.value = value;
+      if (value === 'yes') option.dir = 'ltr';
+      chassis.append(option);
+    }
+    chassis.value = opts.chassis ? 'yes' : 'no';
+    entries.chassis = chassis;
+    label.append(chassis);
+    group.append(label);
+    field('km', "קילומטראז'");
+    field('price', 'מחיר ללקוח בטלפון');
+    field('monthly', 'מחיר חודשי - מימון');
+  } else {
+    panel.append(row('מחיר הרכב הנוכחי', money(opts.price)));
+    field('revised', 'מחיר מעודכן בשקלים');
+  }
+
+  const preview = el('section', undefined, 'intake-preview');
+  preview.append(el('h3', creating ? 'המחירים בכרטיס' : 'המחיר שיעודכן בכרטיס'));
+  const fullPrice = el('bdi');
+  fullPrice.dir = 'ltr';
+  preview.append(fullPrice);
+  let monthlyPrice;
+  if (creating) {
+    monthlyPrice = el('bdi');
+    monthlyPrice.dir = 'ltr';
+    preview.append(el('p', 'החזר חודשי'), monthlyPrice);
+  }
+  function shown(input) {
+    const value = amountValue(input.value);
+    return value > 0 && value <= 99999999 ? money(value) : '—';
+  }
+  function updatePreview() {
+    fullPrice.textContent = shown(entries[creating ? 'price' : 'revised']);
+    if (monthlyPrice) monthlyPrice.textContent = shown(entries.monthly);
+  }
+  updatePreview();
+  group.addEventListener('input', event => {
+    event.target.removeAttribute('aria-invalid');
+    updatePreview();
+  });
+
+  const issue = el('p', '', 'issue');
+  issue.setAttribute('role', 'alert');
+  issue.hidden = true;
+  const save = btn(creating ? 'שמירת כרטיס הרכב' : 'שמירת המחיר החדש', () => {
+    const candidate = {...opts};
+    for (const [key, input] of Object.entries(entries)) {
+      candidate[key] = key === 'chassis' ? input.value === 'yes' : amountValue(input.value);
+    }
+    try {
+      F.validate(candidate);
+      if (!creating && candidate.revised === candidate.price) {
+        throw Error('הזינו מחיר שונה מהמחיר הנוכחי.');
+      }
+    } catch (error) {
+      const invalidKey = Object.keys(entries).find(key => {
+        if (key === 'chassis') return false;
+        const value = candidate[key];
+        return !Number.isFinite(value) || value < (key === 'km' ? 0 : 1) ||
+          value > (key === 'km' ? 999999 : 99999999) ||
+          (key === 'revised' && value === candidate.price);
+      });
+      const invalid = entries[invalidKey];
+      if (invalid) {
+        invalid.setAttribute('aria-invalid', 'true');
+        invalid.focus();
+      }
+      issue.hidden = false;
+      issue.textContent = error.message;
+      return;
+    }
+    closePanel();
+    updatePlan(candidate, true);
+  }, 'primarybutton', 'record');
+
+  panel.append(group, preview, stockPanelAction(save,
+    creating ? 'בדקו את הנתונים ושמרו את הכרטיס' : 'בדקו את המחיר ושמרו את העדכון', issue));
+}
+'use strict';
+
+function historyReceipt(event, previous){
+  const photoCount=event.photos+' תמונות';
+  const results={
+    photos:'כרטיס הרכב נשמר בלוח ״מלאי רכבים״. המחיר ללקוח בטלפון: '+money(event.price)+'.',
+    stockReady:photoCount+' צורפו לכרטיס הרכב.',
+    arrived:'נפתחה בקשת פרסום אחת בלוח ״טיפול בפרסום״ והיא קושרה לכרטיס הרכב.',
+    approved:'בחירת הערוצים אושרה ונשמרה בלוח ״טיפול בפרסום״. הערוצים שאושרו סומנו ״מוכן להעלאה״.',
+    draft:'נוצרה טיוטה של עמוד הרכב באתר שייאל.',
+    site:'עמוד הרכב הופיע בקטלוג של אתר שייאל. הקישור נשמר בלוח ״טיפול בפרסום״.',
+    missing:event.photos<7?'נמצאו '+photoCount+' בכרטיס. הטיפול בפרסום ביד 2 נעצר בגלל שתי תמונות חסרות.':'הטיפול בפרסום ביד 2 נעצר כי לא היה מקום פנוי בסוג המודעה שנבחר.',
+    slots:'הושלמו התמונות בכרטיס. ביד 2 עדיין לא היה מקום פנוי למודעה.',
+    again:'נמצאו '+photoCount+' ומקום פנוי למודעה ביד 2.',
+    post:'הוכנה מודעה ליד 2 עם '+photoCount+'.',
+    sent:'לאחר אישור בעלי הסוכנות, בקשת הפרסום נשלחה ליד 2 בהדמיה.',
+    uncertain:'לא התקבלה תשובה מיד 2. שליחה חוזרת נעצרה עד לבדיקת המודעה.',
+    retry:'בבדיקה ביד 2 לא נמצאה מודעה פעילה לרכב.',
+    confirmed:'מודעת יד 2 מספר 731204 אומתה. מספר המודעה נשמר ב־monday ו״ערוץ יד 2״ עודכן ל״עלה״.',
+    metaDraft:'נשמרה טיוטה מושהית בלוח ״מודעות למדיה״.',
+    metaResult:event.metaLive?'המודעה הופעלה בהדמיה לאחר אישור בעלי הסוכנות והופיעה בתצוגה לקונה.':'הטיוטה נשארה מושהית והמודעה לא הוצגה לקונים.',
+    none:'לא אושר פרסום חדש לרכב.',
+    sold:'בעמודת ״סטטוס מלאי״ נרשם ״'+(event.waiting?'נמכר- עדיין נמצא במגרש':'נמכר')+'״.',
+    siteSold:'הרכב הוסר מרשימת הרכבים הזמינים באתר. הקישור המקורי הציג שהרכב נמכר.',
+    manual:'לא התקבל אישור להסרת המודעה הידנית ביד 2. המודעה עדיין הופיעה בתצוגה לקונה.',
+    down:event.title==='לא נמצאה מודעה לרכב'?'בבדיקה ביד 2 לא נמצאה מודעה פעילה.':'אומת שהמודעה ירדה מיד 2. המקום שלה התפנה.',
+    review:event.shared?'נמצא שהמודעה ב־Meta מציגה את המרצדס ואת ה־BMW.':'נמצא שהמודעה ב־Meta מציגה רק את המרצדס שנמכרה.',
+    reviewed:event.shared?'אושר שינוי המודעה ב־Meta. המרצדס הוסרה ממנה ונבדק שרק ה־BMW מוצעת למכירה.':'המודעה הייעודית למרצדס ירדה מ־Meta. הקמפיין הכללי נשאר פעיל.',
+    saleEnd:'בדיקת ההסרה הסתיימה. המרצדס כבר לא הוצעה למכירה בערוצים שנבדקו.',
+    price:'״מחיר ללקוח בטלפון״ בכרטיס המלאי עודכן '+(previous?.id==='editAmount'?'מ־'+money(previous.price)+' ':'')+'ל־'+money(event.price)+'.',
+    returned:'העסקה בוטלה ו״סטטוס מלאי״ עודכן ל״במלאי״.',
+    published:event.pending?'תוצאות הערוצים נאספו. הפרסום ביד 2 נשאר בטיפול.':'תוצאות הפרסום נאספו בלוח ״טיפול בפרסום״.'
+  };
+  if(event.id.startsWith('price-')&&!event.id.startsWith('price-approve-')){
+    if(event.title.startsWith('המחיר עודכן ')){
+      return event.title+' ל־'+money(event.price)+'. המחיר החדש נבדק במודעה הקיימת.';
+    }
+    return event.title+'.';
+  }
+  return results[event.id]||'';
+}
+
+const historySources={
+  photos:{id:'intake',human:'מנהלת סניף רעננה'},
+  stockReady:{id:'photos',human:'מנהלת סניף רעננה'},
+  sold:{id:'markSale',human:'מנהלת סניף רעננה'},
+  price:{id:'editAmount',human:'מנהלת סניף רעננה'},
+  returned:{id:'backIn',human:'מנהלת סניף רעננה'},
+  approved:{id:'choose',human:'בעלי הסוכנות'}
+};
+
+function historyActor(event){
+  const source=historySources[event.id];
+  const actor=assignment({id:source?.id||event.id});
+  if(source?.human)return 'פעולה אנושית · '+source.human;
+  return (actor.mode==='auto'?'אוטומציה':'סוכן')+' · '+actor.label;
+}
+
+function historyPending(frame){
+  if(frame.id==='intake')return '';
+  if(frame.ask==='end')return frame.state.bt==='warn'?frame.state.board:'';
+  if(frame.ask==='choose')return 'בחירת ערוצים ואישור פרסום';
+  if(frame.ask==='meta')return 'החלטה אם להשאיר את טיוטת Meta מושהית או להפעיל אותה בהדמיה';
+  if(frame.ask==='repair')return frame.state.photos<7?'החלטה אם להשלים שתי תמונות לפרסום ביד 2':'החלטה אם לפנות מקום לפרסום ביד 2';
+  if(frame.ask==='slot')return 'החלטה אם לפנות מקום לפרסום ביד 2';
+  if(frame.next)return frame.next;
+  const outstanding={
+    arrived:'בחירת ערוצי פרסום',
+    approved:'בדיקת הפרטים לפני עבודה בכל ערוץ',
+    sent:'אימות תוצאת הפרסום ביד 2'
+  };
+  return outstanding[frame.id]||'';
+}
+
+function openHistory(){
+  const p=openPanel('יומן פעולות');
+  const frame=now();
+  const journal=el('section',undefined,'history-journal');
+  journal.setAttribute('aria-label','יומן פעולות לרכב');
+  journal.append(el('p',frame.id==='intake'?'רכב חדש · Mercedes-AMG G 63':'Mercedes-AMG G 63','history-context'));
+  const events=el('ol',undefined,'history-list');
+  events.setAttribute('aria-label','פעולות שבוצעו, מהראשונה לאחרונה');
+
+  function addEntry(text,actor){
+    const line=el('li',undefined,'logline');
+    line.append(el('p',text),el('small',actor));
+    events.append(line);
+  }
+
+  const notes=frame.state.notes;
+  notes.forEach((event,index)=>{
+    if(event.id==='arrived'){
+      if(notes[index-1]?.id==='identity'){
+        addEntry('מספר השלדה הושלם בכרטיס הרכב.',historyActor({id:'photos'}));
+      }
+      addEntry('״סטטוס מלאי״ שונה מ״כניסה חדשה״ ל״במלאי״.',historyActor({id:'stockReady'}));
+    }
+    const receipt=historyReceipt(event,notes[index-1]);
+    if(receipt)addEntry(receipt,historyActor(event));
+  });
+
+  if(events.childElementCount)journal.append(events);
+  else journal.append(el('p','עדיין אין פעולות שבוצעו.','history-empty'));
+  const pending=historyPending(frame);
+  if(pending){
+    const current=el('section',undefined,'history-pending');
+    current.append(el('h3','ממתין עכשיו'),el('p',pending));
+    journal.append(current);
+  }
+
+  p.append(journal,btn('חזרה לתרשים',closePanel,'primarybutton history-close','dismiss'));
 }
 const root=document.getElementById('motor-route');
 const q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s)),id=n=>q('#mv-'+n);
@@ -1695,6 +2793,11 @@ function choices(frame){
     const picked=F.keys.some(k=>opts.channels[k]&&!frame.state[k].visible);
     act(picked?frame.next:F.keys.some(k=>frame.state[k].visible)?'שמירה ללא פרסום נוסף':'המשך ללא פרסום',advance,'confirm');
     if(picked)act('מחיר, סוג מודעה ותקציב',offerSettings,'offers',true);
+  }else if(frame.ask==='channelPrice'){
+    const channel=frame.id.slice('price-approve-'.length);
+    const decide=yes=>updatePlan({priceUpdates:{...opts.priceUpdates,[channel]:yes}},true);
+    act(frame.next,()=>decide(true),'confirm');
+    act('דחיית העדכון בערוץ הזה',()=>decide(false),'defer',true);
   }else if(frame.ask==='meta'){
     act('להשאיר מושהית',()=>updatePlan({paid:false},true),'paused');
     act('אישור הפעלה בהדמיה',()=>updatePlan({paid:true},true),'activate',true);
@@ -1709,8 +2812,7 @@ function choices(frame){
     act('לסיכום התוצאות',()=>openNode('board'),'result',true);
   }else if(frame.ask){
     act(frame.next,advance,'confirm');
-    if(frame.ask==='post'||frame.id==='uncertain')act('הרכב נמכר בינתיים',()=>interrupt('sold'),'sell',true);
-    if(frame.ask==='remove'||frame.ask==='manual')act('העסקה בוטלה',()=>interrupt('return'),'cancel-sale',true);
+
   }else if(!playing){
     const captions={arrived:'בחירת ערוצי פרסום',approved:'בדיקת הערוצים שנבחרו',site:'בדיקת הערוץ הבא',confirmed:'המשך אחרי האימות',sold:({siteSold:'בדיקת העדכון באתר',remove:'בדיקת ההסרה ביד 2',review:'בדיקת העדכון ב־Meta'})[sequence[at+1]?.id]||'לסיכום ההסרה',sent:'בדיקת התוצאה ביד2',siteSold:'בדיקת המודעות',returned:'סגירת המשימות הישנות',down:'המשך הבדיקה',price:'בדיקת המחיר לפני אישור'};
     act(captions[frame.id]||'לפעולה הבאה',advance,'step');
@@ -1724,13 +2826,12 @@ function draw(animate=true,action={}){
   const intake=isIntake(frame)&&frame.ask!=='markSale';
   id('stock-go').textContent=intake?frame.next:'פרטי הרכב';
   id('stock-go').dataset.intent=intake?'stock-action':'stock-details';
+  const slot=id(intake?'task-action':'view-stock');
+  if(!slot.contains(id('stock-go')))slot.append(id('stock-go'));
+  id('task-action').hidden=!intake||playing;
   id('stock-go').hidden=playing&&intake;
   stock.dataset.entry=frame.id;
   id('availability').textContent=stockText[s.stock];id('price').textContent=money(s.price);
-  const status=treatment(frame);
-  statusKey('board').dataset.tone=s.bt;id('status-label').hidden=!status;
-  id('status-label').textContent=status==='—'?'בהדמיה':'סטטוס טיפול';
-  id('order').textContent=status==='—'?s.board:status||'טרם נפתחה שורה';
   for(const k of F.keys){
     const n=statusKey(k),c=s[k];n.dataset.tone=c.tone;
     n.querySelector('.result').textContent=c.phase==='approved'?'מוכן להעלאה':c.work;
@@ -1741,7 +2842,7 @@ function draw(animate=true,action={}){
     n.classList.toggle('current',n.dataset.node===frame.focus);
   }
   id('step').textContent='פעולה '+(at+1)+' מתוך '+sequence.length;
-  id('actor').textContent=frame.actor+(playing?' · ניגון רציף':'');
+  renderAssignment(frame);
   id('heading').textContent=frame.title;
   id('explanation').textContent=frame.why;
   if(at===sequence.length-1)playing=false;
@@ -1755,7 +2856,8 @@ function draw(animate=true,action={}){
     b.disabled=i>reached;progress.append(b);
   });
   transport();updateFeedback(frame,action,animate);showGuide(frame);
-  diagram.draw(edgeFor(frame,action),speed,animate);bindHints();schedule();
+  stageChanges(frame,action,animate);
+  diagram.draw({...edgeFor(frame,action),nextStep:sequence[at+1]?.id,action:action.action,navigation:action.action==='seek'?'back':'forward'},speed,animate);bindHints();schedule();
   if(action.action&&!playing&&action.action!=='start')keepInView();
 }
 function play(){
@@ -1808,37 +2910,11 @@ function openNode(k){
   if(k==='stock'){
     const p=openPanel('monday · מלאי רכבים');
     gallery(p,s);
-    p.append(row('דגם','Mercedes-AMG G 63'),row('סטטוס מלאי',stockText[s.stock]),row('מספר שלדה',s.chassis?'DEMO-063':'חסר'),row("קילומטראז'",opts.km.toLocaleString('en-US')),row('מחיר ללקוח בטלפון',money(s.price)),row('מחיר חודשי - מימון',money(s.monthly)),row('תמונות הרכב',s.photos+' מתוך 7'));
-    if(s.stock==='available'&&frame.ask!=='markSale')p.append(btn('סימון כנמכר עכשיו',()=>interrupt('sold'),'primarybutton','sell-drawer'));
-    if(['sold','waiting'].includes(s.stock))p.append(btn('ביטול המכירה',()=>interrupt('return'),'primarybutton','return-drawer'));
+    p.append(row('דגם','Mercedes-AMG G 63'),row('סטטוס מלאי',stockText[s.stock]),row('מספר שלדה',s.chassis?s.vin:'חסר'),row("קילומטראז'",opts.km.toLocaleString('en-US')),row('מחיר ללקוח בטלפון',money(s.price)),row('מחיר חודשי - מימון',money(s.monthly)),row('תמונות הרכב',s.photos+' מתוך 7'));
+    p.append(btn('חזרה לתרשים',closePanel,'primarybutton','dismiss'));
     return;
   }
-  if(k==='board'||k==='history'){
-    const p=openPanel(k==='board'?'monday · טיפול בפרסום':'יומן הפעולות');
-    if(k==='board'){
-      p.append(row('סטטוס מלאי',stockText[s.stock]),row('מספר שלדה',s.chassis?'DEMO-063':'—'));
-      if(['intake','photos','stockReady','identity'].includes(frame.id))p.append(el('p','טרם נפתחה שורה בלוח ״טיפול בפרסום״. השורה תיפתח עם המעבר ל״במלאי״.','rule'));
-      else {
-        p.append(row('סטטוס טיפול',treatment(frame)));
-        for(const side of F.keys)p.append(row(channelColumns[side],boardValue(s[side])));
-      }
-      p.append(el('p','מנהלת הסניף מעדכנת מלאי. אחד מבעלי הסוכנות בוחר איפה לפרסם. לכל ערוץ בודקים את התוצאה בנפרד.','rule'));
-    }
-    if(k==='board'&&frame.ask==='end'){
-      p.append(el('h3','מה הקונה רואה עכשיו?'));
-      for(const side of F.keys){
-        const entry=s[side],status=entry.visible?priceText(entry.format,entry.price,s.monthly):entry.work;
-        p.append(row(F.names[side],status));
-      }
-      p.append(btn('חזרה לתרשים',closePanel,'primarybutton','dismiss'));
-      return;
-    }
-    for(const event of [...s.notes].reverse()){
-      const item=el('div',undefined,'logline');
-      item.append(el('small',event.who),el('p',event.title));p.append(item);
-    }
-    return;
-  }
+  if(k==='board'){openRequest(frame);return}
   const c=s[k],p=openPanel(F.names[k]+' · תצוגה לקונה');
   const secondOnly=k==='meta'&&s.second&&!c.visible;
   p.append(row(channelColumns[k],boardValue(c)));
@@ -1848,7 +2924,7 @@ function openNode(k){
   p.append(el('p',c.work,'dim'));
   if(c.visible||secondOnly||c.phase==='sold'){
     const twin=k==='meta'&&c.visible&&s.shared;
-    gallery(p,s,twin,secondOnly);
+    gallery(p,{...s,photos:c.photos??s.photos},twin,secondOnly);
     p.append(el('h3',secondOnly?'BMW X6 M':twin?'Mercedes-AMG G 63 + BMW X6 M':'Mercedes-AMG G 63'));
     if(c.phase==='sold')p.append(el('p','הרכב נמכר. הקישור הישן נשאר זמין, בלי הצעה לרכוש את המרצדס.','rule'));
     else if(secondOnly)p.append(el('p','רק ה-BMW הכחולה מוצעת למכירה במודעה הזו.','rule'));
@@ -1935,14 +3011,22 @@ const commands={
   setup:settings, allsteps:openSteps, play,prev:()=>revisit(at-1),
   next:()=>{if(!now().ask){paused();advance()}},
   speed:()=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.75:1;transport();schedule()},
-  locate:locateChange,reset:()=>begin(type,null,null,false,'reset'),history:()=>openNode('history'),close:closePanel
+  roles:openTeam,reset:()=>begin(type,null,null,false,'reset'),history:openHistory,close:closePanel
 };
 for(const b of all('[data-action]'))b.addEventListener('click',()=>commands[b.dataset.action]());
-for(const b of all('[data-case]'))b.addEventListener('click',()=>begin(b.dataset.case,null,null,false,'case'));
+for(const b of all('[data-case]'))b.addEventListener('click',()=>{
+  const target=b.dataset.case,s=now()?.state;
+  if(target==='sold'&&['new','timeout','price','return'].includes(type)&&s?.stock==='available'&&at>0){interrupt('sold');return}
+  if(target==='return'&&['sold','manual'].includes(type)&&['sold','waiting'].includes(s?.stock)){interrupt('return');return}
+  begin(target,null,null,false,'case');
+});
 for(const n of all('button[data-node]'))n.addEventListener('click',()=>openNode(n.dataset.node));
 id('stock-go').addEventListener('click',()=>openNode('stock'));
 id('cover').addEventListener('cancel',event=>{event.preventDefault();closePanel()});
 installFeedback();
+root.addEventListener('keydown',()=>root.dataset.input='keyboard',true);
+root.addEventListener('pointerdown',()=>root.dataset.input='pointer',true);
+reduced.addEventListener?.('change',()=>{if(reduced.matches){cancelCues();paused();draw(false)}});
 id('cover').addEventListener('click',e=>{if(e.target===id('cover'))closePanel()});
 root.addEventListener('keydown',e=>{
   if(id('cover').hidden)return;
