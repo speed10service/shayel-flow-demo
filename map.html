@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-uWKBuqWR8j/R90kCIi6dnImdX1j6JKaNvpUw+Z1q2iU='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-tSfLMzzaaR6lxBcTMRIN4fTrnyrgH2/L2exFRoFtvQM='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>שייאל מוטורס | מפת התרחישים</title>
 </head><body><style>
 *{box-sizing:border-box}
@@ -59,6 +59,16 @@ input::placeholder{color:var(--sub)}
 #wires .traced path{stroke:var(--accent);stroke-width:2.6}
 .map-node{position:absolute;direction:rtl;justify-content:flex-start;text-align:right;padding:8px 11px;gap:10px;line-height:1.23;background:var(--paper);border:1.5px solid var(--wire);border-radius:9px;transition:border-color .18s,background .18s,color .18s;overflow-wrap:anywhere}
 .map-node .map-label{text-wrap:balance}
+.map-node{padding-block:4px}
+#mind.dense .map-node{padding-inline:7px;gap:5px;line-height:1.14}
+#mind.dense .map-node i{width:10px}
+#mind.dense .map-node i:before{width:8px;height:8px}
+#mind.dense .map-node i.ok:before,#mind.dense .map-node i.stop:before,#mind.dense .map-node i.wait:before{height:auto;width:auto}
+#mind.dense .map-node .map-label{font-size:14px}
+#inspector .detail-actions{position:sticky;bottom:-22px;background:var(--paper);padding:10px 0 18px;box-shadow:0 -6px 8px var(--paper);margin-block-end:-18px}
+#inspector .detail-actions:has(#open-branch[hidden]):has(#try-node[hidden]){position:static;box-shadow:none}
+#map-app.show-detail .detail-actions{bottom:-18px}
+@media(max-width:1150px){#inspector .detail-actions{bottom:-17px}}
 .map-node i{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .map-node i:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent)}
 .map-node i.question:before,.map-node i.decision:before{background:var(--gold);transform:rotate(45deg);border:1px solid #c08828;border-radius:2px}
@@ -107,7 +117,7 @@ footer{color:var(--sub);font-size:14px;padding:15px 2px 19px}
  .workspace{height:clamp(520px,calc(100dvh - 278px),850px)}
  #inspector{padding:17px}
 }
-@media(max-width:880px){
+@media(max-width:980px){
  .mast{gap:14px;padding:8px 15px}
  h1{font-size:21px}
  .brand{font-size:14px}
@@ -502,7 +512,7 @@ for(const [code,name] of Object.entries(topics)){
 }
 $('brand').src=MAP_LOGO;
 let current='overview',active='',trail=[],zoom=1,tree=null,metrics={};
-const compact=()=>app.clientWidth<=880;
+const compact=()=>app.clientWidth<=980;
 const vertices=()=>$('points').querySelectorAll('button');
 const lineNS='http://www.w3.org/2000/svg';
 const normalize=q=>q.toLowerCase().replace(/[\s\-–״"׳’·־]/g,'');
@@ -522,7 +532,8 @@ function showResults(){
   if(!word)return;
   const matches=[];
   for(const [code,graph] of Object.entries(byTopic))for(const n of graph.entries.values()){
-    const line=normalize(n.title),related=normalize(topics[code]+' '+n.copy);
+    const aliases={recovery:'אין תשובה מיד 2 אישור חסר',yad:'יד2 מודעה פרסום',meta:'פייסבוק אינסטגרם מטה',cancel:'העסקה בוטלה ביטול מכירה',remove:'מודעה שלא ירדה הסרה ידנית'};
+    const line=normalize(n.title),related=normalize(topics[code]+' '+n.copy+' '+(aliases[code]||''));
     const score=line===word?3:line.includes(word)?2:related.includes(word)?1:0;
     if(score)matches.push({n,code,score});
   }
@@ -616,18 +627,19 @@ function layout(){
   if(!w)return;
   const seq=metrics.sequence;
   const maxDepth=Math.max(...seq.map(n=>n.depth));
-  const pad=small?14:22;
-  const span=small?0:Math.max(36,Math.min(68,w*.056));
-  const nw=small?0:Math.max(152,Math.min(216,(w-pad*2-span*maxDepth)/(maxDepth+1)));
+  const pad=small?14:w<940?12:18;
+  const span=small?0:Math.max(21,Math.min(64,(w-2*pad-132*(maxDepth+1))/maxDepth,w*.055));
+  const nw=small?0:Math.min(216,(w-2*pad-span*maxDepth)/(maxDepth+1));
+  mind.classList.toggle('dense',!small&&nw*zoom<156);
   let contentW=small?w:Math.max(w,Math.round((nw*(maxDepth+1)+span*maxDepth+pad*2)*zoom));
   const col=small?0:(contentW-2*pad-nw*zoom)/maxDepth;
   const leafCount=seq.filter(n=>!n.children.length).length;
-  const pitch=small?0:Math.max(64,Math.min(104,(viewport.clientHeight-pad*2-2)/leafCount))*zoom;
+  const pitch=small?0:Math.max(54,Math.min(104,(viewport.clientHeight-pad*2-2)/leafCount))*zoom;
   let cursor=0,treeH=0;
   function branch(n){
     n.w=small?w-2*pad-n.depth*19:nw*zoom;
     n.x=small?pad:contentW-pad-n.depth*col-n.w;
-    n.h=small?54:Math.min(62*zoom,pitch-11);
+    n.h=small?54:Math.max(44,Math.min(62*zoom,pitch-8));
     if(small){n.y=pad+cursor+27;cursor+=64}
     n.children.forEach(branch);
     if(!small){
@@ -661,6 +673,7 @@ function layout(){
     g.classList.toggle('traced',n.button.classList.contains('on-route')||n.parent===active);
   }
   $('bigger').disabled=zoom>=1.5;$('smaller').disabled=zoom<=.9;
+  $('fit').disabled=zoom===1&&viewport.scrollLeft===0&&viewport.scrollTop===0;
   $('instruction').textContent=small?'בחרו שלב כדי לראות את התנאים והתוצאה.':'בחרו שלב כדי לראות מה קדם לו ומה יקרה אחריו.';
   if(!small)app.classList.remove('show-detail');
 }
@@ -684,7 +697,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){hideResults();if(app.classList.contains('show-detail'))dismissInspector()}
 });
 for(const [id,inc] of [['bigger',.1],['smaller',-.1],['fit',0]]){
-  $(id).onclick=()=>{zoom=inc?Math.max(.9,Math.min(1.5,Math.round((zoom+inc)*10)/10)):1;layout();reveal(tree.entries.get(active))};
+  $(id).onclick=()=>{zoom=inc?Math.max(.9,Math.min(1.5,Math.round((zoom+inc)*10)/10)):1;layout();reveal(tree.entries.get(active));if(!inc){$('viewport').scrollTo(0,0);$('fit').disabled=true}};
 }
 let drag=null;
 $('viewport').addEventListener('pointerdown',e=>{
