@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-pbVC7SMGIN6hP+Q+DeHEEzXbKZWX5QVRPZH4/ePTq/Q='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-kt8Q9DCL1vCZ6ok+JI51JJRHFdEQsg26cbkGoNCl2MA='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>שייאל מוטורס | מהמלאי למכירה</title>
 <style>body{margin:0;padding:clamp(4px,1.4vw,20px);background:#edf1f7}#motor-route{box-shadow:0 12px 45px #31476610}@media(prefers-color-scheme:dark){body{background:#101726}}</style>
 </head><body><style>
@@ -1292,6 +1292,149 @@ body:has(#mv-cover[open]){overflow:hidden}
 #motor-route .edit-transfer[data-stack=true] strong{font-size:14px;line-height:1.22}
 #motor-route .edit-transfer[data-stack=true] .flight-photos{padding-inline-end:18px}
 #motor-route .edit-transfer[data-stack=true] .flight-photos img{width:31px;height:26px;margin-inline-end:-18px}
+/* The three panels share one baseline and have equal tracks. The physical
+   connector port is on the border, not on a child label or its padding. */
+#motor-route .stage .scene{
+  --space-between:clamp(44px,4.1cqi,64px);
+  --inset:clamp(11px,1.05cqi,16px);
+  --row-head:54px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:var(--space-between);
+  align-items:stretch;
+  align-content:center;
+  padding:clamp(14px,1.3cqi,21px);
+}
+#motor-route .stage .scene .paths{z-index:1}
+#motor-route .stage .scene :is(.unit.stock,.unit.gate,.targets){
+  width:100%;
+  max-width:none;
+  min-height:0;
+  margin:0;
+  gap:0;
+  padding:0;
+  align-self:stretch;
+  justify-self:stretch;
+  border-radius:12px;
+  background:var(--paper);
+  border-width:1px;
+  overflow:hidden;
+}
+#motor-route .scene :is(.unit.stock,.unit.gate) .stockcap,
+#motor-route .scene .targets .target-title{
+  display:flex;align-items:center;justify-content:flex-start;
+  width:100%;height:var(--row-head);min-height:var(--row-head);
+  padding:0 var(--inset);gap:7px;
+  margin:0;border:0;border-bottom:1px solid var(--rule);
+  line-height:1.2;text-align:right;font-size:clamp(16px,1.28cqi,19px);font-weight:700;
+  color:var(--ink);
+}
+#motor-route .scene .unit .stockcap strong{font-size:inherit;line-height:inherit}
+#motor-route .scene .unit .stockcap i{width:24px;height:22px}
+#motor-route .scene .unit .stockcap small{font:600 14px Arial,sans-serif;color:var(--sub);margin-inline-start:auto}
+#motor-route .stage .scene .stock{display:flex;flex-direction:column;justify-content:flex-start;border-color:var(--rule)}
+#motor-route .stage .scene .stock .photo{flex:1 1 auto;min-height:90px;aspect-ratio:1.64;overflow:hidden}
+#motor-route .stage .scene .stock .photo img{position:absolute;inset:0;object-position:50% 57%}
+#motor-route .stage .scene .stockfacts{padding:13px var(--inset) 10px;gap:7px}
+#motor-route .stage .scene .stockfacts strong{font:700 clamp(16px,1.27cqi,19px)/1.22 Arial,sans-serif;letter-spacing:-.02em}
+#motor-route .stage .scene .photo-meter{padding:0 var(--inset) 12px;gap:5px}
+#motor-route .stage .scene .carline bdi{font-size:15px;padding-inline:0}
+#motor-route .stage .scene #mv-view-stock:not(:empty){padding:0 var(--inset) var(--inset)}
+#motor-route .stage .scene .gate{justify-content:flex-start;align-items:stretch;border-color:var(--rule);text-align:center}
+#motor-route .stage .scene .gate:disabled{border-style:solid}
+#motor-route .stage .scene .gate .board-body{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  flex:1;gap:13px;padding:20px var(--inset);text-align:center;
+}
+#motor-route .board-state{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;color:var(--status);background:var(--tint);flex:none}
+#motor-route .board-state i{height:29px;width:29px}
+#motor-route .stage .scene .gate .gate-info{
+  font-size:clamp(18px,1.55cqi,23px);font-weight:700;line-height:1.25;
+  color:var(--status);background:none;box-shadow:none;
+  display:block;padding:0;text-wrap:balance;text-align:center;
+}
+#motor-route .stage .scene .gate:disabled .gate-info{color:var(--ink)}
+#motor-route .stage .scene .gate #mv-board-reason{font-size:16px;line-height:1.45;color:var(--sub);font-weight:400;text-align:center;text-wrap:balance}
+#motor-route .stage .scene .gate .board-view,
+#motor-route .stage .scene #mv-view-stock button{
+  border:0;min-height:44px;background:var(--soft);border-radius:7px;
+  color:var(--active);font-size:15px;font-weight:600;
+}
+#motor-route .stage .scene .gate .board-view{margin:0 var(--inset) var(--inset)}
+#motor-route .stage .scene .gate:hover:not(:disabled) .board-view,
+#motor-route .stage .scene #mv-view-stock button:hover{background:var(--activeBg)}
+#motor-route .stage .scene .targets{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--row-head) repeat(3,minmax(80px,1fr));
+}
+#motor-route .stage .scene .targets button.unit.channel{
+  display:grid;grid-template-columns:34px minmax(0,1fr) 45px;
+  grid-template-rows:auto;gap:9px;
+  width:100%;min-height:0;margin:0;padding:12px var(--inset);
+  justify-content:stretch;align-items:center;justify-items:stretch;
+  border-radius:0;text-align:right;
+}
+#motor-route .stage .scene .targets button.unit.channel:disabled{grid-template-columns:34px minmax(0,1fr)}
+#motor-route .stage .scene .targets .channel .logo{align-self:center;justify-self:start;width:34px;height:34px}
+#motor-route .stage .scene .targets .channel .labels{display:grid;text-align:right;justify-items:start;gap:5px}
+#motor-route .stage .scene .targets .channel .labels strong{font-size:17px;font-weight:700}
+#motor-route .stage .scene .targets .channel .result{font-size:15px;line-height:1.25}
+#motor-route .stage .scene .targets .channel .extra{font-size:14px}
+#motor-route .stage .scene .targets .channel.was-changed:after{inset:12px 0 12px auto;width:3px;height:auto}
+#motor-route .stage .scene .targets button.unit.channel:not(:disabled) .preview{
+  grid-column:3;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;min-width:0;gap:5px
+}
+#motor-route .stage .scene .targets .channel .preview .listing-thumb{width:45px;height:34px}
+#motor-route .stage .scene .targets .channel .preview span{font-size:14px}
+#motor-route .stage .scene .targets button.unit.channel:focus-visible{outline-offset:-4px}
+#motor-route .stage .scene :is(.unit.stock,.unit.gate).was-changed{border-color:var(--status)}
+@container route (max-width:1310px){
+ #motor-route .stage .scene .unit .stockcap small{display:none}
+ #motor-route .stage .scene .targets .channel .preview span{display:none}
+}
+@container route (max-width:1180px){
+ #motor-route .stage .scene{--inset:10px;--space-between:42px;--row-head:50px}
+ #motor-route .stage .scene .targets button.unit.channel{grid-template-columns:29px minmax(0,1fr) 32px;gap:6px}
+ #motor-route .stage .scene .targets button.unit.channel:disabled{grid-template-columns:29px minmax(0,1fr)}
+ #motor-route .stage .scene .targets .channel .logo{width:29px;height:29px}
+ #motor-route .stage .scene .targets .channel .preview .listing-thumb{width:32px;height:30px}
+ #motor-route .stage .scene .targets .channel .result{font-size:14px}
+ #motor-route .stage .scene .gate #mv-board-reason{font-size:15px}
+}
+@container route (max-width:720px){
+ #motor-route .stage .scene{--inset:10px;--row-head:48px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;column-gap:38px;row-gap:62px;padding:14px 11px}
+ #motor-route .stage .scene .unit.stock{grid-column:1;grid-row:1}
+ #motor-route .stage .scene .unit.gate{grid-column:2;grid-row:1}
+ #motor-route .stage .scene .targets{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
+ #motor-route .stage .scene .targets .target-title{display:none}
+ #motor-route .stage .scene .targets button.unit.channel{display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:flex-start;padding:10px 6px;border:0;text-align:center}
+ #motor-route .stage .scene .targets .channel+.channel{border-inline-start:1px solid var(--rule)}
+ #motor-route .stage .scene .targets .channel .logo{align-self:center}
+ #motor-route .stage .scene .targets .channel .labels{justify-items:center;text-align:center}
+ #motor-route .stage .scene .targets .channel .result{text-align:center;font-size:14px}
+ #motor-route .stage .scene .targets .channel .extra{text-align:center}
+ #motor-route .stage .scene .targets .channel.was-changed:after{inset:0 8px auto;width:auto;height:3px}
+ #motor-route .stage .scene .targets button.unit.channel[data-listed=false] .preview{display:none}
+ #motor-route .stage .scene .targets button.unit.channel[data-listed=true] .preview{margin-top:auto}
+ #motor-route .stage .scene .gate .board-body{padding:14px 9px;gap:9px}
+ #motor-route .stage .scene .gate .gate-info{font-size:17px}
+ #motor-route .stage .scene .gate #mv-board-reason{font-size:14px}
+ #motor-route .stage .scene .board-state{width:38px;height:38px}
+ #motor-route .stage .scene .board-state i{width:22px;height:22px}
+ #motor-route .stage .scene .stock .photo{aspect-ratio:1.6;min-height:82px}
+ #motor-route .stage .scene .stockfacts strong{font-size:15px;line-height:1.3;text-wrap:balance}
+ #motor-route .stage .scene .snapshots{display:none}
+ #motor-route .stage .scene .photo-meter b{margin-inline-start:auto}
+ #motor-route .stage .scene .gate .board-view,#motor-route .stage .scene #mv-view-stock button{font-size:14px}
+ #motor-route .stage .scene .unit .stockcap{justify-content:center;font-size:15px;padding-inline:5px;gap:4px}
+ #motor-route .stage .scene .unit .stockcap i{width:20px}
+}
+@container route (max-width:370px){
+ #motor-route .stage .scene{--inset:7px;column-gap:30px;padding-inline:8px}
+ #motor-route .stage .scene .unit .stockcap{font-size:14px}
+ #motor-route .stage .scene .unit .stockcap i{width:17px}
+ #motor-route .stage .scene .stock .photo{min-height:74px}
+ #motor-route .stage .scene .targets .channel .labels strong{font-size:15px}
+ #motor-route .stage .scene .gate .board-body{padding-inline:7px}
+}
 </style>
 <div id="motor-route" dir="rtl" lang="he">
   <header class="mast">
@@ -1308,7 +1451,7 @@ body:has(#mv-cover[open]){overflow:hidden}
       <button type="button" data-case="new"><i data-icon="plus"></i>רכב חדש</button>
       <button type="button" data-case="sold"><i data-icon="key"></i>הרכב נמכר</button>
       <button type="button" data-case="price"><i data-icon="price"></i>שינוי מחיר</button>
-      <button type="button" data-case="timeout"><i data-icon="clock"></i>אין תשובה מיד2</button>
+      <button type="button" data-case="timeout"><i data-icon="clock"></i>המודעה עלתה ביד 2?</button>
       <button type="button" data-case="manual"><i data-icon="hand"></i>הסרה ידנית</button>
       <button type="button" data-case="return"><i data-icon="undo"></i>ביטול מכירה</button>
     </nav>
@@ -1323,9 +1466,13 @@ body:has(#mv-cover[open]){overflow:hidden}
           <div id="mv-view-stock"></div>
         </div>
         <button type="button" class="unit gate" data-node="board">
-          <span class="monday-mark"><i data-icon="monday"></i><bdi dir="ltr">monday</bdi></span>
-          <strong>טיפול בפרסום</strong><span class="gate-info" id="mv-order"></span>
-          <span id="mv-board-reason"></span><span class="board-view">פרטי הבקשה</span>
+          <span class="stockcap"><i data-icon="monday"></i><strong>טיפול בפרסום</strong><small dir="ltr">monday</small></span>
+          <span class="board-body">
+            <span class="board-state" aria-hidden="true"><i data-icon="board" id="mv-state-icon"></i></span>
+            <span class="gate-info" id="mv-order"></span>
+            <span id="mv-board-reason"></span>
+          </span>
+          <span class="board-view">פרטי הבקשה</span>
         </button>
         <div class="targets">
           <strong class="target-title">מה הקונים רואים?</strong>
@@ -1541,9 +1688,9 @@ const VehicleFlow = (() => {
           if(type==='timeout'){
             touch('yad2','unknown','אין אישור מיד2','warn',{checked:false,ref:null});
             board('חסרה תשובה מיד2','warn');
-            add('uncertain','desk','יד2 לא החזירה תשובה',
-              'פרסום חוזר עלול ליצור כפילות. פתחו את יד2 בתרשים ובדקו אם המודעה מופיעה. אפשר לשנות את תוצאת הבדיקה בהגדרות התרחיש.',
-              'yad2>board','reconcile','בדיקת המודעה ביד2');
+            add('uncertain','desk','האם המודעה עלתה ביד 2?',
+              'המודעה של המרצדס נשלחה, אבל לא התקבל אישור. בודקים אם היא כבר מופיעה ביד 2 כדי לא לפרסם את אותו הרכב פעמיים.',
+              'yad2>board','reconcile','בדיקת המודעה ביד 2');
             if(o.receipt==='absent'){
               touch('yad2','missing','לא נמצאה מודעה','ask',{approved:false,visible:false,ref:null});
               add('retry','owner','לא נמצאה מודעה לרכב',
@@ -1885,27 +2032,61 @@ function routeDiagram(root,reduce){
     const board=box('board'),stock=box('stock'),keys=['site','yad2','meta'],targets=keys.map(box);
     const boxes={stock,board};
     const compact=targets.every(target=>target.top>=board.bottom-2);
+    const outer=stage.querySelector('.targets').getBoundingClientRect();
+    const edgeX=(outer.right-limit.left)*sx,edgeY=(outer.top-limit.top)*sy;
     const layouts=new Map();
-    layouts.set('stock-board',{start:[stock.left,stock.y],end:[board.right,board.y],down:false});
+    // Each panel spans the row. Its ports line up with the row it serves.
+    const homeY=(stock.y+board.y)/2;
+    layouts.set('stock-board',{points:[[stock.left,homeY],[board.right,homeY]],down:false});
     targets.forEach((target,index)=>{
       boxes[keys[index]]=target;
-      const offset=index-1;
-      const start=compact
-        ?[board.x-offset*Math.min(board.width*.24,24),board.bottom]
-        :[board.left,board.y+offset*Math.min(board.height*.26,28)];
-      const end=compact?[target.x,target.top]:[target.right,target.y];
-      layouts.set('board-'+keys[index],{start,end,down:compact});
+      let points;
+      if(!compact){
+        points=[[board.left,target.y],[edgeX,target.y]];
+      }else{
+        // Separate horizontal lanes below BOTH boards. The longest trip
+        // turns first. Parallel lanes avoid crossing the nearer terminals.
+        const launch=board.left+board.width*[.85,.59,.32][index];
+        const x=index===2&&target.x>board.left+10&&target.x<board.left+board.width*.48?target.x:launch;
+        const rail=board.bottom+(edgeY-board.bottom)*[.25,.54,.78][index];
+        points=Math.abs(x-target.x)<1?
+          [[target.x,board.bottom],[target.x,edgeY]]:
+          [[x,board.bottom],[x,rail],[target.x,rail],[target.x,edgeY]];
+      }
+      layouts.set('board-'+keys[index],{points,down:compact});
     });
-    const size=[width,height,...Object.values(boxes).flatMap(rect=>[rect.left,rect.top,rect.width,rect.height])];
+    const size=[width,height,edgeX,edgeY,...Object.values(boxes).flatMap(rect=>[rect.left,rect.top,rect.width,rect.height])];
     return {width,height,layouts,boxes,size};
   }
-  function pathFor(start,end,down){
-    if(down){
-      const mid=(start[1]+end[1])/2;
-      return 'M'+format(start)+' C'+start[0]+' '+mid+' '+end[0]+' '+mid+' '+format(end);
+  function pathFor(points){
+    let d='M'+format(points[0]);
+    for(let i=1;i<points.length;i++){
+      const [x,y]=points[i],last=points[i-1];
+      if(y===last[1])d+=' H'+x;
+      else if(x===last[0])d+=' V'+y;
+      else throw Error('Unaligned diagram connector');
     }
-    const mid=(start[0]+end[0])/2;
-    return 'M'+format(start)+' C'+mid+' '+start[1]+' '+mid+' '+end[1]+' '+format(end);
+    return d;
+  }
+  function transferAt(item,geometry,ratio){
+    const key=routeKey(item.from,item.to);
+    const {points,down}=geometry.layouts.get(key);
+    const vertices=item.from===key.split('-')[1]?points.slice().reverse():points;
+    const source=geometry.boxes[item.from],target=geometry.boxes[item.to];
+    const departure=vertices[0],arrival=vertices.at(-1);
+    const route=[down?[departure[0],source.y]:[source.x,departure[1]],...vertices,
+      down?[arrival[0],target.y]:[target.x,arrival[1]]];
+    const lengths=route.slice(1).map(([x,y],i)=>Math.abs(route[i][0]-x)+Math.abs(route[i][1]-y));
+    let distance=lengths.reduce((sum,n)=>sum+n,0)*ratio;
+    for(let i=0;i<lengths.length;i++){
+      if(distance<=lengths[i]){
+        const t=lengths[i]?distance/lengths[i]:1;
+        const [x,y]=route[i],[ex,ey]=route[i+1];
+        return [x+(ex-x)*t,y+(ey-y)*t];
+      }
+      distance-=lengths[i];
+    }
+    return route.at(-1);
   }
   function cancelTick(){
     cancelAnimationFrame(frameRequest);
@@ -1952,16 +2133,16 @@ function routeDiagram(root,reduce){
   function showOverlay(item,progress,geometry){
     const sticker=documentFor(item);
     const {card,arrival,width,height}=sticker;
-    const source=geometry.boxes[item.from],target=geometry.boxes[item.to];
+    const target=geometry.boxes[item.to];
     const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
     const moving=progress!==null;
     const trip=moving?Math.min(1,progress/.76):.69;
     const eased=trip*trip*(3-2*trip);
-    const arc=moving?Math.sin(Math.PI*eased)*Math.min(38,Math.hypot(target.x-source.x,target.y-source.y)*.22):0;
-    const x=clamp(source.x+(target.x-source.x)*eased,width/2+6,geometry.width-width/2-6);
-    const y=clamp(source.y+(target.y-source.y)*eased-arc,height/2+6,geometry.height-height/2-6);
+    const [tx,ty]=transferAt(item,geometry,eased);
+    const x=clamp(tx,width/2+6,geometry.width-width/2-6);
+    const y=clamp(ty,height/2+6,geometry.height-height/2-6);
     const fade=moving?clamp((1-progress)/.16,0,1):1;
-    const scale=moving?.94+.06*Math.sin(Math.PI*trip):1;
+    const scale=1;
     card.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+scale+')';
     card.style.opacity=String(fade);
     const landing=moving?clamp((progress-.72)/.28,0,1):0;
@@ -1981,19 +2162,19 @@ function routeDiagram(root,reduce){
     paper.setAttribute('viewBox','0 0 '+width+' '+height);
     paper.dataset.routeMode=session.mode;
     for(const [key,layout] of layouts){
-      svg('path',{d:pathFor(layout.start,layout.end,layout.down),fill:'none',stroke:'var(--path)',
-        'stroke-width':2,'stroke-dasharray':'4 5','stroke-linecap':'round','data-link':key});
+      const path=svg('path',{d:pathFor(layout.points),fill:'none',stroke:'var(--path)',
+        'stroke-width':2,'stroke-linejoin':'miter','stroke-linecap':'butt','data-link':key});
+      path.setAttribute('opacity','.85');
     }
     const layers=waves.map((wave,index)=>wave.map(item=>{
       const key=routeKey(item.from,item.to),layout=layouts.get(key);
       const isReturn=item.from===key.split('-')[1];
-      const start=isReturn?layout.end:layout.start,end=isReturn?layout.start:layout.end;
+      const travel=isReturn?layout.points.slice().reverse():layout.points;
       const group=svg('g',{'data-leg':key,'data-from':item.from,'data-to':item.to,
         'data-direction':isReturn?'return':'send','data-kind':item.kind,'data-event':item.event,'data-wave':index});
       const stroke=color(item.kind);
-      const d=pathFor(start,end,layout.down);
-      const outline=svg('path',{d,stroke,fill:'none','stroke-width':2.2,'stroke-linecap':'round',
-        'stroke-dasharray':stillKinds.has(item.kind)&&item.kind!=='record'?'5 5':'none'},group);
+      const d=pathFor(travel);
+      const outline=svg('path',{d,stroke,fill:'none','stroke-width':2.5,'stroke-linecap':'butt','stroke-linejoin':'miter'},group);
       const trace=svg('path',{d,stroke,fill:'none','stroke-width':3.5,'stroke-linecap':'round'},group);
       const length=trace.getTotalLength();
       const head=svg('path',{d:'M-5 -4L0 0-5 4',fill:'none',stroke,'stroke-width':2.25,
@@ -2003,19 +2184,12 @@ function routeDiagram(root,reduce){
         stroke,'stroke-width':2},token);
       svg('path',{d:symbols[item.kind],fill:'none',stroke,'stroke-width':1.65,
         'stroke-linecap':'round','stroke-linejoin':'round'},token);
-      const point=trace.getPointAtLength(length*.5);
-      const label=svg('text',{x:point.x,y:point.y-15,'text-anchor':'middle',fill:stroke,
-        'font-size':13,'font-weight':700,'paint-order':'stroke',stroke:'var(--canvas)',
-        'stroke-width':4,'stroke-linejoin':'round',direction:'rtl'},group);
-      label.textContent=item.label;
-      // Short gaps keep icon and route visible without placing text over a card.
-      const labelFits=!layout.down&&Math.abs(start[0]-end[0])>=Math.max(86,item.label.length*7+14);
-      return {item,group,outline,trace,head,token,label,labelFits,length};
+      return {item,group,outline,trace,head,token,down:layout.down,length};
     }));
     update(layers,geometry);
   }
   function present(layer,phase,progress=1){
-    const {item,group,outline,trace,head,token,label,labelFits,length}=layer;
+    const {item,group,outline,trace,head,token,length,down}=layer;
     group.dataset.stage=phase;
     group.style.display=phase==='pending'?'none':'';
     const moving=phase==='moving';
@@ -2027,15 +2201,17 @@ function routeDiagram(root,reduce){
     trace.setAttribute('visibility',moving?'visible':'hidden');
     trace.setAttribute('stroke-dasharray',Math.max(.01,length*progress)+' '+length);
     const routePoint=ratio=>trace.getPointAtLength(Math.max(0,Math.min(length,length*ratio)));
-    const position=routePoint(moving?progress:openEnd?.68:.52);
-    token.setAttribute('transform','translate('+position.x+' '+position.y+')');
-    token.setAttribute('opacity',moving?0:1);
-    const tip=Math.max(.06,Math.min(.94,moving?progress+13/length:1-8/length));
-    const headAt=routePoint(tip),earlier=routePoint(tip-.035);
-    const angle=Math.atan2(headAt.y-earlier.y,headAt.x-earlier.x)*180/Math.PI;
+    const position=routePoint(moving?progress:.5);
+    const scale=length>=52?1:.8;
+    token.setAttribute('transform','translate('+position.x+' '+position.y+') scale('+scale+')');
+    token.setAttribute('opacity',moving||down||length<36?0:1);
+    const tip=moving?Math.min(1,progress):1;
+    const headAt=routePoint(tip),earlier=routePoint(Math.max(0,tip-.8/length));
+    const angle=Math.abs(headAt.y-earlier.y)>Math.abs(headAt.x-earlier.x)?
+      (headAt.y>earlier.y?90:-90):(headAt.x>earlier.x?0:180);
     head.setAttribute('transform','translate('+headAt.x+' '+headAt.y+') rotate('+angle+')');
     head.setAttribute('visibility',openEnd||moving&&progress>.94?'hidden':'visible');
-    label.setAttribute('visibility',labelFits&&!moving?'visible':'hidden');
+
   }
   function update(layers,geometry){
     const active=session;
@@ -2993,7 +3169,7 @@ function stageChanges(frame,action,animate){
   if(frame.id==='stockReady'||s.photos!==before.state.photos){
     appear(q('.photo-meter'),'photos',0,8,0);
   }
-  if(frame.id==='arrived')appear(statusKey('board'),'request',0,10,0);
+  if(frame.id==='arrived')appear(q('.board-body'),'request',0,10,0);
   if(['sold','returned','arrived'].includes(frame.id))appear(id('availability'),'inventory',0,0,-5);
   if(frame.id==='price')appear(id('price'),'price',0,0,-9);
 }
@@ -3081,7 +3257,7 @@ function showFlight(f,action){
     const t=Math.min(1,(performance.now()-origin)/duration);
     const u=Math.min(1,t/.70),d=u*u*(3-2*u);
     const hereX=beginX+(x-beginX)*d;
-    const hereY=beginY+(y-beginY)*d-(narrow?6:32)*Math.sin(Math.PI*d);
+    const hereY=beginY+(y-beginY)*d;
     const distance=Math.min(1,Math.max(0,(t-.68)/.32));
     card.style.transform='translate3d('+hereX+'px,'+hereY+'px,0) translate(-50%,-50%) scale('+(1-.2*distance)+')';
     card.style.opacity=String(Math.min(1,.42+t*8,(1-t)*5));
@@ -3117,6 +3293,9 @@ function describeContext(f){
   const s=f.state,early=['intake','photos','stockReady','identity'].includes(f.id);
   root.dataset.planning=String(early);
   const board=statusKey('board');
+  const symbol=early?'board':board.dataset.tone==='warn'?'clock':board.dataset.tone==='ok'?'check':
+    board.dataset.tone==='ask'?'person':'board';
+  if(id('state-icon').dataset.icon!==symbol)icon(id('state-icon'),symbol);
   board.disabled=early;
   board.querySelector('.board-view').hidden=early;
   if(early){
